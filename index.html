@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -380,21 +379,41 @@ function getField(record, names) {
   return "";
 }
 
+/*
+  NORMALIZE PLAYER NAMES.
+
+  Removes punctuation and suffixes such as:
+  Jr., Sr., II, III, IV and V.
+
+  Examples:
+  Kenneth Walker III -> kennethwalker
+  Kenneth Walker     -> kennethwalker
+  Player Name Jr.    -> playername
+  Player Name        -> playername
+*/
 function normalizeName(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
+  let name = String(value || "").toLowerCase().trim();
+
+  name = name.replace(/[.'’]/g, "");
+  name = name.replace(/,/g, " ");
+  name = name.replace(/\s+(jr|sr|ii|iii|iv|v)$/i, "");
+
+  return name.replace(/[^a-z0-9]/g, "");
 }
 
 /* FIND A PLAYER IN ESPN DATABASE OR PLAYERS.CSV */
 function findPlayerRecord(playerName) {
   const target = normalizeName(playerName);
 
+  if (!target) return null;
+
+  /* FIRST CHECK ESPN */
   if (espnPlayerDatabase.has(target)) {
     return espnPlayerDatabase.get(target);
   }
 
-  return playerDatabase.find(player => {
+  /* THEN CHECK THE MANUAL PLAYERS CSV */
+  const manualMatch = playerDatabase.find(player => {
     const name = getField(player, [
       "player",
       "player name",
@@ -403,7 +422,18 @@ function findPlayerRecord(playerName) {
     ]);
 
     return normalizeName(name) === target;
-  }) || null;
+  });
+
+  if (manualMatch) return manualMatch;
+
+  /* FINAL CHECK: MATCH AGAINST ESPN PLAYER NAMES */
+  for (const player of espnPlayerDatabase.values()) {
+    if (normalizeName(player.player) === target) {
+      return player;
+    }
+  }
+
+  return null;
 }
 
 /* FIND A TEAM IN TEAMS.CSV */
@@ -411,6 +441,8 @@ function findTeamRecord(teamName) {
   if (!teamName) return null;
 
   const target = normalizeName(teamName);
+
+  if (!target) return null;
 
   let match = teamDatabase.find(team => {
     const possibleNames = [
@@ -444,6 +476,15 @@ function findTeamRecord(teamName) {
 
 /* GET THE PLAYER'S TEAM */
 function getPlayerTeam(playerName, playerRecord) {
+  /*
+    If the record wasn't passed in, look it up again.
+    This is especially useful for kickers whose names
+    may have suffixes or formatting differences.
+  */
+  if (!playerRecord) {
+    playerRecord = findPlayerRecord(playerName);
+  }
+
   let teamName = getField(playerRecord, [
     "team",
     "team name",
@@ -453,6 +494,15 @@ function getPlayerTeam(playerName, playerRecord) {
     "abbr"
   ]);
 
+  /*
+    If the team name is missing but ESPN supplied an
+    abbreviation, use that abbreviation to find the team.
+  */
+  if (!teamName && playerRecord?.abbreviation) {
+    teamName = playerRecord.abbreviation;
+  }
+
+  /* DEFENSE FALLBACK */
   if (!teamName && /defense$/i.test(playerName)) {
     teamName = playerName.replace(/defense$/i, "").trim();
   }
@@ -600,7 +650,7 @@ async function loadEspnPlayers() {
 
         let added = 0;
 
-        /* SEARCH THE ENTIRE ESPN RESPONSE */
+        /* SEARCH THE ESPN RESPONSE FOR PLAYER RECORDS */
         function scanForPlayers(node) {
           if (!node) return;
 
@@ -614,7 +664,6 @@ async function loadEspnPlayers() {
           const playerName =
             node.fullName ||
             node.displayName ||
-            node.name ||
             "";
 
           const playerId = node.id;
@@ -635,12 +684,12 @@ async function loadEspnPlayers() {
               abbreviation
             };
 
-            espnPlayerDatabase.set(
-              normalizeName(player.player),
-              player
-            );
+            const playerKey = normalizeName(player.player);
 
-            added++;
+            if (playerKey) {
+              espnPlayerDatabase.set(playerKey, player);
+              added++;
+            }
           }
 
           Object.values(node).forEach(scanForPlayers);
@@ -803,7 +852,17 @@ function showRoster(manager, row) {
       const line = document.createElement("div");
       line.className = "roster-line";
 
+      /*
+        Look up every player using the normalized name.
+        This handles Jr., Sr., II, III and IV differences.
+      */
       const playerRecord = findPlayerRecord(p.player);
+
+      /*
+        Team lookup works for all positions, including K.
+        First use the matched player record, then retry
+        the database lookup if needed.
+      */
       const playerTeam = getPlayerTeam(p.player, playerRecord);
       const teamLogo = getTeamLogo(playerTeam);
 
