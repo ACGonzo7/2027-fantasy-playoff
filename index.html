@@ -89,7 +89,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .scoring-table td:last-child{text-align:right;white-space:nowrap;color:#75d6ff;font-weight:850}
 .scoring-table td small{display:block;font-size:10px;font-weight:500;color:#a9cce0;margin-top:3px;white-space:normal}
 
-/* COMPACT AFC AND NFC PLAYOFF BRACKETS */
+/* UPDATED AFC AND NFC BRACKET LAYOUT */
 .bracket-section{
   margin:14px 0 20px;
   padding:13px;
@@ -111,15 +111,16 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .bracket-title h3{margin:0;font-size:18px;letter-spacing:.7px}
 .afc-section .bracket-title h3{color:#78d0ff}
 .nfc-section .bracket-title h3{color:#ffc477}
-.bracket-title span{font-size:8px;color:#d2e7f4;font-weight:800;letter-spacing:.5px;text-align:right}
 .bracket-flow{
   display:grid;
   grid-template-columns:1.15fr 1fr .9fr;
   gap:13px;
   align-items:center;
   width:100%;
+  position:relative;
+  isolation:isolate;
 }
-.bracket-round{min-width:0;position:relative}
+.bracket-round{min-width:0;position:relative;z-index:1}
 .bracket-round h4{
   margin:0 0 10px;
   min-height:22px;
@@ -178,13 +179,24 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .bracket-team.eliminated{background:#702e3b;color:#ffd0d5;opacity:.75}
 .bracket-team.advanced{background:#145b50;color:#baffd7;border-left:3px solid #63e6ae}
 .bracket-team.tbd{color:#91b8ce;font-style:italic;font-weight:600}
-.bracket-game::after{
-  content:"";
+
+/* SVG CONNECTORS ARE DRAWN FROM REAL CARD POSITIONS */
+.bracket-connectors{
   position:absolute;
-  right:-8px;
-  top:50%;
-  width:8px;
-  border-top:1px solid #72c9eb;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+  z-index:0;
+}
+.bracket-connectors path{
+  fill:none;
+  stroke:#72c9eb;
+  stroke-width:1.35;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.8;
 }
 .bracket-round.divisional .bracket-games{
   gap:0;
@@ -197,15 +209,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   justify-content:center;
 }
 .bracket-round.championship .bracket-game{margin:0}
-.bracket-round.divisional::before,
-.bracket-round.championship::before{
-  content:"";
-  position:absolute;
-  left:-7px;
-  top:45px;
-  bottom:12px;
-  border-left:1px solid #72c9eb66;
-}
 .bracket-placeholder{
   min-height:60px;
   display:flex;
@@ -371,25 +374,21 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <h2>2027 NFL Playoff Bracket</h2>
 </div>
 
-<!-- AFC BRACKET -->
 <div class="bracket-section afc-section">
 <div class="bracket-title">
 <h3>🏈 AFC PLAYOFFS</h3>
 <span>AMERICAN FOOTBALL CONFERENCE</span>
 </div>
-
 <div class="bracket-flow">
 <div class="bracket-round">
 <h4>WILD CARD</h4>
 <div class="bracket-bye" id="afcBye"></div>
 <div class="bracket-games" id="afcWildCard"></div>
 </div>
-
 <div class="bracket-round divisional">
 <h4>DIVISIONAL</h4>
 <div class="bracket-games" id="afcDivisional"></div>
 </div>
-
 <div class="bracket-round championship">
 <h4>AFC CHAMPIONSHIP</h4>
 <div class="bracket-games" id="afcChampionship"></div>
@@ -397,25 +396,21 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 </div>
 </div>
 
-<!-- NFC BRACKET -->
 <div class="bracket-section nfc-section">
 <div class="bracket-title">
 <h3>🏈 NFC PLAYOFFS</h3>
 <span>NATIONAL FOOTBALL CONFERENCE</span>
 </div>
-
 <div class="bracket-flow">
 <div class="bracket-round">
 <h4>WILD CARD</h4>
 <div class="bracket-bye" id="nfcBye"></div>
 <div class="bracket-games" id="nfcWildCard"></div>
 </div>
-
 <div class="bracket-round divisional">
 <h4>DIVISIONAL</h4>
 <div class="bracket-games" id="nfcDivisional"></div>
 </div>
-
 <div class="bracket-round championship">
 <h4>NFC CHAMPIONSHIP</h4>
 <div class="bracket-games" id="nfcChampionship"></div>
@@ -423,19 +418,13 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 </div>
 </div>
 
-<!-- SUPER BOWL -->
 <div class="super-bowl-section">
 <h3>🏆 SUPER BOWL</h3>
 <p>THE AFC CHAMPION TAKES ON THE NFC CHAMPION</p>
-
 <div class="super-bowl-matchup">
-<div class="super-bowl-team" id="afcChampion">
-AFC CHAMPION<br>TO BE DETERMINED
-</div>
+<div class="super-bowl-team" id="afcChampion">AFC CHAMPION<br>TO BE DETERMINED</div>
 <div class="super-bowl-vs">VS.</div>
-<div class="super-bowl-team" id="nfcChampion">
-NFC CHAMPION<br>TO BE DETERMINED
-</div>
+<div class="super-bowl-team" id="nfcChampion">NFC CHAMPION<br>TO BE DETERMINED</div>
 </div>
 </div>
 
@@ -449,7 +438,6 @@ NFC CHAMPION<br>TO BE DETERMINED
 <div class="rules-panel">
 <h3>1. Roster Requirements</h3>
 <p class="rules-intro">Every roster must meet the following position requirements.</p>
-
 <div class="position-grid">
 <div class="position-card"><div class="position-name">Quarterback (QB)</div><div class="position-count">5 <small>players</small></div></div>
 <div class="position-card"><div class="position-name">Running Back (RB)</div><div class="position-count">5 <small>players</small></div></div>
@@ -459,9 +447,7 @@ NFC CHAMPION<br>TO BE DETERMINED
 <div class="position-card"><div class="position-name">Defense (DEF)</div><div class="position-count">4 <small>players</small></div></div>
 <div class="position-card"><div class="position-name">Mega Super Flex</div><div class="position-count">4 <small>players</small></div></div>
 </div>
-
 <div class="roster-total"><span>Total Roster Size</span><strong>30</strong></div>
-
 <p class="rules-note">
 <strong>14-Team Requirement:</strong>
 Every roster must include at least one player from each of the 14 NFL playoff teams.
@@ -474,7 +460,6 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <div class="rules-panel">
 <h3>2. League Scoring System</h3>
 <p class="rules-intro">Players earn fantasy points based on their performance in completed NFL playoff games. Fractional points are awarded for passing, rushing, and receiving yards.</p>
-
 <div class="scoring-columns">
 <div class="scoring-group">
 <h4>Passing</h4>
@@ -485,7 +470,6 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>2-Point Conversion</td><td>2 points</td></tr>
 </table>
 </div>
-
 <div class="scoring-group">
 <h4>Rushing</h4>
 <table class="scoring-table">
@@ -494,7 +478,6 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>2-Point Conversion</td><td>2 points</td></tr>
 </table>
 </div>
-
 <div class="scoring-group">
 <h4>Receiving</h4>
 <table class="scoring-table">
@@ -504,7 +487,6 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>2-Point Conversion</td><td>2 points</td></tr>
 </table>
 </div>
-
 <div class="scoring-group">
 <h4>Defense / Special Teams</h4>
 <table class="scoring-table">
@@ -517,7 +499,6 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>Kick/Punt Return TD</td><td>6 points</td></tr>
 </table>
 </div>
-
 <div class="scoring-group">
 <h4>Defense – Points Allowed</h4>
 <table class="scoring-table">
@@ -530,7 +511,6 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>35+ Points Allowed</td><td>-4 points</td></tr>
 </table>
 </div>
-
 <div class="scoring-group">
 <h4>Kicking</h4>
 <table class="scoring-table">
@@ -1420,6 +1400,122 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
   );
 }
 
+/* DRAW CONNECTOR LINES USING THE ACTUAL CARD POSITIONS */
+function drawBracketConnectors() {
+  document.querySelectorAll(".bracket-flow").forEach(flow => {
+    const oldSvg = flow.querySelector(".bracket-connectors");
+    if (oldSvg) oldSvg.remove();
+
+    const flowRect = flow.getBoundingClientRect();
+
+    if (!flowRect.width || !flowRect.height) return;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+
+    svg.classList.add("bracket-connectors");
+    svg.setAttribute("viewBox", `0 0 ${flowRect.width} ${flowRect.height}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+
+    flow.insertBefore(svg, flow.firstChild);
+
+    function centerRight(element) {
+      if (!element) return null;
+      const rect = element.getBoundingClientRect();
+
+      return {
+        x: rect.right - flowRect.left,
+        y: rect.top + rect.height / 2 - flowRect.top
+      };
+    }
+
+    function centerLeft(element) {
+      if (!element) return null;
+      const rect = element.getBoundingClientRect();
+
+      return {
+        x: rect.left - flowRect.left,
+        y: rect.top + rect.height / 2 - flowRect.top
+      };
+    }
+
+    function addPath(startElement, endElement) {
+      const start = centerRight(startElement);
+      const end = centerLeft(endElement);
+
+      if (!start || !end) return;
+
+      const middleX = start.x + (end.x - start.x) * 0.5;
+
+      const path = document.createElementNS(svgNS, "path");
+
+      path.setAttribute(
+        "d",
+        `M ${start.x} ${start.y}
+         H ${middleX}
+         V ${end.y}
+         H ${end.x}`
+      );
+
+      svg.appendChild(path);
+    }
+
+    const bye = flow.querySelector(".bracket-bye");
+
+    const wildCardGames = [
+      ...flow.querySelectorAll(
+        ".bracket-round:first-child .bracket-game"
+      )
+    ];
+
+    const divisionalGames = [
+      ...flow.querySelectorAll(
+        ".bracket-round.divisional .bracket-game"
+      )
+    ];
+
+    const championshipGames = [
+      ...flow.querySelectorAll(
+        ".bracket-round.championship .bracket-game"
+      )
+    ];
+
+    // Connect the top seed's bye to the first divisional matchup.
+    if (bye && divisionalGames[0]) {
+      addPath(bye, divisionalGames[0]);
+    }
+
+    // Connect Wild Card games into the two Divisional games.
+    if (wildCardGames.length && divisionalGames.length) {
+      wildCardGames.forEach((game, index) => {
+        const target = index === 0
+          ? divisionalGames[0]
+          : divisionalGames[1];
+
+        if (target) addPath(game, target);
+      });
+    }
+
+    // Connect both Divisional games to the Conference Championship.
+    if (championshipGames[0]) {
+      divisionalGames.forEach(game => {
+        addPath(game, championshipGames[0]);
+      });
+    }
+  });
+}
+
+let bracketResizeTimer;
+
+window.addEventListener("resize", () => {
+  clearTimeout(bracketResizeTimer);
+
+  bracketResizeTimer = setTimeout(() => {
+    drawBracketConnectors();
+  }, 150);
+});
+
 /* DRAW AFC AND NFC */
 function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) {
   const afc = playoffTeams.filter(item =>
@@ -1465,6 +1561,11 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
 
   showChampion(afcChampion, afcWinner, "AFC");
   showChampion(nfcChampion, nfcWinner, "NFC");
+
+  // Wait until the browser has laid out the newly rendered bracket cards.
+  requestAnimationFrame(() => {
+    drawBracketConnectors();
+  });
 }
 
 /* GET COMPLETED PLAYOFF GAME WINNER */
@@ -1787,6 +1888,13 @@ document.querySelectorAll(".tab").forEach(button => {
     document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
     button.classList.add("active");
     document.getElementById(button.dataset.tab).classList.add("active");
+
+    // Redraw bracket connectors after the Playoff Center becomes visible.
+    if (button.dataset.tab === "playoffs") {
+      requestAnimationFrame(() => {
+        drawBracketConnectors();
+      });
+    }
   });
 });
 
