@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -59,7 +58,8 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .team-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .team-list span{padding:10px;background:#2a79a0a8;border:1px solid #75c5e2;border-radius:8px;font-size:12px;font-weight:750}
 .team-list .eliminated{background:#702e3b;border-color:#e78c98;color:#ffe0e3}
-footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
+.team-seed{display:inline-block;margin-right:7px;color:#ffd56b;font-weight:900}
+.team-list .eliminated .team-seed{color:#ffd0d5}
 .roster-details{grid-column:1/-1;width:100%;margin-top:12px;padding:15px;background:#082b49;border:1px solid #70b9d9;border-radius:11px}
 .roster-details h3{margin:0 0 12px;font-size:15px;color:#6df0f2}
 .roster-header,.roster-line{display:grid;grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;gap:8px;align-items:center}
@@ -127,6 +127,7 @@ footer{gap:8px;flex-direction:column}
 .scoring-columns{grid-template-columns:1fr}
 .rules-panel{padding:14px}
 }
+footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
 </style>
 </head>
 
@@ -183,12 +184,21 @@ footer{gap:8px;flex-direction:column}
 </section>
 
 <section class="tab-content" id="playoffs">
-<div class="section-heading"><h2>Playoff Center</h2><span>14 TEAM TRACKER</span></div>
-<div class="playoff-grid">
-<div class="conference"><h3>AFC</h3><div class="team-list" id="afc"><span>Awaiting team data</span></div></div>
-<div class="conference"><h3>NFC</h3><div class="team-list" id="nfc"><span>Awaiting team data</span></div></div>
+<div class="section-heading">
+<h2>Playoff Center</h2>
+<span>14 TEAM TRACKER · ESPN DATA</span>
 </div>
-<p class="preview-note">Team status will update from the commissioner workbook.</p>
+<div class="playoff-grid">
+<div class="conference">
+<h3>AFC</h3>
+<div class="team-list" id="afc"><span>Loading ESPN standings...</span></div>
+</div>
+<div class="conference">
+<h3>NFC</h3>
+<div class="team-list" id="nfc"><span>Loading ESPN standings...</span></div>
+</div>
+</div>
+<p class="preview-note" id="playoffStatus">CONNECTING TO ESPN FOR CURRENT PLAYOFF STANDINGS...</p>
 </section>
 
 <section class="tab-content" id="scoring">
@@ -295,6 +305,17 @@ footer{gap:8px;flex-direction:column}
 <script>
 const ENTRY_FEE = 25;
 
+/* THE 2027 PLAYOFFS USE THE 2026 NFL SEASON */
+function getNFLSeasonYear() {
+  const now = new Date();
+  const month = now.getMonth();
+
+  // January and February playoff games belong to the previous season.
+  return month <= 1 ? now.getFullYear() - 1 : now.getFullYear();
+}
+
+const NFL_SEASON = getNFLSeasonYear();
+
 /* ESPN TEAM IDS FOR ALL 32 NFL TEAMS */
 const ESPN_TEAM_IDS = {
   ARI:22, ATL:1, BAL:33, BUF:2,
@@ -306,6 +327,16 @@ const ESPN_TEAM_IDS = {
   NYJ:20, PHI:21, PIT:23, SF:25,
   SEA:26, TB:27, TEN:10, WAS:28
 };
+
+/* ESPN SOMETIMES USES DIFFERENT TEAM ABBREVIATIONS */
+function normalizeAbbreviation(value) {
+  const abbreviation = String(value || "").toUpperCase().trim();
+
+  if (abbreviation === "WSH") return "WAS";
+  if (abbreviation === "JAC") return "JAX";
+
+  return abbreviation;
+}
 
 function parseCSVRows(text) {
   const rows = [];
@@ -335,6 +366,7 @@ function parseCSVRows(text) {
     row.push(value);
     rows.push(row);
   }
+
   return rows;
 }
 
@@ -342,6 +374,7 @@ function parseCSV(text) {
   const rows = parseCSVRows(text).filter(r =>
     r.some(cell => cell.trim() !== "")
   );
+
   const headers = (rows.shift() || []).map(h => h.trim().toLowerCase());
 
   return rows.map(r => {
@@ -372,6 +405,7 @@ function getField(record, names) {
 
   for (const name of names) {
     const value = record[name.toLowerCase()];
+
     if (value !== undefined && value !== null && String(value).trim() !== "") {
       return String(value).trim();
     }
@@ -403,10 +437,7 @@ function findPlayerRecord(playerName) {
 
   const manualMatch = playerDatabase.find(player => {
     const name = getField(player, [
-      "player",
-      "player name",
-      "name",
-      "full name"
+      "player", "player name", "name", "full name"
     ]);
 
     return normalizeName(name) === target;
@@ -430,7 +461,6 @@ function findTeamRecord(teamName) {
   const target = normalizeName(teamName);
   if (!target) return null;
 
-  /* FIRST TRY AN EXACT MATCH */
   let match = teamDatabase.find(team => {
     const possibleNames = [
       getField(team, ["team", "team name", "name", "mascot"]),
@@ -443,10 +473,6 @@ function findTeamRecord(teamName) {
     );
   });
 
-  /*
-    THEN MATCH A MASCOT OR SHORT TEAM NAME.
-    Example: Bears matches Chicago Bears.
-  */
   if (!match) {
     match = teamDatabase.find(team => {
       const possibleNames = [
@@ -469,28 +495,11 @@ function findTeamRecord(teamName) {
   return match || null;
 }
 
-/*
-  GET THE PLAYER'S TEAM.
-
-  IMPORTANT KICKER FIX:
-  A roster entry such as "Bears Kicker" is not an
-  actual player name. We remove "Kicker" and use
-  "Bears" to find the Bears entry in teams.csv.
-
-  This works even when ESPN has no player record
-  for the kicker label.
-*/
+/* GET THE PLAYER'S TEAM */
 function getPlayerTeam(playerName, playerRecord, position) {
   const rosterName = String(playerName || "").trim();
   const rosterPosition = String(position || "").trim().toUpperCase();
 
-  /*
-    Handle team-based kicker labels first.
-    Examples:
-    Bears Kicker
-    Chiefs Kicker
-    Panthers Kicker
-  */
   if (
     rosterPosition === "K" ||
     /\bkicker$/i.test(rosterName)
@@ -503,39 +512,22 @@ function getPlayerTeam(playerName, playerRecord, position) {
       const kickerTeam = findTeamRecord(kickerTeamName);
 
       if (kickerTeam) {
-        return getField(kickerTeam, [
-          "team",
-          "team name",
-          "name"
-        ]) || kickerTeamName;
+        return getField(kickerTeam, ["team", "team name", "name"]) || kickerTeamName;
       }
 
       return kickerTeamName;
     }
   }
 
-  /*
-    For normal players, use the ESPN or manual
-    player database to identify their team.
-  */
   if (!playerRecord) {
     playerRecord = findPlayerRecord(playerName);
   }
 
   let teamName = getField(playerRecord, [
-    "team",
-    "team name",
-    "nfl team",
-    "team abbreviation",
-    "abbreviation",
-    "abbr"
+    "team", "team name", "nfl team",
+    "team abbreviation", "abbreviation", "abbr"
   ]);
 
-  if (!teamName && playerRecord?.abbreviation) {
-    teamName = playerRecord.abbreviation;
-  }
-
-  /* DEFENSE FALLBACK */
   if (!teamName && /defense$/i.test(rosterName)) {
     teamName = rosterName.replace(/defense$/i, "").trim();
   }
@@ -548,14 +540,8 @@ function getTeamLogo(teamName) {
   const team = findTeamRecord(teamName);
 
   return getField(team, [
-    "logo_url",
-    "logo url",
-    "team logo url",
-    "team logo",
-    "logo",
-    "image_url",
-    "image url",
-    "image"
+    "logo_url", "logo url", "team logo url",
+    "team logo", "logo", "image_url", "image url", "image"
   ]);
 }
 
@@ -564,27 +550,16 @@ function getPlayerHeadshot(playerRecord) {
   if (!playerRecord) return "";
 
   const suppliedUrl = getField(playerRecord, [
-    "headshot_url",
-    "headshot url",
-    "headshot",
-    "photo_url",
-    "photo url",
-    "photo",
-    "player_image",
-    "player image",
-    "image_url",
-    "image url",
-    "image"
+    "headshot_url", "headshot url", "headshot",
+    "photo_url", "photo url", "photo",
+    "player_image", "player image",
+    "image_url", "image url", "image"
   ]);
 
   if (suppliedUrl) return suppliedUrl;
 
   const espnId = getField(playerRecord, [
-    "espn_id",
-    "espn id",
-    "player_id",
-    "player id",
-    "id"
+    "espn_id", "espn id", "player_id", "player id", "id"
   ]);
 
   if (espnId) {
@@ -599,9 +574,7 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
   const headshotUrl = getPlayerHeadshot(playerRecord);
   const wrapper = document.createElement("div");
 
-  if (!headshotUrl && !teamLogo) {
-    return null;
-  }
+  if (!headshotUrl && !teamLogo) return null;
 
   wrapper.className = "player-image-wrap";
 
@@ -667,20 +640,14 @@ async function loadEspnPlayers() {
         const data = await response.json();
 
         const team = teamDatabase.find(t =>
-          getField(t, ["abbreviation", "abbr", "team abbreviation"])
-            .toUpperCase() === abbreviation
+          normalizeAbbreviation(getField(t, [
+            "abbreviation", "abbr", "team abbreviation"
+          ])) === abbreviation
         );
 
-        if (!team) {
-          throw new Error("Team missing from teams.csv");
-        }
+        if (!team) throw new Error("Team missing from teams.csv");
 
-        const teamName = getField(team, [
-          "team",
-          "team name",
-          "name"
-        ]);
-
+        const teamName = getField(team, ["team", "team name", "name"]);
         let added = 0;
 
         function scanForPlayers(node) {
@@ -693,11 +660,7 @@ async function loadEspnPlayers() {
 
           if (typeof node !== "object") return;
 
-          const playerName =
-            node.fullName ||
-            node.displayName ||
-            "";
-
+          const playerName = node.fullName || node.displayName || "";
           const playerId = node.id;
 
           if (
@@ -708,10 +671,7 @@ async function loadEspnPlayers() {
             const player = {
               player: String(playerName).trim(),
               team: teamName,
-              position:
-                node.position?.abbreviation ||
-                node.position?.name ||
-                "",
+              position: node.position?.abbreviation || node.position?.name || "",
               espn_id: String(playerId),
               abbreviation
             };
@@ -728,23 +688,14 @@ async function loadEspnPlayers() {
         }
 
         scanForPlayers(data);
-
         successfulTeams++;
 
-        console.log(
-          abbreviation + ": " + added + " ESPN players loaded"
-        );
-
+        console.log(abbreviation + ": " + added + " ESPN players loaded");
         return added;
 
       } catch (error) {
         failedTeams.push(abbreviation);
-
-        console.warn(
-          "Could not load " + abbreviation + ":",
-          error.message
-        );
-
+        console.warn("Could not load " + abbreviation + ":", error.message);
         return 0;
       }
     }
@@ -754,19 +705,14 @@ async function loadEspnPlayers() {
 
   const totalPlayers = espnPlayerDatabase.size;
 
-  console.log("================================");
   console.log("ESPN PLAYER DATABASE COMPLETE");
   console.log("Teams loaded: " + successfulTeams + " of 32");
   console.log("Players loaded: " + totalPlayers);
   console.log("Teams with errors:", failedTeams);
-  console.log("================================");
 
   document.getElementById("dataStatus").textContent =
-    "ESPN PLAYER DATABASE · " +
-    totalPlayers +
-    " PLAYERS · " +
-    successfulTeams +
-    " OF 32 TEAMS LOADED";
+    "ESPN PLAYER DATABASE · " + totalPlayers +
+    " PLAYERS · " + successfulTeams + " OF 32 TEAMS LOADED";
 
   return totalPlayers;
 }
@@ -885,18 +831,7 @@ function showRoster(manager, row) {
       line.className = "roster-line";
 
       const playerRecord = findPlayerRecord(p.player);
-
-      /*
-        Pass the roster position into the team lookup.
-        This is what allows "Bears Kicker" to resolve
-        to the Bears logo without an ESPN player record.
-      */
-      const playerTeam = getPlayerTeam(
-        p.player,
-        playerRecord,
-        p.position
-      );
-
+      const playerTeam = getPlayerTeam(p.player, playerRecord, p.position);
       const teamLogo = getTeamLogo(playerTeam);
 
       const position = document.createElement("span");
@@ -906,21 +841,14 @@ function showRoster(manager, row) {
       const playerCell = document.createElement("span");
       playerCell.className = "roster-player-cell";
 
-      const imageWrap = createPlayerImage(
-        p.player,
-        playerRecord,
-        teamLogo
-      );
-
-      if (imageWrap) {
-        playerCell.appendChild(imageWrap);
-      }
+      const imageWrap = createPlayerImage(p.player, playerRecord, teamLogo);
+      if (imageWrap) playerCell.appendChild(imageWrap);
 
       const playerName = document.createElement("span");
       playerName.className = "player-name-text";
       playerName.textContent = p.player || "";
-
       playerCell.appendChild(playerName);
+
       line.appendChild(playerCell);
 
       const status = document.createElement("span");
@@ -943,6 +871,370 @@ function showRoster(manager, row) {
   }
 
   row.appendChild(details);
+}
+
+/* ==========================================
+   AUTOMATIC ESPN PLAYOFF TRACKER
+   ========================================== */
+
+/* Read ESPN stats whether they arrive as an array or object */
+function getEspnStat(entry, possibleNames) {
+  if (!entry) return null;
+
+  const stats = entry.stats || [];
+
+  if (Array.isArray(stats)) {
+    const found = stats.find(stat =>
+      possibleNames.includes(String(stat.name || "").toLowerCase()) ||
+      possibleNames.includes(String(stat.abbreviation || "").toLowerCase())
+    );
+
+    if (found) {
+      return Number(found.value ?? found.displayValue);
+    }
+  } else if (typeof stats === "object") {
+    for (const name of possibleNames) {
+      if (stats[name] !== undefined) return Number(stats[name]);
+    }
+  }
+
+  return null;
+}
+
+/* Find standings entries anywhere in ESPN's nested response */
+function collectStandingsEntries(node, results = []) {
+  if (!node) return results;
+
+  if (Array.isArray(node)) {
+    node.forEach(item => collectStandingsEntries(item, results));
+    return results;
+  }
+
+  if (typeof node !== "object") return results;
+
+  if (
+    node.team &&
+    (node.stats || node.records || node.note || node.rank !== undefined)
+  ) {
+    results.push(node);
+  }
+
+  Object.values(node).forEach(value =>
+    collectStandingsEntries(value, results)
+  );
+
+  return results;
+}
+
+/* Match an ESPN team to the existing teams.csv database */
+function findTeamByEspnEntry(entry) {
+  const espnTeam = entry.team || {};
+  const abbreviation = normalizeAbbreviation(espnTeam.abbreviation || "");
+  const displayName = espnTeam.displayName || espnTeam.name || "";
+
+  let match = teamDatabase.find(team =>
+    normalizeAbbreviation(getField(team, [
+      "abbreviation", "abbr", "team abbreviation"
+    ])) === abbreviation
+  );
+
+  if (!match && displayName) {
+    match = findTeamRecord(displayName);
+  }
+
+  return match || null;
+}
+
+/* Extract a team's conference from teams.csv */
+function getTeamConference(team) {
+  return getField(team, ["conference"]).toUpperCase();
+}
+
+/* Load current NFL standings from ESPN */
+async function loadEspnStandings() {
+  const url =
+    `https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=${NFL_SEASON}&sort=playoffseed:asc`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("ESPN standings request failed: " + response.status);
+  }
+
+  const data = await response.json();
+  const entries = collectStandingsEntries(data);
+
+  const mapped = entries.map(entry => {
+    const team = findTeamByEspnEntry(entry);
+
+    if (!team) return null;
+
+    return {
+      team,
+      seed: getEspnStat(entry, [
+        "playoffseed",
+        "playoff_seed",
+        "clincher"
+      ]),
+      wins: getEspnStat(entry, ["wins", "win"]),
+      losses: getEspnStat(entry, ["losses", "loss"]),
+      winPercent: getEspnStat(entry, [
+        "winpercent",
+        "win_pct",
+        "leaguewinpercent"
+      ]),
+      pointDifferential: getEspnStat(entry, [
+        "pointdifferential",
+        "differential"
+      ])
+    };
+  }).filter(Boolean);
+
+  if (!mapped.length) {
+    throw new Error("ESPN standings returned no recognizable teams.");
+  }
+
+  const afc = mapped.filter(item =>
+    getTeamConference(item.team) === "AFC"
+  );
+
+  const nfc = mapped.filter(item =>
+    getTeamConference(item.team) === "NFC"
+  );
+
+  /*
+    ESPN generally supplies playoff seeds.
+    If seeds are missing, sort by win percentage and
+    record as a best-effort projected playoff picture.
+    Official NFL tie-breakers may differ.
+  */
+  function sortConference(list) {
+    list.sort((a, b) => {
+      if (a.seed !== null && b.seed !== null && a.seed !== b.seed) {
+        return a.seed - b.seed;
+      }
+
+      if (a.winPercent !== null && b.winPercent !== null &&
+          a.winPercent !== b.winPercent) {
+        return b.winPercent - a.winPercent;
+      }
+
+      if (a.wins !== null && b.wins !== null && a.wins !== b.wins) {
+        return b.wins - a.wins;
+      }
+
+      if (a.losses !== null && b.losses !== null && a.losses !== b.losses) {
+        return a.losses - b.losses;
+      }
+
+      return (b.pointDifferential || 0) - (a.pointDifferential || 0);
+    });
+  }
+
+  sortConference(afc);
+  sortConference(nfc);
+
+  const playoffTeams = [];
+
+  afc.slice(0, 7).forEach((item, index) => {
+    playoffTeams.push({
+      ...item,
+      conference: "AFC",
+      displaySeed: item.seed || index + 1
+    });
+  });
+
+  nfc.slice(0, 7).forEach((item, index) => {
+    playoffTeams.push({
+      ...item,
+      conference: "NFC",
+      displaySeed: item.seed || index + 1
+    });
+  });
+
+  if (playoffTeams.length !== 14) {
+    throw new Error(
+      "ESPN returned " + playoffTeams.length +
+      " playoff teams instead of 14."
+    );
+  }
+
+  return playoffTeams;
+}
+
+/* Load completed NFL playoff games and identify losing teams */
+async function loadEliminatedTeams() {
+  const playoffYear = NFL_SEASON + 1;
+
+  const url =
+    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${playoffYear}0101-${playoffYear}0228&seasontype=3&limit=100`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("ESPN playoff scoreboard request failed.");
+  }
+
+  const data = await response.json();
+  const events = data.events || [];
+  const eliminated = new Set();
+
+  events.forEach(event => {
+    const competition = event.competitions?.[0];
+    if (!competition) return;
+
+    const completed =
+      competition.status?.type?.completed === true ||
+      event.status?.type?.completed === true;
+
+    if (!completed) return;
+
+    const competitors = competition.competitors || [];
+    if (competitors.length !== 2) return;
+
+    const winner = competitors.find(team => team.winner === true);
+
+    if (winner) {
+      competitors
+        .filter(team => team !== winner)
+        .forEach(loser => {
+          const abbreviation = normalizeAbbreviation(
+            loser.team?.abbreviation || ""
+          );
+
+          if (abbreviation) eliminated.add(abbreviation);
+        });
+
+      return;
+    }
+
+    const first = competitors[0];
+    const second = competitors[1];
+
+    const firstScore = Number(first.score);
+    const secondScore = Number(second.score);
+
+    if (
+      Number.isFinite(firstScore) &&
+      Number.isFinite(secondScore) &&
+      firstScore !== secondScore
+    ) {
+      const loser = firstScore < secondScore ? first : second;
+      const abbreviation = normalizeAbbreviation(
+        loser.team?.abbreviation || ""
+      );
+
+      if (abbreviation) eliminated.add(abbreviation);
+    }
+  });
+
+  return eliminated;
+}
+
+/* Draw the 14 playoff teams */
+function renderTeams(playoffTeams, eliminatedTeams = new Set()) {
+  const afcContainer = document.getElementById("afc");
+  const nfcContainer = document.getElementById("nfc");
+
+  afcContainer.innerHTML = "";
+  nfcContainer.innerHTML = "";
+
+  playoffTeams
+    .sort((a, b) => {
+      if (a.conference !== b.conference) {
+        return a.conference.localeCompare(b.conference);
+      }
+      return a.displaySeed - b.displaySeed;
+    })
+    .forEach(item => {
+      const team = item.team;
+
+      const abbreviation = normalizeAbbreviation(
+        getField(team, ["abbreviation", "abbr", "team abbreviation"])
+      );
+
+      const isEliminated = eliminatedTeams.has(abbreviation);
+
+      const name = getField(team, ["team", "team name", "name"]);
+
+      const card = document.createElement("span");
+
+      if (isEliminated) {
+        card.classList.add("eliminated");
+      }
+
+      const seed = document.createElement("b");
+      seed.className = "team-seed";
+      seed.textContent = "#" + item.displaySeed;
+
+      const teamName = document.createElement("span");
+      teamName.textContent = name;
+
+      card.appendChild(seed);
+      card.appendChild(teamName);
+
+      if (isEliminated) {
+        const status = document.createElement("span");
+        status.textContent = " · ELIMINATED";
+        card.appendChild(status);
+      }
+
+      const container =
+        item.conference === "AFC" ? afcContainer : nfcContainer;
+
+      container.appendChild(card);
+    });
+}
+
+/* Refresh the automatic playoff tracker */
+async function refreshPlayoffTracker() {
+  const status = document.getElementById("playoffStatus");
+
+  if (!teamDatabase.length) {
+    status.textContent = "TEAM DATABASE NOT AVAILABLE.";
+    return;
+  }
+
+  status.textContent = "RETRIEVING CURRENT ESPN NFL STANDINGS...";
+
+  try {
+    const playoffTeams = await loadEspnStandings();
+
+    status.textContent = "CHECKING COMPLETED PLAYOFF GAMES...";
+
+    let eliminatedTeams = new Set();
+
+    try {
+      eliminatedTeams = await loadEliminatedTeams();
+    } catch (gameError) {
+      console.warn("Could not retrieve playoff game results:", gameError);
+    }
+
+    renderTeams(playoffTeams, eliminatedTeams);
+
+    const eliminatedCount = playoffTeams.filter(item => {
+      const abbreviation = normalizeAbbreviation(
+        getField(item.team, ["abbreviation", "abbr", "team abbreviation"])
+      );
+      return eliminatedTeams.has(abbreviation);
+    }).length;
+
+    status.textContent =
+      "ESPN STANDINGS · 14 TEAMS · " +
+      eliminatedCount +
+      " ELIMINATED · LAST UPDATED " +
+      new Date().toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit"
+      });
+
+  } catch (error) {
+    console.error("Playoff tracker error:", error);
+
+    status.textContent =
+      "ESPN STANDINGS COULD NOT BE LOADED. " +
+      "PLEASE REFRESH THE PAGE TO TRY AGAIN.";
+  }
 }
 
 /* LOAD ALL LEAGUE DATA */
@@ -968,17 +1260,22 @@ async function loadLeagueData() {
     document.getElementById("dataStatus").textContent =
       "WORKBOOK DATA LOADED · " + leaderboard.length + " SUBMITTED ROSTERS";
 
-    /* LOAD TEAMS FIRST SO ESPN PLAYERS CAN BE MATCHED TO LOGOS */
+    /* LOAD TEAMS FIRST */
     try {
       teamDatabase = await loadCSV("teams.csv");
-      renderTeams(teamDatabase);
       console.log("Team database loaded:", teamDatabase.length);
+
+      /* AUTOMATIC PLAYOFF TEAM LOOKUP */
+      await refreshPlayoffTracker();
+
     } catch(e) {
       teamDatabase = [];
+      document.getElementById("playoffStatus").textContent =
+        "TEAM DATABASE COULD NOT BE LOADED: " + e.message;
       console.log("Team database could not be loaded:", e);
     }
 
-    /* LOAD MANUAL PLAYER DATABASE AS A FALLBACK */
+    /* LOAD MANUAL PLAYER DATABASE */
     try {
       playerDatabase = await loadCSV("players.csv");
       console.log("Manual player database loaded:", playerDatabase.length);
@@ -1043,27 +1340,6 @@ async function loadLeagueData() {
   }
 }
 
-/* PLAYOFF TEAM TRACKER */
-function renderTeams(teams) {
-  document.getElementById("afc").innerHTML = "";
-  document.getElementById("nfc").innerHTML = "";
-
-  teams.forEach(team => {
-    const item = document.createElement("span");
-    item.textContent = team.team + (team.status ? " · " + team.status : "");
-
-    if ((team.status || "").toLowerCase() === "eliminated") {
-      item.classList.add("eliminated");
-    }
-
-    const conference = (team.conference || "").toUpperCase();
-
-    document.getElementById(
-      conference === "NFC" ? "nfc" : "afc"
-    ).appendChild(item);
-  });
-}
-
 /* MANAGER SEARCH */
 document.getElementById("search").addEventListener("input", e => {
   renderLeaderboard(e.target.value);
@@ -1081,6 +1357,13 @@ document.querySelectorAll(".tab").forEach(button => {
 
 /* START THE WEBSITE */
 loadLeagueData();
+
+/* REFRESH PLAYOFF DATA EVERY 30 MINUTES */
+setInterval(() => {
+  if (teamDatabase.length) {
+    refreshPlayoffTracker();
+  }
+}, 30 * 60 * 1000);
 </script>
 </body>
 </html>
