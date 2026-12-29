@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -80,12 +79,76 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 
 .roster-details{grid-column:1/-1;width:100%;margin-top:12px;padding:15px;background:#082b49;border:1px solid #70b9d9;border-radius:11px}
 .roster-details h3{margin:0 0 12px;font-size:15px;color:#6df0f2}
-.roster-header,.roster-line{display:grid;grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;gap:8px;align-items:center}
-.roster-header{font-size:9px;font-weight:900;color:#a9d8ed;padding-bottom:8px;border-bottom:1px solid #ffffff44}
-.roster-line{padding:9px 0;border-bottom:1px solid #ffffff22;font-size:12px}
+
+/* ROSTER TABLE */
+.roster-header,.roster-line{
+  display:grid;
+  grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;
+  gap:8px;
+  align-items:center;
+}
+.roster-header{
+  font-size:9px;
+  font-weight:900;
+  color:#a9d8ed;
+  padding-bottom:8px;
+  border-bottom:1px solid #ffffff44;
+}
+.roster-line{
+  padding:9px 0;
+  border-bottom:1px solid #ffffff22;
+  font-size:12px;
+}
 .roster-line span:last-child{text-align:right}
 .roster-line .eliminated{color:#ff9da8}
 .roster-line .active-player{color:#b5ffb6}
+
+/* PLAYER HEADSHOTS AND TEAM LOGOS */
+.roster-player-cell{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  text-align:left!important;
+}
+
+.player-image-wrap{
+  position:relative;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+}
+
+.player-headshot{
+  display:block;
+  width:42px;
+  height:42px;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:50%;
+  border:2px solid #8bdcf3;
+  background:#174d70;
+}
+
+.player-team-logo{
+  position:absolute;
+  right:-5px;
+  bottom:-3px;
+  width:19px;
+  height:19px;
+  object-fit:contain;
+  border-radius:50%;
+  padding:2px;
+  background:#ffffff;
+  border:1px solid #b5e9fa;
+}
+
+.player-name-text{
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+
 .roster-empty{font-size:12px;color:#d8effb;padding:10px 0}
 
 /* RULES AND SCORING */
@@ -131,8 +194,16 @@ main{padding:27px 13px}
 .view{grid-column:2/-1;justify-self:stretch;padding:8px}
 .playoff-grid{grid-template-columns:1fr}
 footer{gap:8px;flex-direction:column}
-.roster-header,.roster-line{grid-template-columns:48px minmax(85px,1fr) 75px 55px;gap:5px;font-size:10px}
+.roster-header,.roster-line{
+  grid-template-columns:48px minmax(85px,1fr) 75px 55px;
+  gap:5px;
+  font-size:10px;
+}
 .roster-details{padding:10px}
+.player-image-wrap{flex-basis:36px;width:36px;height:36px}
+.player-headshot{width:36px;height:36px}
+.player-team-logo{width:17px;height:17px;right:-4px;bottom:-3px}
+.roster-player-cell{gap:7px}
 .position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .scoring-columns{grid-template-columns:1fr}
 .rules-panel{padding:14px}
@@ -152,7 +223,7 @@ footer{gap:8px;flex-direction:column}
 <h1>There's still <span>hope.</span></h1>
 <p>Welcome to AG's Playoff Fantasy Football League! Track the standings, explore every roster and see who's still in the hunt.</p>
 </section>
-  
+
 <section class="summary">
 <article class="summary-card">
 <label>ROSTERS SUBMITTED</label>
@@ -428,6 +499,172 @@ function ordinal(n) {
 
 let leaderboard = [];
 let rosters = [];
+let playerDatabase = [];
+let teamDatabase = [];
+
+/* GET THE FIRST AVAILABLE VALUE FROM A CSV RECORD */
+function getField(record, names) {
+  if (!record) return "";
+
+  for (const name of names) {
+    const value = record[name.toLowerCase()];
+    if (value !== undefined && value !== null && String(value).trim() !== "") {
+      return String(value).trim();
+    }
+  }
+
+  return "";
+}
+
+/* NORMALIZE NAMES FOR MATCHING */
+function normalizeName(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+/* FIND A PLAYER IN PLAYERS.CSV */
+function findPlayerRecord(playerName) {
+  const target = normalizeName(playerName);
+
+  return playerDatabase.find(player => {
+    const name = getField(player, [
+      "player",
+      "player name",
+      "name",
+      "full name"
+    ]);
+
+    return normalizeName(name) === target;
+  }) || null;
+}
+
+/* FIND A TEAM IN TEAMS.CSV */
+function findTeamRecord(teamName) {
+  if (!teamName) return null;
+
+  const target = normalizeName(teamName);
+
+  let match = teamDatabase.find(team => {
+    const possibleNames = [
+      getField(team, ["team", "team name", "name", "mascot"]),
+      getField(team, ["abbreviation", "abbr", "team abbreviation", "short name"]),
+      getField(team, ["city"])
+    ];
+
+    return possibleNames.some(name =>
+      name && normalizeName(name) === target
+    );
+  });
+
+  // Also allow matching a full team name against a partial name.
+  if (!match) {
+    match = teamDatabase.find(team => {
+      const possibleNames = [
+        getField(team, ["team", "team name", "name", "mascot"]),
+        getField(team, ["abbreviation", "abbr", "team abbreviation", "short name"])
+      ];
+
+      return possibleNames.some(name => {
+        const normalized = normalizeName(name);
+        return normalized &&
+          (normalized.includes(target) || target.includes(normalized));
+      });
+    });
+  }
+
+  return match || null;
+}
+
+/* GET THE PLAYER'S TEAM */
+function getPlayerTeam(playerName, playerRecord) {
+  let teamName = getField(playerRecord, [
+    "team",
+    "team name",
+    "nfl team",
+    "team abbreviation",
+    "abbreviation",
+    "abbr"
+  ]);
+
+  // For defenses such as Rams Defense, use the team name.
+  if (!teamName && /defense$/i.test(playerName)) {
+    teamName = playerName.replace(/defense$/i, "").trim();
+  }
+
+  return teamName;
+}
+
+/* GET THE TEAM LOGO URL */
+function getTeamLogo(teamName) {
+  const team = findTeamRecord(teamName);
+
+  return getField(team, [
+    "logo_url",
+    "logo url",
+    "team logo url",
+    "team logo",
+    "logo",
+    "image_url",
+    "image url",
+    "image"
+  ]);
+}
+
+/* GET THE PLAYER HEADSHOT URL */
+function getPlayerHeadshot(playerRecord) {
+  return getField(playerRecord, [
+    "headshot_url",
+    "headshot url",
+    "headshot",
+    "photo_url",
+    "photo url",
+    "photo",
+    "player_image",
+    "player image",
+    "image_url",
+    "image url",
+    "image"
+  ]);
+}
+
+/* CREATE THE PLAYER IMAGE AND TEAM LOGO */
+function createPlayerImage(playerName, playerRecord, teamLogo) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "player-image-wrap";
+
+  const headshotUrl = getPlayerHeadshot(playerRecord);
+
+  if (headshotUrl) {
+    const headshot = document.createElement("img");
+    headshot.className = "player-headshot";
+    headshot.src = headshotUrl;
+    headshot.alt = playerName + " headshot";
+    headshot.loading = "lazy";
+
+    headshot.onerror = () => {
+      headshot.remove();
+    };
+
+    wrapper.appendChild(headshot);
+  }
+
+  if (teamLogo) {
+    const logo = document.createElement("img");
+    logo.className = "player-team-logo";
+    logo.src = teamLogo;
+    logo.alt = "Team logo";
+    logo.loading = "lazy";
+
+    logo.onerror = () => {
+      logo.remove();
+    };
+
+    wrapper.appendChild(logo);
+  }
+
+  return wrapper;
+}
 
 async function loadCSV(file) {
   const response = await fetch("data/" + file + "?v=" + Date.now());
@@ -543,27 +780,51 @@ function showRoster(manager, row) {
       const line = document.createElement("div");
       line.className = "roster-line";
 
-      const values = [
-        p.position,
+      // Look up the player and their team.
+      const playerRecord = findPlayerRecord(p.player);
+      const playerTeam = getPlayerTeam(p.player, playerRecord);
+      const teamLogo = getTeamLogo(playerTeam);
+
+      // Position
+      const position = document.createElement("span");
+      position.textContent = p.position || "";
+      line.appendChild(position);
+
+      // Player headshot, team logo, and player name.
+      const playerCell = document.createElement("span");
+      playerCell.className = "roster-player-cell";
+
+      const imageWrap = createPlayerImage(
         p.player,
-        p.status,
-        (p.points || "0") + " pts"
-      ];
+        playerRecord,
+        teamLogo
+      );
 
-      values.forEach((value, index) => {
-        const span = document.createElement("span");
-        span.textContent = value || "";
+      playerCell.appendChild(imageWrap);
 
-        if (index === 2) {
-          if ((value || "").toLowerCase().includes("eliminated")) {
-            span.className = "eliminated";
-          } else {
-            span.className = "active-player";
-          }
-        }
+      const playerName = document.createElement("span");
+      playerName.className = "player-name-text";
+      playerName.textContent = p.player || "";
 
-        line.appendChild(span);
-      });
+      playerCell.appendChild(playerName);
+      line.appendChild(playerCell);
+
+      // Player status
+      const status = document.createElement("span");
+      status.textContent = p.status || "";
+
+      if ((p.status || "").toLowerCase().includes("eliminated")) {
+        status.className = "eliminated";
+      } else {
+        status.className = "active-player";
+      }
+
+      line.appendChild(status);
+
+      // Player points
+      const points = document.createElement("span");
+      points.textContent = (p.points || "0") + " pts";
+      line.appendChild(points);
 
       details.appendChild(line);
     });
@@ -594,6 +855,26 @@ async function loadLeagueData() {
     document.getElementById("dataStatus").textContent =
       "WORKBOOK DATA LOADED · " + leaderboard.length + " SUBMITTED ROSTERS";
 
+    // LOAD PLAYER DATABASE FOR HEADSHOTS AND TEAM INFORMATION.
+    try {
+      playerDatabase = await loadCSV("players.csv");
+      console.log("Player database loaded:", playerDatabase.length);
+    } catch(e) {
+      playerDatabase = [];
+      console.log("Player database not uploaded yet:", e);
+    }
+
+    // LOAD TEAM DATABASE FOR LOGOS.
+    try {
+      teamDatabase = await loadCSV("teams.csv");
+      renderTeams(teamDatabase);
+      console.log("Team database loaded:", teamDatabase.length);
+    } catch(e) {
+      teamDatabase = [];
+      console.log("Team database not uploaded yet:", e);
+    }
+
+    // LOAD ROSTERS.
     try {
       const rosterRows = await loadRosterRows("rosters.csv");
       rosters = [];
@@ -620,16 +901,12 @@ async function loadLeagueData() {
           }
         });
       }
+
+      console.log("Roster entries loaded:", rosters.length);
+
     } catch(e) {
       rosters = [];
       console.log("Roster data could not be loaded:", e);
-    }
-
-    try {
-      const teams = await loadCSV("teams.csv");
-      renderTeams(teams);
-    } catch(e) {
-      console.log("Team data not uploaded yet.");
     }
 
   } catch(error) {
