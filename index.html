@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -55,11 +56,82 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .playoff-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .conference{background:#0a3154aa;border:1px solid #69b5d6;border-radius:12px;padding:17px}
 .conference h3{margin:0 0 13px;color:#6df0f2}
-.team-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.team-list span{padding:10px;background:#2a79a0a8;border:1px solid #75c5e2;border-radius:8px;font-size:12px;font-weight:750}
-.team-list .eliminated{background:#702e3b;border-color:#e78c98;color:#ffe0e3}
-.team-seed{display:inline-block;margin-right:7px;color:#ffd56b;font-weight:900}
-.team-list .eliminated .team-seed{color:#ffd0d5}
+
+/* PLAYOFF TEAM TRACKER */
+.team-list{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:11px;
+}
+
+.team-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  min-width:0;
+  min-height:68px;
+  padding:11px 14px;
+  background:linear-gradient(110deg,#2a79a0c9,#14557e);
+  border:1px solid #75c5e2;
+  border-radius:12px;
+  box-shadow:0 4px 12px #00182c44;
+}
+
+.team-card-logo{
+  flex:0 0 40px;
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  padding:2px;
+  background:#ffffff;
+  border-radius:50%;
+}
+
+.team-seed{
+  flex:0 0 30px;
+  font-size:14px;
+  color:#ffd56b;
+  font-weight:900;
+  text-align:center;
+}
+
+.team-card-name{
+  flex:1;
+  min-width:0;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+.team-status{
+  flex:0 0 auto;
+  padding:6px 9px;
+  border-radius:7px;
+  background:#176b55;
+  border:1px solid #71d9ad;
+  color:#c7ffe5;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.team-card.eliminated{
+  background:linear-gradient(110deg,#702e3b,#482331);
+  border-color:#e78c98;
+}
+
+.team-card.eliminated .team-seed{
+  color:#ffd0d5;
+}
+
+.team-card.eliminated .team-status{
+  background:#702e3b;
+  border-color:#ff9da8;
+  color:#ffe0e3;
+}
+
 .roster-details{grid-column:1/-1;width:100%;margin-top:12px;padding:15px;background:#082b49;border:1px solid #70b9d9;border-radius:11px}
 .roster-details h3{margin:0 0 12px;font-size:15px;color:#6df0f2}
 .roster-header,.roster-line{display:grid;grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;gap:8px;align-items:center}
@@ -95,6 +167,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .scoring-table tr:last-child td{border-bottom:none}
 .scoring-table td:last-child{text-align:right;white-space:nowrap;color:#75d6ff;font-weight:850}
 .scoring-table td small{display:block;font-size:10px;font-weight:500;color:#a9cce0;margin-top:3px;white-space:normal}
+
 @media(max-width:700px){
 .topbar{padding:0 14px}
 .brand{font-size:18px}
@@ -127,6 +200,29 @@ footer{gap:8px;flex-direction:column}
 .scoring-columns{grid-template-columns:1fr}
 .rules-panel{padding:14px}
 }
+
+@media(max-width:400px){
+  .team-card{
+    gap:9px;
+    padding:10px;
+  }
+
+  .team-card-logo{
+    flex-basis:34px;
+    width:34px;
+    height:34px;
+  }
+
+  .team-card-name{
+    font-size:12px;
+  }
+
+  .team-status{
+    font-size:8px;
+    padding:5px 6px;
+  }
+}
+
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
 </style>
 </head>
@@ -1131,7 +1227,7 @@ async function loadEliminatedTeams() {
   return eliminated;
 }
 
-/* Draw the 14 playoff teams */
+/* DRAW THE 14 PLAYOFF TEAMS WITH LOGOS */
 function renderTeams(playoffTeams, eliminatedTeams = new Set()) {
   const afcContainer = document.getElementById("afc");
   const nfcContainer = document.getElementById("nfc");
@@ -1144,43 +1240,81 @@ function renderTeams(playoffTeams, eliminatedTeams = new Set()) {
       if (a.conference !== b.conference) {
         return a.conference.localeCompare(b.conference);
       }
+
       return a.displaySeed - b.displaySeed;
     })
     .forEach(item => {
       const team = item.team;
 
       const abbreviation = normalizeAbbreviation(
-        getField(team, ["abbreviation", "abbr", "team abbreviation"])
+        getField(team, [
+          "abbreviation",
+          "abbr",
+          "team abbreviation"
+        ])
       );
 
       const isEliminated = eliminatedTeams.has(abbreviation);
 
-      const name = getField(team, ["team", "team name", "name"]);
+      const name = getField(team, [
+        "team",
+        "team name",
+        "name"
+      ]);
 
-      const card = document.createElement("span");
+      const logoUrl = getTeamLogo(name);
+
+      /* TEAM CARD */
+      const card = document.createElement("div");
+      card.className = "team-card";
 
       if (isEliminated) {
         card.classList.add("eliminated");
       }
 
-      const seed = document.createElement("b");
+      /* TEAM LOGO */
+      if (logoUrl) {
+        const logo = document.createElement("img");
+
+        logo.className = "team-card-logo";
+        logo.src = logoUrl;
+        logo.alt = name + " logo";
+        logo.loading = "lazy";
+
+        logo.onerror = () => logo.remove();
+
+        card.appendChild(logo);
+      }
+
+      /* PLAYOFF SEED */
+      const seed = document.createElement("span");
+
       seed.className = "team-seed";
       seed.textContent = "#" + item.displaySeed;
 
+      card.appendChild(seed);
+
+      /* TEAM NAME */
       const teamName = document.createElement("span");
+
+      teamName.className = "team-card-name";
       teamName.textContent = name;
 
-      card.appendChild(seed);
       card.appendChild(teamName);
 
-      if (isEliminated) {
-        const status = document.createElement("span");
-        status.textContent = " · ELIMINATED";
-        card.appendChild(status);
-      }
+      /* TEAM STATUS */
+      const status = document.createElement("span");
 
+      status.className = "team-status";
+      status.textContent = isEliminated ? "ELIMINATED" : "ACTIVE";
+
+      card.appendChild(status);
+
+      /* ADD TO CORRECT CONFERENCE */
       const container =
-        item.conference === "AFC" ? afcContainer : nfcContainer;
+        item.conference === "AFC"
+          ? afcContainer
+          : nfcContainer;
 
       container.appendChild(card);
     });
