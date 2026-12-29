@@ -232,7 +232,18 @@ async function loadCSV(file) {
   if (!response.ok) throw new Error(file + " not found");
   return parseCSV(await response.text());
 }
+async function loadRosterRows(file) {
+  const response = await fetch("data/" + file + "?v=" + Date.now());
+  if (!response.ok) throw new Error(file + " not found");
 
+  const text = await response.text();
+
+  return text
+    .replace(/^\uFEFF/, "")
+    .split(/\r?\n/)
+    .map(row => row.split(","));
+}
+  
 function renderSummary(entries) {
   const total = entries * ENTRY_FEE;
   document.getElementById("entries").textContent = entries;
@@ -289,14 +300,25 @@ function showRoster(manager) {
     players.forEach(p => {
       const line = document.createElement("div");
       line.className = "roster-line";
-      [p.position, p.player, p.team, p.status].forEach(value => {
+
+      [
+        p.position,
+        p.player,
+        p.status,
+        p.points ? p.points + " pts" : "0 pts"
+      ].forEach(value => {
         const span = document.createElement("span");
         span.textContent = value || "";
         line.appendChild(span);
       });
+
       details.appendChild(line);
     });
   }
+
+  panel.style.display = "block";
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
   panel.style.display = "block";
   panel.scrollIntoView({behavior:"smooth",block:"start"});
@@ -322,7 +344,33 @@ async function loadLeagueData() {
       "WORKBOOK DATA LOADED · " + leaderboard.length + " SUBMITTED ROSTERS";
 
     try {
-      rosters = await loadCSV("rosters.csv");
+      const rosterRows = await loadRosterRows("rosters.csv");
+rosters = [];
+
+const rosterColumns = [1, 6, 11];
+
+for (let start = 0; start < rosterRows.length; start += 33) {
+  rosterColumns.forEach(col => {
+    const manager = (rosterRows[start]?.[col + 1] || "").trim();
+
+    if (!manager) return;
+
+    for (let r = start + 1; r <= start + 30; r++) {
+      const row = rosterRows[r] || [];
+      const player = (row[col + 1] || "").trim();
+
+      if (!player) continue;
+
+      rosters.push({
+        manager,
+        position: (row[col] || "").trim(),
+        player,
+        status: (row[col + 2] || "").trim(),
+        points: (row[col + 3] || "").trim()
+      });
+    }
+  });
+});
     } catch(e) {
       rosters = [];
     }
