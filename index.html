@@ -89,218 +89,179 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .scoring-table td:last-child{text-align:right;white-space:nowrap;color:#75d6ff;font-weight:850}
 .scoring-table td small{display:block;font-size:10px;font-weight:500;color:#a9cce0;margin-top:3px;white-space:normal}
 
-/* SEPARATE AFC AND NFC BRACKETS */
+/* COMPACT AFC AND NFC PLAYOFF BRACKETS */
 .bracket-section{
-  margin:18px 0 25px;
-  padding:18px;
+  margin:14px 0 20px;
+  padding:13px;
   border:1px solid #69b5d6;
-  border-radius:15px;
+  border-radius:13px;
   background:linear-gradient(120deg,#0a3154dd,#124b70dd);
   box-shadow:0 7px 20px #00152c44;
+  overflow:hidden;
 }
-
 .bracket-title{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  margin-bottom:17px;
-  padding-bottom:12px;
+  gap:8px;
+  margin-bottom:12px;
+  padding-bottom:9px;
   border-bottom:1px solid #ffffff33;
 }
-
-.bracket-title h3{
-  margin:0;
-  font-size:23px;
-  letter-spacing:1px;
-}
-
+.bracket-title h3{margin:0;font-size:18px;letter-spacing:.7px}
 .afc-section .bracket-title h3{color:#78d0ff}
 .nfc-section .bracket-title h3{color:#ffc477}
-
-.bracket-title span{
-  font-size:10px;
-  color:#d2e7f4;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
+.bracket-title span{font-size:8px;color:#d2e7f4;font-weight:800;letter-spacing:.5px;text-align:right}
 .bracket-flow{
   display:grid;
   grid-template-columns:1.15fr 1fr .9fr;
-  gap:15px;
-  align-items:stretch;
+  gap:13px;
+  align-items:center;
+  width:100%;
 }
-
-.bracket-round{
-  min-width:0;
-}
-
+.bracket-round{min-width:0;position:relative}
 .bracket-round h4{
-  margin:0 0 12px;
-  min-height:28px;
+  margin:0 0 10px;
+  min-height:22px;
   color:#b9d9eb;
   text-align:center;
-  font-size:10px;
-  letter-spacing:1px;
-  line-height:1.4;
+  font-size:9px;
+  letter-spacing:.5px;
+  line-height:1.3;
 }
-
 .bracket-bye{
-  margin-bottom:14px;
+  margin-bottom:12px;
   border:1px solid #e2bd6c;
-  border-radius:9px;
+  border-radius:7px;
   background:linear-gradient(110deg,#70551b,#3d4260);
-  padding:10px;
+  padding:7px;
   text-align:center;
 }
-
-.bracket-bye strong{
-  display:block;
-  color:#ffe18b;
-  font-size:10px;
-  margin-bottom:7px;
-}
-
-.bracket-games{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
+.bracket-bye strong{display:block;color:#ffe18b;font-size:8px;margin-bottom:5px}
+.bracket-games{display:flex;flex-direction:column;gap:10px;position:relative}
 .bracket-game{
-  overflow:hidden;
+  position:relative;
+  overflow:visible;
   border:1px solid #5a9fc1;
-  border-radius:9px;
+  border-radius:7px;
   background:#10466b;
   box-shadow:0 3px 9px #00182c55;
 }
-
 .bracket-team{
-  min-height:39px;
+  min-height:30px;
   display:flex;
   align-items:center;
-  gap:7px;
-  padding:6px 8px;
+  gap:4px;
+  padding:4px 5px;
   border-bottom:1px solid #ffffff20;
-  font-size:11px;
+  font-size:9px;
   font-weight:800;
 }
-
 .bracket-team:last-child{border-bottom:0}
-
 .bracket-team img{
-  width:24px;
-  height:24px;
-  flex:0 0 24px;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
   object-fit:contain;
   background:white;
   border-radius:50%;
   padding:2px;
 }
-
-.bracket-seed{
-  flex:0 0 18px;
-  text-align:center;
-  color:#ffd56b;
-  font-size:10px;
-}
-
+.bracket-seed{flex:0 0 14px;text-align:center;color:#ffd56b;font-size:8px}
 .bracket-name{
   min-width:0;
   flex:1;
-  overflow-wrap:anywhere;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
-
-.bracket-team.eliminated{
-  background:#702e3b;
-  color:#ffd0d5;
+.bracket-team.eliminated{background:#702e3b;color:#ffd0d5;opacity:.75}
+.bracket-team.advanced{background:#145b50;color:#baffd7;border-left:3px solid #63e6ae}
+.bracket-team.tbd{color:#91b8ce;font-style:italic;font-weight:600}
+.bracket-game::after{
+  content:"";
+  position:absolute;
+  right:-8px;
+  top:50%;
+  width:8px;
+  border-top:1px solid #72c9eb;
 }
-
-.bracket-team.tbd{
-  color:#91b8ce;
-  font-style:italic;
-  font-weight:600;
-}
-
 .bracket-round.divisional .bracket-games{
-  padding-top:55px;
-  gap:32px;
+  gap:0;
+  justify-content:space-around;
+  min-height:260px;
 }
-
+.bracket-round.divisional .bracket-game{margin:15px 0}
 .bracket-round.championship .bracket-games{
-  padding-top:125px;
+  min-height:260px;
+  justify-content:center;
 }
-
+.bracket-round.championship .bracket-game{margin:0}
+.bracket-round.divisional::before,
+.bracket-round.championship::before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:45px;
+  bottom:12px;
+  border-left:1px solid #72c9eb66;
+}
 .bracket-placeholder{
-  min-height:90px;
+  min-height:60px;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:10px;
+  padding:7px;
   border:1px dashed #6798b3;
-  border-radius:9px;
+  border-radius:7px;
   background:#0b3554;
   color:#a9cce0;
-  font-size:10px;
-  line-height:1.6;
+  font-size:8px;
+  line-height:1.5;
 }
-
+.bracket-game-label{
+  padding:4px 5px;
+  background:#0a3553;
+  border-bottom:1px solid #ffffff22;
+  color:#83d9f7;
+  font-size:7px;
+  font-weight:900;
+  letter-spacing:.5px;
+  text-align:center;
+}
 .super-bowl-section{
-  margin:28px 0 10px;
-  padding:22px;
+  margin:20px 0 10px;
+  padding:17px;
   border:2px solid #d9b75f;
-  border-radius:16px;
+  border-radius:13px;
   background:linear-gradient(120deg,#594719,#103b5b);
   text-align:center;
   box-shadow:0 8px 25px #00152c55;
 }
-
-.super-bowl-section h3{
-  color:#ffdf80;
-  font-size:24px;
-  margin:0 0 8px;
-  letter-spacing:2px;
-}
-
-.super-bowl-section p{
-  font-size:11px;
-  color:#d7eaf6;
-  margin:0 0 16px;
-}
-
+.super-bowl-section h3{color:#ffdf80;font-size:21px;margin:0 0 7px;letter-spacing:1.5px}
+.super-bowl-section p{font-size:9px;color:#d7eaf6;margin:0 0 12px}
 .super-bowl-matchup{
-  max-width:550px;
+  max-width:440px;
   margin:auto;
   display:grid;
-  grid-template-columns:1fr 45px 1fr;
+  grid-template-columns:1fr 30px 1fr;
   align-items:center;
-  gap:10px;
+  gap:7px;
 }
-
 .super-bowl-team{
-  padding:15px 8px;
+  padding:12px 5px;
   border:1px dashed #d9b75f;
-  border-radius:10px;
+  border-radius:8px;
   background:#0c3552;
   color:#c4e0ef;
-  font-size:11px;
+  font-size:9px;
   font-weight:900;
+  line-height:1.5;
 }
-
-.super-bowl-vs{
-  font-size:14px;
-  font-weight:900;
-  color:#ffdf80;
-}
-
-.bracket-note{
-  margin:12px 2px;
-  color:#b8d9ed;
-  font-size:10px;
-  line-height:1.6;
-}
+.super-bowl-team.advanced{border:1px solid #63e6ae;color:#baffd7;background:#145b50}
+.super-bowl-vs{font-size:12px;font-weight:900;color:#ffdf80}
+.bracket-note{margin:12px 2px;color:#b8d9ed;font-size:9px;line-height:1.6}
 
 @media(max-width:700px){
 .topbar{padding:0 14px}
@@ -332,11 +293,21 @@ footer{gap:8px;flex-direction:column}
 .position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .scoring-columns{grid-template-columns:1fr}
 .rules-panel{padding:14px}
-.bracket-section{padding:12px}
-.bracket-flow{min-width:620px}
-.bracket-section{overflow-x:auto}
-.bracket-title h3{font-size:20px}
-.super-bowl-section{padding:16px 10px}
+.bracket-section{padding:9px}
+.bracket-title h3{font-size:15px}
+.bracket-title span{font-size:7px}
+.bracket-flow{grid-template-columns:1.1fr 1fr .9fr;gap:7px}
+.bracket-round h4{font-size:7px;letter-spacing:0}
+.bracket-team{min-height:27px;gap:3px;padding:3px;font-size:7px}
+.bracket-team img{width:14px;height:14px;flex-basis:14px}
+.bracket-seed{flex-basis:11px;font-size:7px}
+.bracket-games{gap:7px}
+.bracket-round.divisional .bracket-games,
+.bracket-round.championship .bracket-games{min-height:225px}
+.bracket-placeholder{min-height:48px;padding:4px;font-size:7px}
+.bracket-bye{padding:5px}
+.bracket-bye strong{font-size:7px}
+.super-bowl-section{padding:13px 7px}
 }
 
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
@@ -398,86 +369,74 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <section class="tab-content" id="playoffs">
 <div class="section-heading">
 <h2>2027 NFL Playoff Bracket</h2>
-<span>14 TEAM PLAYOFF FIELD</span>
 </div>
 
 <!-- AFC BRACKET -->
 <div class="bracket-section afc-section">
-  <div class="bracket-title">
-    <h3>🏈 AFC PLAYOFFS</h3>
-    <span>AMERICAN FOOTBALL CONFERENCE</span>
-  </div>
+<div class="bracket-title">
+<h3>🏈 AFC PLAYOFFS</h3>
+<span>AMERICAN FOOTBALL CONFERENCE</span>
+</div>
 
-  <div class="bracket-flow">
-    <div class="bracket-round">
-      <h4>WILD CARD ROUND</h4>
-      <div class="bracket-bye" id="afcBye">
-        <strong>NO. 1 SEED · FIRST-ROUND BYE</strong>
-        <div>Loading...</div>
-      </div>
-      <div class="bracket-games" id="afcWildCard"></div>
-    </div>
+<div class="bracket-flow">
+<div class="bracket-round">
+<h4>WILD CARD</h4>
+<div class="bracket-bye" id="afcBye"></div>
+<div class="bracket-games" id="afcWildCard"></div>
+</div>
 
-    <div class="bracket-round divisional">
-      <h4>DIVISIONAL ROUND</h4>
-      <div class="bracket-games">
-        <div class="bracket-placeholder">DIVISIONAL GAME 1<br>AWAITING WILD CARD WINNERS</div>
-        <div class="bracket-placeholder">DIVISIONAL GAME 2<br>AWAITING WILD CARD WINNERS</div>
-      </div>
-    </div>
+<div class="bracket-round divisional">
+<h4>DIVISIONAL</h4>
+<div class="bracket-games" id="afcDivisional"></div>
+</div>
 
-    <div class="bracket-round championship">
-      <h4>AFC CHAMPIONSHIP</h4>
-      <div class="bracket-games">
-        <div class="bracket-placeholder">AFC CHAMPIONSHIP GAME<br>AWAITING WINNERS</div>
-      </div>
-    </div>
-  </div>
+<div class="bracket-round championship">
+<h4>AFC CHAMPIONSHIP</h4>
+<div class="bracket-games" id="afcChampionship"></div>
+</div>
+</div>
 </div>
 
 <!-- NFC BRACKET -->
 <div class="bracket-section nfc-section">
-  <div class="bracket-title">
-    <h3>🏈 NFC PLAYOFFS</h3>
-    <span>NATIONAL FOOTBALL CONFERENCE</span>
-  </div>
-
-  <div class="bracket-flow">
-    <div class="bracket-round">
-      <h4>WILD CARD ROUND</h4>
-      <div class="bracket-bye" id="nfcBye">
-        <strong>NO. 1 SEED · FIRST-ROUND BYE</strong>
-        <div>Loading...</div>
-      </div>
-      <div class="bracket-games" id="nfcWildCard"></div>
-    </div>
-
-    <div class="bracket-round divisional">
-      <h4>DIVISIONAL ROUND</h4>
-      <div class="bracket-games">
-        <div class="bracket-placeholder">DIVISIONAL GAME 1<br>AWAITING WILD CARD WINNERS</div>
-        <div class="bracket-placeholder">DIVISIONAL GAME 2<br>AWAITING WILD CARD WINNERS</div>
-      </div>
-    </div>
-
-    <div class="bracket-round championship">
-      <h4>NFC CHAMPIONSHIP</h4>
-      <div class="bracket-games">
-        <div class="bracket-placeholder">NFC CHAMPIONSHIP GAME<br>AWAITING WINNERS</div>
-      </div>
-    </div>
-  </div>
+<div class="bracket-title">
+<h3>🏈 NFC PLAYOFFS</h3>
+<span>NATIONAL FOOTBALL CONFERENCE</span>
 </div>
 
-<!-- SUPER BOWL AT THE BOTTOM -->
+<div class="bracket-flow">
+<div class="bracket-round">
+<h4>WILD CARD</h4>
+<div class="bracket-bye" id="nfcBye"></div>
+<div class="bracket-games" id="nfcWildCard"></div>
+</div>
+
+<div class="bracket-round divisional">
+<h4>DIVISIONAL</h4>
+<div class="bracket-games" id="nfcDivisional"></div>
+</div>
+
+<div class="bracket-round championship">
+<h4>NFC CHAMPIONSHIP</h4>
+<div class="bracket-games" id="nfcChampionship"></div>
+</div>
+</div>
+</div>
+
+<!-- SUPER BOWL -->
 <div class="super-bowl-section">
-  <h3>🏆 SUPER BOWL</h3>
-  <p>THE AFC CHAMPION TAKES ON THE NFC CHAMPION</p>
-  <div class="super-bowl-matchup">
-    <div class="super-bowl-team">AFC CHAMPION<br>TO BE DETERMINED</div>
-    <div class="super-bowl-vs">VS.</div>
-    <div class="super-bowl-team">NFC CHAMPION<br>TO BE DETERMINED</div>
-  </div>
+<h3>🏆 SUPER BOWL</h3>
+<p>THE AFC CHAMPION TAKES ON THE NFC CHAMPION</p>
+
+<div class="super-bowl-matchup">
+<div class="super-bowl-team" id="afcChampion">
+AFC CHAMPION<br>TO BE DETERMINED
+</div>
+<div class="super-bowl-vs">VS.</div>
+<div class="super-bowl-team" id="nfcChampion">
+NFC CHAMPION<br>TO BE DETERMINED
+</div>
+</div>
 </div>
 
 <p class="bracket-note" id="playoffStatus">CONNECTING TO CURRENT NFL STANDINGS...</p>
@@ -486,95 +445,105 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <section class="tab-content" id="scoring">
 <div class="section-heading"><h2>Scoring & League Rules</h2></div>
 <div class="rules-section">
-  <div class="rules-panel">
-    <h3>1. Roster Requirements</h3>
-    <p class="rules-intro">Every roster must meet the following position requirements.</p>
-    <div class="position-grid">
-      <div class="position-card"><div class="position-name">Quarterback (QB)</div><div class="position-count">5 <small>players</small></div></div>
-      <div class="position-card"><div class="position-name">Running Back (RB)</div><div class="position-count">5 <small>players</small></div></div>
-      <div class="position-card"><div class="position-name">Wide Receiver (WR)</div><div class="position-count">6 <small>players</small></div></div>
-      <div class="position-card"><div class="position-name">Tight End (TE)</div><div class="position-count">3 <small>players</small></div></div>
-      <div class="position-card"><div class="position-name">Kicker (K)</div><div class="position-count">3 <small>players</small></div></div>
-      <div class="position-card"><div class="position-name">Defense (DEF)</div><div class="position-count">4 <small>players</small></div></div>
-      <div class="position-card"><div class="position-name">Mega Super Flex</div><div class="position-count">4 <small>players</small></div></div>
-    </div>
-    <div class="roster-total"><span>Total Roster Size</span><strong>30</strong></div>
-    <p class="rules-note">
-      <strong>14-Team Requirement:</strong>
-      Every roster must include at least one player from each of the 14 NFL playoff teams.
-      <br><br>
-      <strong>Mega Super Flex:</strong>
-      All four Mega Super Flex positions can be filled by any position, including Quarterback, Running Back, Wide Receiver, Tight End, Kicker, or Defense.
-    </p>
-  </div>
 
-  <div class="rules-panel">
-    <h3>2. League Scoring System</h3>
-    <p class="rules-intro">Players earn fantasy points based on their performance in completed NFL playoff games. Fractional points are awarded for passing, rushing, and receiving yards.</p>
-    <div class="scoring-columns">
-      <div class="scoring-group">
-        <h4>Passing</h4>
-        <table class="scoring-table">
-          <tr><td>Passing Touchdown</td><td>4 points</td></tr>
-          <tr><td>Passing Yards</td><td>0.04 / yard<small>(1 point per 25 yards)</small></td></tr>
-          <tr><td>Interception Thrown</td><td>-2 points</td></tr>
-          <tr><td>2-Point Conversion</td><td>2 points</td></tr>
-        </table>
-      </div>
-      <div class="scoring-group">
-        <h4>Rushing</h4>
-        <table class="scoring-table">
-          <tr><td>Rushing Touchdown</td><td>6 points</td></tr>
-          <tr><td>Rushing Yards</td><td>0.1 / yard<small>(1 point per 10 yards)</small></td></tr>
-          <tr><td>2-Point Conversion</td><td>2 points</td></tr>
-        </table>
-      </div>
-      <div class="scoring-group">
-        <h4>Receiving</h4>
-        <table class="scoring-table">
-          <tr><td>Receiving Touchdown</td><td>6 points</td></tr>
-          <tr><td>Receiving Yards</td><td>0.1 / yard<small>(1 point per 10 yards)</small></td></tr>
-          <tr><td>Reception</td><td>0.5 points</td></tr>
-          <tr><td>2-Point Conversion</td><td>2 points</td></tr>
-        </table>
-      </div>
-      <div class="scoring-group">
-        <h4>Defense / Special Teams</h4>
-        <table class="scoring-table">
-          <tr><td>Defensive Touchdown</td><td>6 points</td></tr>
-          <tr><td>Safety</td><td>2 points</td></tr>
-          <tr><td>Sack</td><td>1 point</td></tr>
-          <tr><td>Interception</td><td>2 points</td></tr>
-          <tr><td>Fumble Recovery</td><td>2 points</td></tr>
-          <tr><td>Blocked Kick</td><td>2 points</td></tr>
-          <tr><td>Kick/Punt Return TD</td><td>6 points</td></tr>
-        </table>
-      </div>
-      <div class="scoring-group">
-        <h4>Defense – Points Allowed</h4>
-        <table class="scoring-table">
-          <tr><td>0 Points Allowed</td><td>10 points</td></tr>
-          <tr><td>1–6 Points Allowed</td><td>7 points</td></tr>
-          <tr><td>7–13 Points Allowed</td><td>4 points</td></tr>
-          <tr><td>14–20 Points Allowed</td><td>1 point</td></tr>
-          <tr><td>21–27 Points Allowed</td><td>0 points</td></tr>
-          <tr><td>28–34 Points Allowed</td><td>-1 point</td></tr>
-          <tr><td>35+ Points Allowed</td><td>-4 points</td></tr>
-        </table>
-      </div>
-      <div class="scoring-group">
-        <h4>Kicking</h4>
-        <table class="scoring-table">
-          <tr><td>Extra Point Made</td><td>1 point</td></tr>
-          <tr><td>Field Goal Made (0–39 yards)</td><td>3 points</td></tr>
-          <tr><td>Field Goal Made (40–49 yards)</td><td>4 points</td></tr>
-          <tr><td>Field Goal Made (50+ yards)</td><td>5 points</td></tr>
-          <tr><td>Missed Field Goal</td><td>-1 point</td></tr>
-          <tr><td>Missed Extra Point</td><td>-1 point</td></tr>
-        </table>
-      </div>
-    </div>
-  </div>
+<div class="rules-panel">
+<h3>1. Roster Requirements</h3>
+<p class="rules-intro">Every roster must meet the following position requirements.</p>
+
+<div class="position-grid">
+<div class="position-card"><div class="position-name">Quarterback (QB)</div><div class="position-count">5 <small>players</small></div></div>
+<div class="position-card"><div class="position-name">Running Back (RB)</div><div class="position-count">5 <small>players</small></div></div>
+<div class="position-card"><div class="position-name">Wide Receiver (WR)</div><div class="position-count">6 <small>players</small></div></div>
+<div class="position-card"><div class="position-name">Tight End (TE)</div><div class="position-count">3 <small>players</small></div></div>
+<div class="position-card"><div class="position-name">Kicker (K)</div><div class="position-count">3 <small>players</small></div></div>
+<div class="position-card"><div class="position-name">Defense (DEF)</div><div class="position-count">4 <small>players</small></div></div>
+<div class="position-card"><div class="position-name">Mega Super Flex</div><div class="position-count">4 <small>players</small></div></div>
+</div>
+
+<div class="roster-total"><span>Total Roster Size</span><strong>30</strong></div>
+
+<p class="rules-note">
+<strong>14-Team Requirement:</strong>
+Every roster must include at least one player from each of the 14 NFL playoff teams.
+<br><br>
+<strong>Mega Super Flex:</strong>
+All four Mega Super Flex positions can be filled by any position, including Quarterback, Running Back, Wide Receiver, Tight End, Kicker, or Defense.
+</p>
+</div>
+
+<div class="rules-panel">
+<h3>2. League Scoring System</h3>
+<p class="rules-intro">Players earn fantasy points based on their performance in completed NFL playoff games. Fractional points are awarded for passing, rushing, and receiving yards.</p>
+
+<div class="scoring-columns">
+<div class="scoring-group">
+<h4>Passing</h4>
+<table class="scoring-table">
+<tr><td>Passing Touchdown</td><td>4 points</td></tr>
+<tr><td>Passing Yards</td><td>0.04 / yard<small>(1 point per 25 yards)</small></td></tr>
+<tr><td>Interception Thrown</td><td>-2 points</td></tr>
+<tr><td>2-Point Conversion</td><td>2 points</td></tr>
+</table>
+</div>
+
+<div class="scoring-group">
+<h4>Rushing</h4>
+<table class="scoring-table">
+<tr><td>Rushing Touchdown</td><td>6 points</td></tr>
+<tr><td>Rushing Yards</td><td>0.1 / yard<small>(1 point per 10 yards)</small></td></tr>
+<tr><td>2-Point Conversion</td><td>2 points</td></tr>
+</table>
+</div>
+
+<div class="scoring-group">
+<h4>Receiving</h4>
+<table class="scoring-table">
+<tr><td>Receiving Touchdown</td><td>6 points</td></tr>
+<tr><td>Receiving Yards</td><td>0.1 / yard<small>(1 point per 10 yards)</small></td></tr>
+<tr><td>Reception</td><td>0.5 points</td></tr>
+<tr><td>2-Point Conversion</td><td>2 points</td></tr>
+</table>
+</div>
+
+<div class="scoring-group">
+<h4>Defense / Special Teams</h4>
+<table class="scoring-table">
+<tr><td>Defensive Touchdown</td><td>6 points</td></tr>
+<tr><td>Safety</td><td>2 points</td></tr>
+<tr><td>Sack</td><td>1 point</td></tr>
+<tr><td>Interception</td><td>2 points</td></tr>
+<tr><td>Fumble Recovery</td><td>2 points</td></tr>
+<tr><td>Blocked Kick</td><td>2 points</td></tr>
+<tr><td>Kick/Punt Return TD</td><td>6 points</td></tr>
+</table>
+</div>
+
+<div class="scoring-group">
+<h4>Defense – Points Allowed</h4>
+<table class="scoring-table">
+<tr><td>0 Points Allowed</td><td>10 points</td></tr>
+<tr><td>1–6 Points Allowed</td><td>7 points</td></tr>
+<tr><td>7–13 Points Allowed</td><td>4 points</td></tr>
+<tr><td>14–20 Points Allowed</td><td>1 point</td></tr>
+<tr><td>21–27 Points Allowed</td><td>0 points</td></tr>
+<tr><td>28–34 Points Allowed</td><td>-1 point</td></tr>
+<tr><td>35+ Points Allowed</td><td>-4 points</td></tr>
+</table>
+</div>
+
+<div class="scoring-group">
+<h4>Kicking</h4>
+<table class="scoring-table">
+<tr><td>Extra Point Made</td><td>1 point</td></tr>
+<tr><td>Field Goal Made (0–39 yards)</td><td>3 points</td></tr>
+<tr><td>Field Goal Made (40–49 yards)</td><td>4 points</td></tr>
+<tr><td>Field Goal Made (50+ yards)</td><td>5 points</td></tr>
+<tr><td>Missed Field Goal</td><td>-1 point</td></tr>
+<tr><td>Missed Extra Point</td><td>-1 point</td></tr>
+</table>
+</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -1305,71 +1274,25 @@ async function loadEspnStandings() {
   return playoffTeams;
 }
 
-async function loadEliminatedTeams() {
-  const playoffYear = NFL_SEASON + 1;
-
-  const url =
-    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${playoffYear}0101-${playoffYear}0228&seasontype=3&limit=100`;
-
-  const response = await fetch(url);
-  if (!response.ok) throw new Error("ESPN playoff scoreboard request failed.");
-
-  const data = await response.json();
-  const events = data.events || [];
-  const eliminated = new Set();
-
-  events.forEach(event => {
-    const competition = event.competitions?.[0];
-    if (!competition) return;
-
-    const completed =
-      competition.status?.type?.completed === true ||
-      event.status?.type?.completed === true;
-
-    if (!completed) return;
-
-    const competitors = competition.competitors || [];
-    if (competitors.length !== 2) return;
-
-    const winner = competitors.find(team => team.winner === true);
-
-    if (winner) {
-      competitors.filter(team => team !== winner).forEach(loser => {
-        const abbreviation = normalizeAbbreviation(loser.team?.abbreviation || "");
-        if (abbreviation) eliminated.add(abbreviation);
-      });
-      return;
-    }
-
-    const first = competitors[0];
-    const second = competitors[1];
-    const firstScore = Number(first.score);
-    const secondScore = Number(second.score);
-
-    if (Number.isFinite(firstScore) && Number.isFinite(secondScore) &&
-        firstScore !== secondScore) {
-      const loser = firstScore < secondScore ? first : second;
-      const abbreviation = normalizeAbbreviation(loser.team?.abbreviation || "");
-      if (abbreviation) eliminated.add(abbreviation);
-    }
-  });
-
-  return eliminated;
-}
-
-/* CREATE TEAM ROW */
-function createBracketTeam(item, eliminatedTeams) {
-  const team = item.team;
-  const abbreviation = item.abbreviation;
-  const eliminated = eliminatedTeams.has(abbreviation);
-
-  const name = getField(team, ["team", "team name", "name"]);
-  const logoUrl = getTeamLogo(name);
-
+/* CREATE BRACKET TEAM ROW */
+function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   const row = document.createElement("div");
   row.className = "bracket-team";
 
+  if (!item) {
+    row.classList.add("tbd");
+    row.textContent = "Awaiting winner";
+    return row;
+  }
+
+  const eliminated = eliminatedTeams.has(item.abbreviation);
+  const advanced = advancedTeams.has(item.abbreviation);
+
   if (eliminated) row.classList.add("eliminated");
+  else if (advanced) row.classList.add("advanced");
+
+  const name = getField(item.team, ["team", "team name", "name"]);
+  const logoUrl = getTeamLogo(name);
 
   if (logoUrl) {
     const logo = document.createElement("img");
@@ -1388,65 +1311,327 @@ function createBracketTeam(item, eliminatedTeams) {
   const teamName = document.createElement("span");
   teamName.className = "bracket-name";
   teamName.textContent = name;
+  teamName.title = name;
   row.appendChild(teamName);
 
   return row;
 }
 
-/* BUILD ONE CONFERENCE */
-function renderConferenceBracket(teams, conference, eliminatedTeams) {
-  const bye = document.getElementById(conference.toLowerCase() + "Bye");
-  const games = document.getElementById(conference.toLowerCase() + "WildCard");
+function makeBracketGame(label, team1, team2, eliminated, advanced) {
+  const game = document.createElement("div");
+  game.className = "bracket-game";
+
+  const heading = document.createElement("div");
+  heading.className = "bracket-game-label";
+  heading.textContent = label;
+  game.appendChild(heading);
+
+  game.appendChild(createBracketTeam(team1, eliminated, advanced));
+  game.appendChild(createBracketTeam(team2, eliminated, advanced));
+
+  return game;
+}
+
+/* BUILD ONE CONFERENCE BRACKET */
+function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
+  const prefix = conference.toLowerCase();
+
+  const bye = document.getElementById(prefix + "Bye");
+  const wildCard = document.getElementById(prefix + "WildCard");
+  const divisional = document.getElementById(prefix + "Divisional");
+  const championship = document.getElementById(prefix + "Championship");
 
   bye.innerHTML = "";
-  games.innerHTML = "";
+  wildCard.innerHTML = "";
+  divisional.innerHTML = "";
+  championship.innerHTML = "";
 
-  const topSeed = teams.find(item => item.displaySeed === 1);
+  const sorted = [...teams].sort((a,b) =>
+    a.displaySeed - b.displaySeed
+  );
 
-  if (topSeed) {
-    const heading = document.createElement("strong");
-    heading.textContent = "NO. 1 SEED · FIRST-ROUND BYE";
-    bye.appendChild(heading);
-    bye.appendChild(createBracketTeam(topSeed, eliminatedTeams));
+  const topSeed = sorted.find(t => t.displaySeed === 1);
+
+  const byeHeading = document.createElement("strong");
+  byeHeading.textContent = "NO. 1 SEED · BYE";
+  bye.appendChild(byeHeading);
+
+  bye.appendChild(
+    createBracketTeam(topSeed, eliminatedTeams, results.advanced)
+  );
+
+  // Wild Card matchups: 2 vs 7, 3 vs 6, 4 vs 5.
+  const wildPairs = [[2,7],[3,6],[4,5]];
+
+  wildPairs.forEach((pair,index) => {
+    const first = sorted.find(t => t.displaySeed === pair[0]);
+    const second = sorted.find(t => t.displaySeed === pair[1]);
+
+    wildCard.appendChild(
+      makeBracketGame(
+        "WILD CARD GAME " + (index + 1),
+        first,
+        second,
+        eliminatedTeams,
+        results.advanced
+      )
+    );
+  });
+
+  // Divisional Round: #1 plays the lowest remaining seed.
+  const remaining = [topSeed, ...(results.wildCardWinners || [])]
+    .filter(Boolean)
+    .sort((a,b) => a.displaySeed - b.displaySeed);
+
+  let divisionalPairs = [];
+
+  if (remaining.length === 4) {
+    divisionalPairs = [
+      [remaining[0], remaining[3]],
+      [remaining[1], remaining[2]]
+    ];
+  } else {
+    divisionalPairs = [[null,null],[null,null]];
   }
 
-  const matchups = [[2,7],[3,6],[4,5]];
-
-  matchups.forEach(pair => {
-    const game = document.createElement("div");
-    game.className = "bracket-game";
-
-    pair.forEach(seedNumber => {
-      const team = teams.find(item => item.displaySeed === seedNumber);
-
-      if (team) {
-        game.appendChild(createBracketTeam(team, eliminatedTeams));
-      } else {
-        const placeholder = document.createElement("div");
-        placeholder.className = "bracket-team tbd";
-        placeholder.textContent = "#" + seedNumber + " TBD";
-        game.appendChild(placeholder);
-      }
-    });
-
-    games.appendChild(game);
+  divisionalPairs.forEach((pair,index) => {
+    divisional.appendChild(
+      makeBracketGame(
+        "DIVISIONAL GAME " + (index + 1),
+        pair[0],
+        pair[1],
+        eliminatedTeams,
+        results.advanced
+      )
+    );
   });
+
+  // Conference Championship.
+  const divisionalWinners = results.divisionalWinners || [];
+
+  championship.appendChild(
+    makeBracketGame(
+      conference + " CHAMPIONSHIP",
+      divisionalWinners[0] || null,
+      divisionalWinners[1] || null,
+      eliminatedTeams,
+      results.advanced
+    )
+  );
 }
 
-/* DRAW AFC AND NFC SEPARATELY */
-function renderBracket(playoffTeams, eliminatedTeams = new Set()) {
-  const afc = playoffTeams
-    .filter(item => item.conference === "AFC")
-    .sort((a,b) => a.displaySeed - b.displaySeed);
+/* DRAW AFC AND NFC */
+function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) {
+  const afc = playoffTeams.filter(item =>
+    item.conference === "AFC"
+  );
 
-  const nfc = playoffTeams
-    .filter(item => item.conference === "NFC")
-    .sort((a,b) => a.displaySeed - b.displaySeed);
+  const nfc = playoffTeams.filter(item =>
+    item.conference === "NFC"
+  );
 
-  renderConferenceBracket(afc, "AFC", eliminatedTeams);
-  renderConferenceBracket(nfc, "NFC", eliminatedTeams);
+  renderConferenceBracket(
+    afc,
+    "AFC",
+    eliminatedTeams,
+    results.AFC || {}
+  );
+
+  renderConferenceBracket(
+    nfc,
+    "NFC",
+    eliminatedTeams,
+    results.NFC || {}
+  );
+
+  const afcChampion = document.getElementById("afcChampion");
+  const nfcChampion = document.getElementById("nfcChampion");
+
+  const afcWinner = results.AFC?.champion;
+  const nfcWinner = results.NFC?.champion;
+
+  function showChampion(element, team, conference) {
+    element.classList.toggle("advanced", !!team);
+
+    if (team) {
+      element.textContent =
+        getField(team.team, ["team", "team name", "name"]) +
+        " · " + conference + " CHAMPION";
+    } else {
+      element.innerHTML =
+        conference + " CHAMPION<br>TO BE DETERMINED";
+    }
+  }
+
+  showChampion(afcChampion, afcWinner, "AFC");
+  showChampion(nfcChampion, nfcWinner, "NFC");
 }
 
+/* GET COMPLETED PLAYOFF GAME WINNER */
+function getGameWinner(event) {
+  const competition = event.competitions?.[0];
+  if (!competition) return null;
+
+  const competitors = competition.competitors || [];
+  if (competitors.length !== 2) return null;
+
+  const completed =
+    competition.status?.type?.completed === true ||
+    event.status?.type?.completed === true;
+
+  if (!completed) return null;
+
+  let winner = competitors.find(team => team.winner === true);
+
+  if (!winner) {
+    const firstScore = Number(competitors[0].score);
+    const secondScore = Number(competitors[1].score);
+
+    if (!Number.isFinite(firstScore) ||
+        !Number.isFinite(secondScore) ||
+        firstScore === secondScore) return null;
+
+    winner = firstScore > secondScore
+      ? competitors[0]
+      : competitors[1];
+  }
+
+  const abbreviation = normalizeAbbreviation(
+    winner.team?.abbreviation || ""
+  );
+
+  return abbreviation || null;
+}
+
+/* IDENTIFY CONFERENCE AND EXCLUDE SUPER BOWL */
+function getEventConference(event, teamLookup) {
+  const competitors = event.competitions?.[0]?.competitors || [];
+
+  if (competitors.length !== 2) return "";
+
+  const conferences = competitors.map(competitor => {
+    const abbreviation = normalizeAbbreviation(
+      competitor.team?.abbreviation || ""
+    );
+
+    return teamLookup.get(abbreviation)?.conference || "";
+  });
+
+  // A Super Bowl has one AFC and one NFC team.
+  // Only return a conference when both teams are from the same conference.
+  if (!conferences[0] || conferences[0] !== conferences[1]) {
+    return "";
+  }
+
+  return conferences[0];
+}
+
+/* LOAD PLAYOFF RESULTS AND ADVANCEMENT PATHS */
+async function loadPlayoffResults(playoffTeams) {
+  const playoffYear = NFL_SEASON + 1;
+
+  const url =
+    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${playoffYear}0101-${playoffYear}0228&seasontype=3&limit=100`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("ESPN playoff scoreboard request failed.");
+  }
+
+  const data = await response.json();
+
+  const teamLookup = new Map();
+
+  playoffTeams.forEach(team => {
+    teamLookup.set(team.abbreviation, team);
+  });
+
+  const events = (data.events || []).slice().sort((a,b) =>
+    new Date(a.date) - new Date(b.date)
+  );
+
+  const conferenceGames = {
+    AFC: [],
+    NFC: []
+  };
+
+  events.forEach(event => {
+    const conference = getEventConference(event, teamLookup);
+
+    if (!conference) return;
+
+    conferenceGames[conference].push({
+      event,
+      winner: getGameWinner(event)
+    });
+  });
+
+  const results = {
+    AFC: {
+      wildCardWinners: [],
+      divisionalWinners: [],
+      champion: null,
+      advanced: new Set()
+    },
+    NFC: {
+      wildCardWinners: [],
+      divisionalWinners: [],
+      champion: null,
+      advanced: new Set()
+    }
+  };
+
+  const eliminated = new Set();
+
+  for (const conference of ["AFC", "NFC"]) {
+    const games = conferenceGames[conference];
+
+    games.forEach((game,index) => {
+      const competitors =
+        game.event.competitions?.[0]?.competitors || [];
+
+      const winner = game.winner;
+      if (!winner) return;
+
+      const round = index < 3
+        ? "wildCard"
+        : index < 5
+          ? "divisional"
+          : "championship";
+
+      results[conference].advanced.add(winner);
+
+      if (round === "wildCard") {
+        const team = teamLookup.get(winner);
+        if (team) results[conference].wildCardWinners.push(team);
+      }
+
+      if (round === "divisional") {
+        const team = teamLookup.get(winner);
+        if (team) results[conference].divisionalWinners.push(team);
+      }
+
+      if (round === "championship") {
+        results[conference].champion = teamLookup.get(winner) || null;
+      }
+
+      competitors.forEach(competitor => {
+        const abbreviation = normalizeAbbreviation(
+          competitor.team?.abbreviation || ""
+        );
+
+        if (abbreviation && abbreviation !== winner) {
+          eliminated.add(abbreviation);
+        }
+      });
+    });
+  }
+
+  return { eliminated, results };
+}
+
+/* REFRESH PLAYOFF TRACKER */
 async function refreshPlayoffTracker() {
   const status = document.getElementById("playoffStatus");
 
@@ -1460,17 +1645,20 @@ async function refreshPlayoffTracker() {
   try {
     const playoffTeams = await loadEspnStandings();
 
-    status.textContent = "CHECKING COMPLETED PLAYOFF GAMES...";
+    status.textContent = "UPDATING PLAYOFF BRACKET...";
 
     let eliminatedTeams = new Set();
+    let results = {};
 
     try {
-      eliminatedTeams = await loadEliminatedTeams();
+      const playoffData = await loadPlayoffResults(playoffTeams);
+      eliminatedTeams = playoffData.eliminated;
+      results = playoffData.results;
     } catch (gameError) {
       console.warn("Could not retrieve playoff results:", gameError);
     }
 
-    renderBracket(playoffTeams, eliminatedTeams);
+    renderBracket(playoffTeams, eliminatedTeams, results);
 
     const eliminatedCount = playoffTeams.filter(item =>
       eliminatedTeams.has(item.abbreviation)
@@ -1493,6 +1681,7 @@ async function refreshPlayoffTracker() {
   }
 }
 
+/* LOAD LEAGUE DATA */
 async function loadLeagueData() {
   try {
     const rows = await loadCSV("leaderboard.csv");
@@ -1586,10 +1775,12 @@ async function loadLeagueData() {
   }
 }
 
+/* SEARCH MANAGERS */
 document.getElementById("search").addEventListener("input", e => {
   renderLeaderboard(e.target.value);
 });
 
+/* NAVIGATION TABS */
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
@@ -1599,8 +1790,10 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
+/* INITIAL LOAD */
 loadLeagueData();
 
+/* REFRESH PLAYOFF DATA EVERY 30 MINUTES */
 setInterval(() => {
   if (teamDatabase.length) refreshPlayoffTracker();
 }, 30 * 60 * 1000);
