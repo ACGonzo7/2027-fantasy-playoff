@@ -282,19 +282,19 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <section class="tab-content" id="playoffs">
 <div class="section-heading">
 <h2>Playoff Center</h2>
-<span>14 TEAM TRACKER · ESPN DATA</span>
+<span>14 TEAM TRACKER</span>
 </div>
 <div class="playoff-grid">
 <div class="conference">
 <h3>AFC</h3>
-<div class="team-list" id="afc"><span>Loading ESPN standings...</span></div>
+<div class="team-list" id="afc"><span>Loading NFL standings...</span></div>
 </div>
 <div class="conference">
 <h3>NFC</h3>
-<div class="team-list" id="nfc"><span>Loading ESPN standings...</span></div>
+<div class="team-list" id="nfc"><span>Loading NFL standings...</span></div>
 </div>
 </div>
-<p class="preview-note" id="playoffStatus">CONNECTING TO ESPN FOR CURRENT PLAYOFF STANDINGS...</p>
+<p class="preview-note" id="playoffStatus">CONNECTING TO CURRENT NFL STANDINGS...</p>
 </section>
 
 <section class="tab-content" id="scoring">
@@ -973,24 +973,44 @@ function showRoster(manager, row) {
    AUTOMATIC ESPN PLAYOFF TRACKER
    ========================================== */
 
-/* Read ESPN stats whether they arrive as an array or object */
+/* Convert ESPN stat values into usable numbers */
 function getEspnStat(entry, possibleNames) {
   if (!entry) return null;
+
+  const wantedNames = possibleNames.map(name =>
+    String(name).toLowerCase().replace(/[^a-z0-9]/g, "")
+  );
 
   const stats = entry.stats || [];
 
   if (Array.isArray(stats)) {
-    const found = stats.find(stat =>
-      possibleNames.includes(String(stat.name || "").toLowerCase()) ||
-      possibleNames.includes(String(stat.abbreviation || "").toLowerCase())
-    );
+    const found = stats.find(stat => {
+      const statNames = [
+        stat.name,
+        stat.abbreviation,
+        stat.displayName,
+        stat.shortDisplayName
+      ];
+
+      return statNames.some(name =>
+        wantedNames.includes(
+          String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "")
+        )
+      );
+    });
 
     if (found) {
-      return Number(found.value ?? found.displayValue);
+      const value = Number(found.value ?? found.displayValue);
+      return Number.isFinite(value) ? value : null;
     }
   } else if (typeof stats === "object") {
-    for (const name of possibleNames) {
-      if (stats[name] !== undefined) return Number(stats[name]);
+    for (const key of Object.keys(stats)) {
+      const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+      if (wantedNames.includes(normalizedKey)) {
+        const value = Number(stats[key]);
+        return Number.isFinite(value) ? value : null;
+      }
     }
   }
 
@@ -1026,16 +1046,44 @@ function collectStandingsEntries(node, results = []) {
 function findTeamByEspnEntry(entry) {
   const espnTeam = entry.team || {};
   const abbreviation = normalizeAbbreviation(espnTeam.abbreviation || "");
-  const displayName = espnTeam.displayName || espnTeam.name || "";
 
-  let match = teamDatabase.find(team =>
-    normalizeAbbreviation(getField(team, [
-      "abbreviation", "abbr", "team abbreviation"
-    ])) === abbreviation
-  );
+  let match = null;
 
-  if (!match && displayName) {
-    match = findTeamRecord(displayName);
+  if (abbreviation) {
+    match = teamDatabase.find(team =>
+      normalizeAbbreviation(getField(team, [
+        "abbreviation", "abbr", "team abbreviation"
+      ])) === abbreviation
+    );
+  }
+
+  /* Backup match using ESPN team ID */
+  if (!match && espnTeam.id) {
+    const espnId = Number(espnTeam.id);
+
+    const matchingAbbreviation = Object.keys(ESPN_TEAM_IDS).find(key =>
+      ESPN_TEAM_IDS[key] === espnId
+    );
+
+    if (matchingAbbreviation) {
+      match = teamDatabase.find(team =>
+        normalizeAbbreviation(getField(team, [
+          "abbreviation", "abbr", "team abbreviation"
+        ])) === matchingAbbreviation
+      );
+    }
+  }
+
+  /* Final backup match using the full team name */
+  if (!match) {
+    const displayName =
+      espnTeam.displayName ||
+      espnTeam.name ||
+      "";
+
+    if (displayName) {
+      match = findTeamRecord(displayName);
+    }
   }
 
   return match || null;
@@ -1049,7 +1097,7 @@ function getTeamConference(team) {
 /* Load current NFL standings from ESPN */
 async function loadEspnStandings() {
   const url =
-    `https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=${NFL_SEASON}&sort=playoffseed:asc`;
+    `https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=${NFL_SEASON}&seasontype=2&sort=playoffseed:asc`;
 
   const response = await fetch(url);
 
@@ -1060,49 +1108,98 @@ async function loadEspnStandings() {
   const data = await response.json();
   const entries = collectStandingsEntries(data);
 
+  if (!entries.length) {
+    throw new Error("ESPN did not return any recognizable standings entries.");
+  }
+
+  /* Convert ESPN entries into our teams.csv records */
   const mapped = entries.map(entry => {
     const team = findTeamByEspnEntry(entry);
 
     if (!team) return null;
 
+    let wins = getEspnStat(entry, ["wins", "win"]);
+    let losses = getEspnStat(entry, ["losses", "loss"]);
+
+    let winPercent = getEspnStat(entry, [
+      "winpercent",
+      "winpercentage",
+      "winpct",
+      "win_pct",
+      "leaguewinpercent"
+    ]);
+
+    /* Use ESPN's playoff seed when available */
+    const seed = getEspnStat(entry, [
+      "playoffseed",
+      "playoff_seed",
+      "seed"
+    ]);
+
+    const pointDifferential = getEspnStat(entry, [
+      "pointdifferential",
+      "differential",
+      "pointdiff"
+    ]);
+
+    /* Calculate win percentage if ESPN did not provide it */
+    if (
+      winPercent === null &&
+      wins !== null &&
+      losses !== null &&
+      wins + losses > 0
+    ) {
+      winPercent = wins / (wins + losses);
+    }
+
+    const abbreviation = normalizeAbbreviation(
+      getField(team, [
+        "abbreviation",
+        "abbr",
+        "team abbreviation"
+      ])
+    );
+
     return {
       team,
-      seed: getEspnStat(entry, [
-        "playoffseed",
-        "playoff_seed",
-        "clincher"
-      ]),
-      wins: getEspnStat(entry, ["wins", "win"]),
-      losses: getEspnStat(entry, ["losses", "loss"]),
-      winPercent: getEspnStat(entry, [
-        "winpercent",
-        "win_pct",
-        "leaguewinpercent"
-      ]),
-      pointDifferential: getEspnStat(entry, [
-        "pointdifferential",
-        "differential"
-      ])
+      abbreviation,
+      seed: seed !== null && seed > 0 ? seed : null,
+      wins,
+      losses,
+      winPercent,
+      pointDifferential
     };
   }).filter(Boolean);
 
-  if (!mapped.length) {
-    throw new Error("ESPN standings returned no recognizable teams.");
-  }
+  /* Remove duplicate teams if ESPN lists them in multiple places */
+  const uniqueTeams = new Map();
 
-  const afc = mapped.filter(item =>
+  mapped.forEach(item => {
+    uniqueTeams.set(item.abbreviation, item);
+  });
+
+  const teams = [...uniqueTeams.values()];
+
+  /* Separate the AFC and NFC */
+  const afc = teams.filter(item =>
     getTeamConference(item.team) === "AFC"
   );
 
-  const nfc = mapped.filter(item =>
+  const nfc = teams.filter(item =>
     getTeamConference(item.team) === "NFC"
   );
 
+  if (afc.length < 7 || nfc.length < 7) {
+    throw new Error(
+      "ESPN standings did not provide enough teams for both conferences. " +
+      "AFC: " + afc.length + ", NFC: " + nfc.length
+    );
+  }
+
   /*
-    ESPN generally supplies playoff seeds.
-    If seeds are missing, sort by win percentage and
-    record as a best-effort projected playoff picture.
-    Official NFL tie-breakers may differ.
+    Sort by ESPN playoff seed whenever available.
+    If seeds are unavailable, use win percentage and record.
+    The fallback is a projected order, not an official NFL tiebreaker.
   */
   function sortConference(list) {
     list.sort((a, b) => {
@@ -1110,16 +1207,30 @@ async function loadEspnStandings() {
         return a.seed - b.seed;
       }
 
-      if (a.winPercent !== null && b.winPercent !== null &&
-          a.winPercent !== b.winPercent) {
+      if (a.seed !== null && b.seed === null) return -1;
+      if (a.seed === null && b.seed !== null) return 1;
+
+      if (
+        a.winPercent !== null &&
+        b.winPercent !== null &&
+        a.winPercent !== b.winPercent
+      ) {
         return b.winPercent - a.winPercent;
       }
 
-      if (a.wins !== null && b.wins !== null && a.wins !== b.wins) {
+      if (
+        a.wins !== null &&
+        b.wins !== null &&
+        a.wins !== b.wins
+      ) {
         return b.wins - a.wins;
       }
 
-      if (a.losses !== null && b.losses !== null && a.losses !== b.losses) {
+      if (
+        a.losses !== null &&
+        b.losses !== null &&
+        a.losses !== b.losses
+      ) {
         return a.losses - b.losses;
       }
 
@@ -1130,6 +1241,7 @@ async function loadEspnStandings() {
   sortConference(afc);
   sortConference(nfc);
 
+  /* Select the top seven teams from each conference */
   const playoffTeams = [];
 
   afc.slice(0, 7).forEach((item, index) => {
@@ -1154,6 +1266,14 @@ async function loadEspnStandings() {
       " playoff teams instead of 14."
     );
   }
+
+  console.log("NFL playoff standings loaded from ESPN.");
+  console.log("AFC:", afc.slice(0, 7).map(item =>
+    item.displayName || getField(item.team, ["team", "team name", "name"])
+  ));
+  console.log("NFC:", nfc.slice(0, 7).map(item =>
+    getField(item.team, ["team", "team name", "name"])
+  ));
 
   return playoffTeams;
 }
@@ -1329,7 +1449,7 @@ async function refreshPlayoffTracker() {
     return;
   }
 
-  status.textContent = "RETRIEVING CURRENT ESPN NFL STANDINGS...";
+  status.textContent = "RETRIEVING CURRENT NFL STANDINGS...";
 
   try {
     const playoffTeams = await loadEspnStandings();
@@ -1346,15 +1466,12 @@ async function refreshPlayoffTracker() {
 
     renderTeams(playoffTeams, eliminatedTeams);
 
-    const eliminatedCount = playoffTeams.filter(item => {
-      const abbreviation = normalizeAbbreviation(
-        getField(item.team, ["abbreviation", "abbr", "team abbreviation"])
-      );
-      return eliminatedTeams.has(abbreviation);
-    }).length;
+    const eliminatedCount = playoffTeams.filter(item =>
+      eliminatedTeams.has(item.abbreviation)
+    ).length;
 
     status.textContent =
-      "ESPN STANDINGS · 14 TEAMS · " +
+      "CURRENT NFL STANDINGS · 14 TEAMS · " +
       eliminatedCount +
       " ELIMINATED · LAST UPDATED " +
       new Date().toLocaleTimeString([], {
@@ -1366,7 +1483,7 @@ async function refreshPlayoffTracker() {
     console.error("Playoff tracker error:", error);
 
     status.textContent =
-      "ESPN STANDINGS COULD NOT BE LOADED. " +
+      "NFL STANDINGS COULD NOT BE LOADED. " +
       "PLEASE REFRESH THE PAGE TO TRY AGAIN.";
   }
 }
