@@ -306,14 +306,14 @@ async function loadLeagueData() {
   try {
     const rows = await loadCSV("leaderboard.csv");
 
-    leaderboard = rows.filter(r =>
-      r.name &&
-      r.name !== "0" &&
-      ["true","yes","1","submitted"].includes(
-        (r.submitted || "").toLowerCase()
-      )
-    );
-
+    leaderboard = rows
+      .filter(r => r.name && r.name !== "0")
+      .map(r => ({
+        ...r,
+        rank: r.rank,
+        playersremaining: r["players remaining"]
+      }));
+    
     leaderboard.sort((a,b) => Number(b.score||0)-Number(a.score||0));
     renderSummary(leaderboard.length);
     renderLeaderboard();
