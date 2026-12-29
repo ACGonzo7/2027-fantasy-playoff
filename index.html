@@ -32,4 +32,16 @@ function render(q=""){standings.innerHTML="";managers.filter(m=>m[0].toLowerCase
 render();document.getElementById("search").addEventListener("input",e=>render(e.target.value));
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));btn.classList.add("active");document.getElementById(btn.dataset.tab).classList.add("active")}));
 </script>
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = https://pcdbgcatvrgswpnvrvdd.supabase.co/rest/v1/;
+const SUPABASE_KEY = sb_publishable_FPm23VPJGsrg5jZrV-55DA_3n9sHzp8;
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body></html>
