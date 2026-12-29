@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -27,21 +28,18 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .payouts span{background:#59b5df99;border:1px solid #8ad9f1;border-radius:7px;padding:5px 7px;font-size:9px}
 .payouts b{margin-left:7px}
 
-/* GOLD, SILVER AND BRONZE PRIZE COLORS */
 .payouts span:first-child{
   background:#80651b;
   border-color:#f5c542;
   color:#fff1b5;
 }
 .payouts span:first-child b{color:#ffd95a}
-
 .payouts span:nth-child(2){
   background:#53616e;
   border-color:#c7d0d9;
   color:#f0f3f6;
 }
 .payouts span:nth-child(2) b{color:#ffffff}
-
 .payouts .bronze-payout{
   background:#754626;
   border-color:#cd7f32;
@@ -80,7 +78,6 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 .roster-details{grid-column:1/-1;width:100%;margin-top:12px;padding:15px;background:#082b49;border:1px solid #70b9d9;border-radius:11px}
 .roster-details h3{margin:0 0 12px;font-size:15px;color:#6df0f2}
 
-/* ROSTER TABLE */
 .roster-header,.roster-line{
   display:grid;
   grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;
@@ -103,7 +100,6 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 .roster-line .eliminated{color:#ff9da8}
 .roster-line .active-player{color:#b5ffb6}
 
-/* PLAYER HEADSHOTS AND TEAM LOGOS */
 .roster-player-cell{
   display:flex;
   align-items:center;
@@ -140,6 +136,15 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
   border-radius:50%;
   padding:2px;
   background:#ffffff;
+  border:1px solid #b5e9fa;
+}
+
+.player-image-wrap.logo-only .player-team-logo{
+  position:absolute;
+  inset:2px;
+  width:36px;
+  height:36px;
+  padding:3px;
   border:1px solid #b5e9fa;
 }
 
@@ -203,6 +208,11 @@ footer{gap:8px;flex-direction:column}
 .player-image-wrap{flex-basis:36px;width:36px;height:36px}
 .player-headshot{width:36px;height:36px}
 .player-team-logo{width:17px;height:17px;right:-4px;bottom:-3px}
+.player-image-wrap.logo-only .player-team-logo{
+  inset:2px;
+  width:30px;
+  height:30px;
+}
 .roster-player-cell{gap:7px}
 .position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .scoring-columns{grid-template-columns:1fr}
@@ -213,7 +223,7 @@ footer{gap:8px;flex-direction:column}
 
 <body>
 <header class="topbar">
-<a class="brand" href="#">🏈 2027 <b>FANTASY</b> NFL PLAYOFFS </a>
+<a class="brand" href="#">🏈 2027 <b>FANTASY</b> NFL PLAYOFFS</a>
 </header>
 
 <main>
@@ -272,124 +282,64 @@ footer{gap:8px;flex-direction:column}
 <p class="preview-note">Team status will update from the commissioner workbook.</p>
 </section>
 
-<!-- RULES AND SCORING -->
 <section class="tab-content" id="scoring">
 <div class="section-heading">
 <h2>Scoring & League Rules</h2>
 </div>
 
 <div class="rules-section">
-
   <div class="rules-panel">
     <h3>1. Roster Requirements</h3>
-    <p class="rules-intro">
-      Every roster must meet the following position requirements.
-    </p>
-
+    <p class="rules-intro">Every roster must meet the following position requirements.</p>
     <div class="position-grid">
-
-      <div class="position-card">
-        <div class="position-name">Quarterback (QB)</div>
-        <div class="position-count">5 <small>players</small></div>
-      </div>
-
-      <div class="position-card">
-        <div class="position-name">Running Back (RB)</div>
-        <div class="position-count">5 <small>players</small></div>
-      </div>
-
-      <div class="position-card">
-        <div class="position-name">Wide Receiver (WR)</div>
-        <div class="position-count">6 <small>players</small></div>
-      </div>
-
-      <div class="position-card">
-        <div class="position-name">Tight End (TE)</div>
-        <div class="position-count">3 <small>players</small></div>
-      </div>
-
-      <div class="position-card">
-        <div class="position-name">Kicker (K)</div>
-        <div class="position-count">3 <small>players</small></div>
-      </div>
-
-      <div class="position-card">
-        <div class="position-name">Defense (DEF)</div>
-        <div class="position-count">4 <small>players</small></div>
-      </div>
-
-      <div class="position-card">
-        <div class="position-name">Mega Super Flex</div>
-        <div class="position-count">4 <small>players</small></div>
-      </div>
-
+      <div class="position-card"><div class="position-name">Quarterback (QB)</div><div class="position-count">5 <small>players</small></div></div>
+      <div class="position-card"><div class="position-name">Running Back (RB)</div><div class="position-count">5 <small>players</small></div></div>
+      <div class="position-card"><div class="position-name">Wide Receiver (WR)</div><div class="position-count">6 <small>players</small></div></div>
+      <div class="position-card"><div class="position-name">Tight End (TE)</div><div class="position-count">3 <small>players</small></div></div>
+      <div class="position-card"><div class="position-name">Kicker (K)</div><div class="position-count">3 <small>players</small></div></div>
+      <div class="position-card"><div class="position-name">Defense (DEF)</div><div class="position-count">4 <small>players</small></div></div>
+      <div class="position-card"><div class="position-name">Mega Super Flex</div><div class="position-count">4 <small>players</small></div></div>
     </div>
-
-    <div class="roster-total">
-      <span>Total Roster Size</span>
-      <strong>30</strong>
-    </div>
-
+    <div class="roster-total"><span>Total Roster Size</span><strong>30</strong></div>
     <p class="rules-note">
       <strong>14-Team Requirement:</strong>
-      Every roster must include at least one player from each of the
-      14 NFL playoff teams.
+      Every roster must include at least one player from each of the 14 NFL playoff teams.
       <br><br>
       <strong>Mega Super Flex:</strong>
-      All four Mega Super Flex positions can be filled by any position,
-      including Quarterback, Running Back, Wide Receiver, Tight End,
-      Kicker, or Defense.
+      All four Mega Super Flex positions can be filled by any position, including Quarterback, Running Back, Wide Receiver, Tight End, Kicker, or Defense.
     </p>
   </div>
 
   <div class="rules-panel">
     <h3>2. League Scoring System</h3>
-    <p class="rules-intro">
-      Players earn fantasy points based on their performance in
-      completed NFL playoff games. Fractional points are awarded
-      for passing, rushing, and receiving yards.
-    </p>
-
+    <p class="rules-intro">Players earn fantasy points based on their performance in completed NFL playoff games. Fractional points are awarded for passing, rushing, and receiving yards.</p>
     <div class="scoring-columns">
-
       <div class="scoring-group">
         <h4>Passing</h4>
         <table class="scoring-table">
           <tr><td>Passing Touchdown</td><td>4 points</td></tr>
-          <tr>
-            <td>Passing Yards</td>
-            <td>0.04 / yard<small>(1 point per 25 yards)</small></td>
-          </tr>
+          <tr><td>Passing Yards</td><td>0.04 / yard<small>(1 point per 25 yards)</small></td></tr>
           <tr><td>Interception Thrown</td><td>-2 points</td></tr>
           <tr><td>2-Point Conversion</td><td>2 points</td></tr>
         </table>
       </div>
-
       <div class="scoring-group">
         <h4>Rushing</h4>
         <table class="scoring-table">
           <tr><td>Rushing Touchdown</td><td>6 points</td></tr>
-          <tr>
-            <td>Rushing Yards</td>
-            <td>0.1 / yard<small>(1 point per 10 yards)</small></td>
-          </tr>
+          <tr><td>Rushing Yards</td><td>0.1 / yard<small>(1 point per 10 yards)</small></td></tr>
           <tr><td>2-Point Conversion</td><td>2 points</td></tr>
         </table>
       </div>
-
       <div class="scoring-group">
         <h4>Receiving</h4>
         <table class="scoring-table">
           <tr><td>Receiving Touchdown</td><td>6 points</td></tr>
-          <tr>
-            <td>Receiving Yards</td>
-            <td>0.1 / yard<small>(1 point per 10 yards)</small></td>
-          </tr>
+          <tr><td>Receiving Yards</td><td>0.1 / yard<small>(1 point per 10 yards)</small></td></tr>
           <tr><td>Reception</td><td>0.5 points</td></tr>
           <tr><td>2-Point Conversion</td><td>2 points</td></tr>
         </table>
       </div>
-
       <div class="scoring-group">
         <h4>Defense / Special Teams</h4>
         <table class="scoring-table">
@@ -402,7 +352,6 @@ footer{gap:8px;flex-direction:column}
           <tr><td>Kick/Punt Return TD</td><td>6 points</td></tr>
         </table>
       </div>
-
       <div class="scoring-group">
         <h4>Defense – Points Allowed</h4>
         <table class="scoring-table">
@@ -415,7 +364,6 @@ footer{gap:8px;flex-direction:column}
           <tr><td>35+ Points Allowed</td><td>-4 points</td></tr>
         </table>
       </div>
-
       <div class="scoring-group">
         <h4>Kicking</h4>
         <table class="scoring-table">
@@ -427,10 +375,8 @@ footer{gap:8px;flex-direction:column}
           <tr><td>Missed Extra Point</td><td>-1 point</td></tr>
         </table>
       </div>
-
     </div>
   </div>
-
 </div>
 </section>
 
@@ -442,6 +388,18 @@ footer{gap:8px;flex-direction:column}
 
 <script>
 const ENTRY_FEE = 25;
+
+/* ESPN TEAM IDS FOR ALL 32 NFL TEAMS */
+const ESPN_TEAM_IDS = {
+  ARI:22, ATL:1, BAL:33, BUF:2,
+  CAR:29, CHI:3, CIN:4, CLE:5,
+  DAL:6, DEN:7, DET:8, GB:9,
+  HOU:34, IND:11, JAX:30, KC:12,
+  LV:13, LAC:24, LAR:14, MIA:15,
+  MIN:16, NE:17, NO:18, NYG:19,
+  NYJ:20, PHI:21, PIT:23, SF:25,
+  SEA:26, TB:27, TEN:10, WAS:28
+};
 
 function parseCSVRows(text) {
   const rows = [];
@@ -501,6 +459,7 @@ let leaderboard = [];
 let rosters = [];
 let playerDatabase = [];
 let teamDatabase = [];
+let espnPlayerDatabase = new Map();
 
 /* GET THE FIRST AVAILABLE VALUE FROM A CSV RECORD */
 function getField(record, names) {
@@ -523,9 +482,13 @@ function normalizeName(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 
-/* FIND A PLAYER IN PLAYERS.CSV */
+/* FIND A PLAYER IN THE AUTOMATIC ESPN DATABASE OR PLAYERS.CSV */
 function findPlayerRecord(playerName) {
   const target = normalizeName(playerName);
+
+  if (espnPlayerDatabase.has(target)) {
+    return espnPlayerDatabase.get(target);
+  }
 
   return playerDatabase.find(player => {
     const name = getField(player, [
@@ -557,7 +520,6 @@ function findTeamRecord(teamName) {
     );
   });
 
-  // Also allow matching a full team name against a partial name.
   if (!match) {
     match = teamDatabase.find(team => {
       const possibleNames = [
@@ -587,7 +549,6 @@ function getPlayerTeam(playerName, playerRecord) {
     "abbr"
   ]);
 
-  // For defenses such as Rams Defense, use the team name.
   if (!teamName && /defense$/i.test(playerName)) {
     teamName = playerName.replace(/defense$/i, "").trim();
   }
@@ -611,9 +572,11 @@ function getTeamLogo(teamName) {
   ]);
 }
 
-/* GET THE PLAYER HEADSHOT URL */
+/* GET A PLAYER HEADSHOT URL */
 function getPlayerHeadshot(playerRecord) {
-  return getField(playerRecord, [
+  if (!playerRecord) return "";
+
+  const suppliedUrl = getField(playerRecord, [
     "headshot_url",
     "headshot url",
     "headshot",
@@ -626,14 +589,34 @@ function getPlayerHeadshot(playerRecord) {
     "image url",
     "image"
   ]);
+
+  if (suppliedUrl) return suppliedUrl;
+
+  const espnId = getField(playerRecord, [
+    "espn_id",
+    "espn id",
+    "player_id",
+    "player id",
+    "id"
+  ]);
+
+  if (espnId) {
+    return `https://a.espncdn.com/i/headshots/nfl/players/full/${encodeURIComponent(espnId)}.png`;
+  }
+
+  return "";
 }
 
-/* CREATE THE PLAYER IMAGE AND TEAM LOGO */
+/* CREATE PLAYER HEADSHOT AND TEAM LOGO */
 function createPlayerImage(playerName, playerRecord, teamLogo) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "player-image-wrap";
-
   const headshotUrl = getPlayerHeadshot(playerRecord);
+  const wrapper = document.createElement("div");
+
+  if (!headshotUrl && !teamLogo) {
+    return null;
+  }
+
+  wrapper.className = "player-image-wrap";
 
   if (headshotUrl) {
     const headshot = document.createElement("img");
@@ -644,9 +627,17 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
 
     headshot.onerror = () => {
       headshot.remove();
+
+      if (teamLogo) {
+        wrapper.classList.add("logo-only");
+      } else {
+        wrapper.remove();
+      }
     };
 
     wrapper.appendChild(headshot);
+  } else {
+    wrapper.classList.add("logo-only");
   }
 
   if (teamLogo) {
@@ -658,6 +649,7 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
 
     logo.onerror = () => {
       logo.remove();
+      if (!headshotUrl) wrapper.remove();
     };
 
     wrapper.appendChild(logo);
@@ -666,25 +658,117 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
   return wrapper;
 }
 
+/* LOAD PLAYER ROSTERS FROM ESPN FOR ALL 32 TEAMS */
+async function loadEspnPlayers() {
+  espnPlayerDatabase.clear();
+
+  const requests = Object.entries(ESPN_TEAM_IDS).map(
+    async ([abbreviation, teamId]) => {
+      const url =
+        `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster?limit=1000`;
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("ESPN roster unavailable for " + abbreviation);
+      }
+
+      const data = await response.json();
+
+      const team = teamDatabase.find(t =>
+        getField(t, ["abbreviation", "abbr", "team abbreviation"])
+          .toUpperCase() === abbreviation
+      );
+
+      if (!team) {
+        console.warn("Team not found in teams.csv:", abbreviation);
+        return 0;
+      }
+
+      let added = 0;
+
+      function processNode(node) {
+        if (!node) return;
+
+        if (Array.isArray(node)) {
+          node.forEach(processNode);
+          return;
+        }
+
+        if (typeof node !== "object") return;
+
+        if (node.id && node.fullName) {
+          const player = {
+            player: node.fullName,
+            team: getField(team, ["team", "team name", "name"]),
+            position:
+              node.position?.abbreviation ||
+              node.position?.name ||
+              "",
+            espn_id: String(node.id),
+            abbreviation
+          };
+
+          espnPlayerDatabase.set(
+            normalizeName(player.player),
+            player
+          );
+
+          added++;
+          return;
+        }
+
+        if (node.items) processNode(node.items);
+        if (node.athletes) processNode(node.athletes);
+      }
+
+      processNode(data.athletes);
+
+      console.log(
+        abbreviation + ": " + added + " players loaded from ESPN"
+      );
+
+      return added;
+    }
+  );
+
+  const results = await Promise.allSettled(requests);
+
+  const successful = results.filter(
+    result => result.status === "fulfilled"
+  ).length;
+
+  const totalPlayers = [...espnPlayerDatabase.values()].length;
+
+  console.log(
+    "ESPN player database: " +
+    totalPlayers +
+    " players loaded from " +
+    successful +
+    " of 32 teams."
+  );
+
+  return totalPlayers;
+}
+
+/* LOAD A CSV FILE */
 async function loadCSV(file) {
   const response = await fetch("data/" + file + "?v=" + Date.now());
   if (!response.ok) throw new Error(file + " not found");
   return parseCSV(await response.text());
 }
 
+/* LOAD ROSTER CSV */
 async function loadRosterRows(file) {
   const response = await fetch("data/" + file + "?v=" + Date.now());
   if (!response.ok) throw new Error(file + " not found");
   return parseCSVRows(await response.text());
 }
 
+/* PRIZE POOL */
 function renderSummary(entries) {
   const total = entries * ENTRY_FEE;
-
-  // Third place receives their entry fee back.
   const thirdPlaceRefund = entries >= 3 ? ENTRY_FEE : 0;
-
-  // First and second split the remaining pot 75% / 25%.
   const payoutPot = total - thirdPlaceRefund;
   const firstPlace = payoutPot * 0.75;
   const secondPlace = payoutPot * 0.25;
@@ -697,6 +781,7 @@ function renderSummary(entries) {
   document.getElementById("third").textContent = money(thirdPlaceRefund);
 }
 
+/* LEADERBOARD */
 function renderLeaderboard(query="") {
   const container = document.getElementById("standings");
   container.innerHTML = "";
@@ -712,11 +797,8 @@ function renderLeaderboard(query="") {
 
   filtered.forEach(m => {
     const row = document.createElement("article");
-
-    // Use the overall ranking, even when the list is filtered by search.
     const overallRank = leaderboard.indexOf(m) + 1;
 
-    // Keep all leaderboard rows in their original blue styling.
     row.className = "standing";
 
     row.innerHTML = `
@@ -730,6 +812,7 @@ function renderLeaderboard(query="") {
     row.querySelector(".manager").textContent = m.name;
 
     const button = row.querySelector(".view");
+
     button.addEventListener("click", () => {
       const existing = row.querySelector(".roster-details");
 
@@ -747,6 +830,7 @@ function renderLeaderboard(query="") {
   });
 }
 
+/* DISPLAY A MANAGER'S ROSTER */
 function showRoster(manager, row) {
   const details = document.createElement("div");
   details.className = "roster-details";
@@ -780,17 +864,14 @@ function showRoster(manager, row) {
       const line = document.createElement("div");
       line.className = "roster-line";
 
-      // Look up the player and their team.
       const playerRecord = findPlayerRecord(p.player);
       const playerTeam = getPlayerTeam(p.player, playerRecord);
       const teamLogo = getTeamLogo(playerTeam);
 
-      // Position
       const position = document.createElement("span");
       position.textContent = p.position || "";
       line.appendChild(position);
 
-      // Player headshot, team logo, and player name.
       const playerCell = document.createElement("span");
       playerCell.className = "roster-player-cell";
 
@@ -800,7 +881,9 @@ function showRoster(manager, row) {
         teamLogo
       );
 
-      playerCell.appendChild(imageWrap);
+      if (imageWrap) {
+        playerCell.appendChild(imageWrap);
+      }
 
       const playerName = document.createElement("span");
       playerName.className = "player-name-text";
@@ -809,7 +892,6 @@ function showRoster(manager, row) {
       playerCell.appendChild(playerName);
       line.appendChild(playerCell);
 
-      // Player status
       const status = document.createElement("span");
       status.textContent = p.status || "";
 
@@ -821,7 +903,6 @@ function showRoster(manager, row) {
 
       line.appendChild(status);
 
-      // Player points
       const points = document.createElement("span");
       points.textContent = (p.points || "0") + " pts";
       line.appendChild(points);
@@ -833,6 +914,7 @@ function showRoster(manager, row) {
   row.appendChild(details);
 }
 
+/* LOAD ALL LEAGUE DATA */
 async function loadLeagueData() {
   try {
     const rows = await loadCSV("leaderboard.csv");
@@ -855,26 +937,35 @@ async function loadLeagueData() {
     document.getElementById("dataStatus").textContent =
       "WORKBOOK DATA LOADED · " + leaderboard.length + " SUBMITTED ROSTERS";
 
-    // LOAD PLAYER DATABASE FOR HEADSHOTS AND TEAM INFORMATION.
-    try {
-      playerDatabase = await loadCSV("players.csv");
-      console.log("Player database loaded:", playerDatabase.length);
-    } catch(e) {
-      playerDatabase = [];
-      console.log("Player database not uploaded yet:", e);
-    }
-
-    // LOAD TEAM DATABASE FOR LOGOS.
+    /* LOAD TEAMS FIRST SO ESPN PLAYERS CAN BE MATCHED TO LOGOS */
     try {
       teamDatabase = await loadCSV("teams.csv");
       renderTeams(teamDatabase);
       console.log("Team database loaded:", teamDatabase.length);
     } catch(e) {
       teamDatabase = [];
-      console.log("Team database not uploaded yet:", e);
+      console.log("Team database could not be loaded:", e);
     }
 
-    // LOAD ROSTERS.
+    /* LOAD MANUAL PLAYER DATABASE AS A FALLBACK */
+    try {
+      playerDatabase = await loadCSV("players.csv");
+      console.log("Manual player database loaded:", playerDatabase.length);
+    } catch(e) {
+      playerDatabase = [];
+      console.log("Player database not uploaded yet:", e);
+    }
+
+    /* AUTOMATICALLY LOAD PLAYERS FROM ESPN */
+    if (teamDatabase.length) {
+      try {
+        await loadEspnPlayers();
+      } catch(e) {
+        console.log("ESPN player lookup encountered an issue:", e);
+      }
+    }
+
+    /* LOAD ROSTERS */
     try {
       const rosterRows = await loadRosterRows("rosters.csv");
       rosters = [];
@@ -913,12 +1004,15 @@ async function loadLeagueData() {
     renderSummary(0);
     leaderboard = [];
     renderLeaderboard();
+
     document.getElementById("dataStatus").textContent =
       "WAITING FOR EXCEL CSV FILES · " + error.message;
+
     console.log(error);
   }
 }
 
+/* PLAYOFF TEAM TRACKER */
 function renderTeams(teams) {
   document.getElementById("afc").innerHTML = "";
   document.getElementById("nfc").innerHTML = "";
@@ -932,16 +1026,19 @@ function renderTeams(teams) {
     }
 
     const conference = (team.conference || "").toUpperCase();
+
     document.getElementById(
       conference === "NFC" ? "nfc" : "afc"
     ).appendChild(item);
   });
 }
 
+/* MANAGER SEARCH */
 document.getElementById("search").addEventListener("input", e => {
   renderLeaderboard(e.target.value);
 });
 
+/* TAB SWITCHING */
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
@@ -951,6 +1048,7 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
+/* START THE WEBSITE */
 loadLeagueData();
 </script>
 </body>
