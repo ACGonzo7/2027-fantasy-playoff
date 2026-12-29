@@ -58,10 +58,17 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .scoring-grid b{font-size:15px}
 .scoring-grid p{font-size:12px;line-height:1.5;color:#d2e7f4}
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
-#rosterPanel{display:none;margin-top:18px;padding:18px;border:1px solid #75c5e2;border-radius:12px;background:#092b4eee}
-#rosterPanel h3{margin-top:0}
-.roster-line{display:grid;grid-template-columns:70px 1fr 1fr 65px;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff22;font-size:12px}
-#closeRoster{margin-top:14px;padding:9px 15px;border:0;border-radius:8px;background:#38bce9;color:white;font-weight:bold}
+
+.roster-details{grid-column:1/-1;width:100%;margin-top:12px;padding:15px;background:#082b49;border:1px solid #70b9d9;border-radius:11px}
+.roster-details h3{margin:0 0 12px;font-size:15px;color:#6df0f2}
+.roster-header,.roster-line{display:grid;grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;gap:8px;align-items:center}
+.roster-header{font-size:9px;font-weight:900;color:#a9d8ed;padding-bottom:8px;border-bottom:1px solid #ffffff44}
+.roster-line{padding:9px 0;border-bottom:1px solid #ffffff22;font-size:12px}
+.roster-line span:last-child{text-align:right}
+.roster-line .eliminated{color:#ff9da8}
+.roster-line .active-player{color:#b5ffb6}
+.roster-empty{font-size:12px;color:#d8effb;padding:10px 0}
+
 @media(max-width:700px){
 .topbar{padding:0 14px}
 .brand{font-size:13px}
@@ -83,8 +90,8 @@ main{padding:27px 13px}
 .view{grid-column:2/-1;justify-self:stretch;padding:8px}
 .playoff-grid,.scoring-grid{grid-template-columns:1fr}
 footer{gap:8px;flex-direction:column}
-.roster-line{grid-template-columns:55px 1fr 1fr}
-.roster-line span:last-child{display:none}
+.roster-header,.roster-line{grid-template-columns:48px minmax(85px,1fr) 75px 55px;gap:5px;font-size:10px}
+.roster-details{padding:10px}
 }
 </style>
 </head>
@@ -138,11 +145,6 @@ footer{gap:8px;flex-direction:column}
 <div class="empty">League standings will appear here once submitted rosters and scores are imported.</div>
 </div>
 <p class="preview-note" id="dataStatus">WAITING FOR COMMISSIONER WORKBOOK DATA</p>
-<div id="rosterPanel">
-<h3 id="rosterTitle">Manager Roster</h3>
-<div id="rosterDetails"></div>
-<button id="closeRoster">Close roster</button>
-</div>
 </section>
 
 <section class="tab-content" id="playoffs">
@@ -180,33 +182,25 @@ footer{gap:8px;flex-direction:column}
 <script>
 const ENTRY_FEE = 25;
 
-// Reads CSV rows while correctly handling quoted commas.
 function parseCSVRows(text) {
   const rows = [];
-  let row = [];
-  let value = "";
-  let quoted = false;
-
+  let row = [], value = "", quoted = false;
   text = text.replace(/^\uFEFF/, "");
 
   for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    const next = text[i + 1];
+    const c = text[i], next = text[i + 1];
 
     if (c === '"' && quoted && next === '"') {
-      value += '"';
-      i++;
+      value += '"'; i++;
     } else if (c === '"') {
       quoted = !quoted;
     } else if (c === ',' && !quoted) {
-      row.push(value);
-      value = "";
+      row.push(value); value = "";
     } else if ((c === '\n' || c === '\r') && !quoted) {
       if (c === '\r' && next === '\n') i++;
       row.push(value);
       rows.push(row);
-      row = [];
-      value = "";
+      row = []; value = "";
     } else {
       value += c;
     }
@@ -216,30 +210,25 @@ function parseCSVRows(text) {
     row.push(value);
     rows.push(row);
   }
-
   return rows;
 }
 
 function parseCSV(text) {
-  const rows = parseCSVRows(text)
-    .filter(row => row.some(cell => cell.trim() !== ""));
-
-  const headers = (rows.shift() || [])
-    .map(h => h.trim().toLowerCase());
+  const rows = parseCSVRows(text).filter(r =>
+    r.some(cell => cell.trim() !== "")
+  );
+  const headers = (rows.shift() || []).map(h => h.trim().toLowerCase());
 
   return rows.map(r => {
     const obj = {};
-    headers.forEach((h, i) => {
-      obj[h] = (r[i] || "").trim();
-    });
+    headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
     return obj;
   });
 }
 
 function money(n) {
   return Number(n).toLocaleString("en-US", {
-    style:"currency",
-    currency:"USD"
+    style:"currency", currency:"USD"
   });
 }
 
@@ -264,7 +253,6 @@ async function loadRosterRows(file) {
 
 function renderSummary(entries) {
   const total = entries * ENTRY_FEE;
-
   document.getElementById("entries").textContent = entries;
   document.getElementById("fee").textContent = money(ENTRY_FEE);
   document.getElementById("pot").textContent = money(total);
@@ -288,49 +276,86 @@ function renderLeaderboard(query="") {
   filtered.forEach((m, i) => {
     const row = document.createElement("article");
     row.className = "standing";
-
     row.innerHTML = `
       <div class="place">${ordinal(i+1)}</div>
       <div class="manager"></div>
       <div class="stat"><label>POINTS</label><b>${Number(m.score||0).toFixed(1)}</b></div>
       <div class="stat active"><label>PLAYERS LEFT</label><b>${m.playersremaining||"—"}</b></div>
-      <button class="view" type="button">View roster →</button>
+      <button class="view" type="button">View roster ↓</button>
     `;
 
     row.querySelector(".manager").textContent = m.name;
-    row.querySelector(".view").addEventListener("click", () => showRoster(m.name));
+
+    const button = row.querySelector(".view");
+    button.addEventListener("click", () => {
+      const existing = row.querySelector(".roster-details");
+
+      if (existing) {
+        existing.remove();
+        button.textContent = "View roster ↓";
+        return;
+      }
+
+      showRoster(m.name, row);
+      button.textContent = "Hide roster ↑";
+    });
 
     container.appendChild(row);
   });
 }
 
-function showRoster(manager) {
-  const panel = document.getElementById("rosterPanel");
-  const title = document.getElementById("rosterTitle");
-  const details = document.getElementById("rosterDetails");
+function showRoster(manager, row) {
+  const details = document.createElement("div");
+  details.className = "roster-details";
 
-  title.textContent = manager + " — Roster";
-  details.innerHTML = "";
+  const heading = document.createElement("h3");
+  heading.textContent = manager + " — Roster";
+  details.appendChild(heading);
 
   const players = rosters.filter(p =>
     (p.manager || "").toLowerCase() === manager.toLowerCase()
   );
 
   if (!players.length) {
-    details.textContent = "Roster details are not available yet.";
+    const empty = document.createElement("div");
+    empty.className = "roster-empty";
+    empty.textContent = "Roster details are not available yet.";
+    details.appendChild(empty);
   } else {
+    const header = document.createElement("div");
+    header.className = "roster-header";
+
+    ["POSITION","PLAYER","STATUS","POINTS"].forEach(value => {
+      const span = document.createElement("span");
+      span.textContent = value;
+      header.appendChild(span);
+    });
+
+    details.appendChild(header);
+
     players.forEach(p => {
       const line = document.createElement("div");
       line.className = "roster-line";
 
-      [
+      const values = [
         p.position,
         p.player,
         p.status,
-        p.points ? p.points + " pts" : "0 pts"
-      ].forEach(value => {
+        (p.points || "0") + " pts"
+      ];
+
+      values.forEach((value, index) => {
         const span = document.createElement("span");
         span.textContent = value || "";
+
+        if (index === 2) {
+          if ((value || "").toLowerCase().includes("eliminated")) {
+            span.className = "eliminated";
+          } else {
+            span.className = "active-player";
+          }
+        }
+
         line.appendChild(span);
       });
 
@@ -338,8 +363,7 @@ function showRoster(manager) {
     });
   }
 
-  panel.style.display = "block";
-  panel.scrollIntoView({behavior:"smooth",block:"start"});
+  row.appendChild(details);
 }
 
 async function loadLeagueData() {
@@ -368,21 +392,16 @@ async function loadLeagueData() {
       const rosterRows = await loadRosterRows("rosters.csv");
       rosters = [];
 
-      // Roster blocks begin in columns B, G and L.
-      // New groups of three begin every 33 rows.
       const rosterColumns = [1, 6, 11];
 
       for (let start = 0; start < rosterRows.length; start += 33) {
         rosterColumns.forEach(col => {
           const manager = (rosterRows[start]?.[col + 1] || "").trim();
-
           if (!manager) return;
 
-          // Each roster contains 30 player rows.
           for (let r = start + 1; r <= start + 30; r++) {
             const row = rosterRows[r] || [];
             const player = (row[col + 1] || "").trim();
-
             if (!player) continue;
 
             rosters.push({
@@ -395,7 +414,6 @@ async function loadLeagueData() {
           }
         });
       }
-
     } catch(e) {
       rosters = [];
       console.log("Roster data could not be loaded:", e);
@@ -412,10 +430,8 @@ async function loadLeagueData() {
     renderSummary(0);
     leaderboard = [];
     renderLeaderboard();
-
     document.getElementById("dataStatus").textContent =
       "WAITING FOR EXCEL CSV FILES · " + error.message;
-
     console.log(error);
   }
 }
@@ -426,7 +442,6 @@ function renderTeams(teams) {
 
   teams.forEach(team => {
     const item = document.createElement("span");
-
     item.textContent = team.team + (team.status ? " · " + team.status : "");
 
     if ((team.status || "").toLowerCase() === "eliminated") {
@@ -434,7 +449,6 @@ function renderTeams(teams) {
     }
 
     const conference = (team.conference || "").toUpperCase();
-
     document.getElementById(
       conference === "NFC" ? "nfc" : "afc"
     ).appendChild(item);
@@ -445,20 +459,10 @@ document.getElementById("search").addEventListener("input", e => {
   renderLeaderboard(e.target.value);
 });
 
-document.getElementById("closeRoster").addEventListener("click", () => {
-  document.getElementById("rosterPanel").style.display = "none";
-});
-
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b =>
-      b.classList.remove("active")
-    );
-
-    document.querySelectorAll(".tab-content").forEach(s =>
-      s.classList.remove("active")
-    );
-
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
     button.classList.add("active");
     document.getElementById(button.dataset.tab).classList.add("active");
   });
