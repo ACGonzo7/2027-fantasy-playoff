@@ -27,26 +27,12 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .payouts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .payouts span{background:#59b5df99;border:1px solid #8ad9f1;border-radius:7px;padding:5px 7px;font-size:9px}
 .payouts b{margin-left:7px}
-
-.payouts span:first-child{
-  background:#80651b;
-  border-color:#f5c542;
-  color:#fff1b5;
-}
+.payouts span:first-child{background:#80651b;border-color:#f5c542;color:#fff1b5}
 .payouts span:first-child b{color:#ffd95a}
-.payouts span:nth-child(2){
-  background:#53616e;
-  border-color:#c7d0d9;
-  color:#f0f3f6;
-}
+.payouts span:nth-child(2){background:#53616e;border-color:#c7d0d9;color:#f0f3f6}
 .payouts span:nth-child(2) b{color:#ffffff}
-.payouts .bronze-payout{
-  background:#754626;
-  border-color:#cd7f32;
-  color:#ffe0c2;
-}
+.payouts .bronze-payout{background:#754626;border-color:#cd7f32;color:#ffe0c2}
 .payouts .bronze-payout b{color:#ffc08a}
-
 .tabs{display:flex;gap:8px;border-bottom:1px solid #5da7cb;padding:0 2px 12px;flex-wrap:wrap}
 .tab{border:0;background:transparent;color:white;padding:11px 15px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer}
 .tab.active{background:linear-gradient(#38c8ff,#149ce3);color:white}
@@ -74,89 +60,21 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .team-list span{padding:10px;background:#2a79a0a8;border:1px solid #75c5e2;border-radius:8px;font-size:12px;font-weight:750}
 .team-list .eliminated{background:#702e3b;border-color:#e78c98;color:#ffe0e3}
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
-
 .roster-details{grid-column:1/-1;width:100%;margin-top:12px;padding:15px;background:#082b49;border:1px solid #70b9d9;border-radius:11px}
 .roster-details h3{margin:0 0 12px;font-size:15px;color:#6df0f2}
-
-.roster-header,.roster-line{
-  display:grid;
-  grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;
-  gap:8px;
-  align-items:center;
-}
-.roster-header{
-  font-size:9px;
-  font-weight:900;
-  color:#a9d8ed;
-  padding-bottom:8px;
-  border-bottom:1px solid #ffffff44;
-}
-.roster-line{
-  padding:9px 0;
-  border-bottom:1px solid #ffffff22;
-  font-size:12px;
-}
+.roster-header,.roster-line{display:grid;grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;gap:8px;align-items:center}
+.roster-header{font-size:9px;font-weight:900;color:#a9d8ed;padding-bottom:8px;border-bottom:1px solid #ffffff44}
+.roster-line{padding:9px 0;border-bottom:1px solid #ffffff22;font-size:12px}
 .roster-line span:last-child{text-align:right}
 .roster-line .eliminated{color:#ff9da8}
 .roster-line .active-player{color:#b5ffb6}
-
-.roster-player-cell{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  min-width:0;
-  text-align:left!important;
-}
-
-.player-image-wrap{
-  position:relative;
-  flex:0 0 42px;
-  width:42px;
-  height:42px;
-}
-
-.player-headshot{
-  display:block;
-  width:42px;
-  height:42px;
-  object-fit:cover;
-  object-position:center top;
-  border-radius:50%;
-  border:2px solid #8bdcf3;
-  background:#174d70;
-}
-
-.player-team-logo{
-  position:absolute;
-  right:-5px;
-  bottom:-3px;
-  width:19px;
-  height:19px;
-  object-fit:contain;
-  border-radius:50%;
-  padding:2px;
-  background:#ffffff;
-  border:1px solid #b5e9fa;
-}
-
-.player-image-wrap.logo-only .player-team-logo{
-  position:absolute;
-  inset:2px;
-  width:36px;
-  height:36px;
-  padding:3px;
-  border:1px solid #b5e9fa;
-}
-
-.player-name-text{
-  min-width:0;
-  overflow-wrap:anywhere;
-  line-height:1.35;
-}
-
+.roster-player-cell{display:flex;align-items:center;gap:9px;min-width:0;text-align:left!important}
+.player-image-wrap{position:relative;flex:0 0 42px;width:42px;height:42px}
+.player-headshot{display:block;width:42px;height:42px;object-fit:cover;object-position:center top;border-radius:50%;border:2px solid #8bdcf3;background:#174d70}
+.player-team-logo{position:absolute;right:-5px;bottom:-3px;width:19px;height:19px;object-fit:contain;border-radius:50%;padding:2px;background:#ffffff;border:1px solid #b5e9fa}
+.player-image-wrap.logo-only .player-team-logo{position:absolute;inset:2px;width:36px;height:36px;padding:3px;border:1px solid #b5e9fa}
+.player-name-text{min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .roster-empty{font-size:12px;color:#d8effb;padding:10px 0}
-
-/* RULES AND SCORING */
 .rules-section{display:grid;gap:17px}
 .rules-panel{background:#0a3154aa;border:1px solid #69b5d6;border-radius:14px;padding:19px;box-shadow:0 7px 20px #00152c30}
 .rules-panel h3{font-size:19px;margin:0 0 17px;color:#6df0f2}
@@ -177,7 +95,6 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 .scoring-table tr:last-child td{border-bottom:none}
 .scoring-table td:last-child{text-align:right;white-space:nowrap;color:#75d6ff;font-weight:850}
 .scoring-table td small{display:block;font-size:10px;font-weight:500;color:#a9cce0;margin-top:3px;white-space:normal}
-
 @media(max-width:700px){
 .topbar{padding:0 14px}
 .brand{font-size:18px}
@@ -199,20 +116,12 @@ main{padding:27px 13px}
 .view{grid-column:2/-1;justify-self:stretch;padding:8px}
 .playoff-grid{grid-template-columns:1fr}
 footer{gap:8px;flex-direction:column}
-.roster-header,.roster-line{
-  grid-template-columns:48px minmax(85px,1fr) 75px 55px;
-  gap:5px;
-  font-size:10px;
-}
+.roster-header,.roster-line{grid-template-columns:48px minmax(85px,1fr) 75px 55px;gap:5px;font-size:10px}
 .roster-details{padding:10px}
 .player-image-wrap{flex-basis:36px;width:36px;height:36px}
 .player-headshot{width:36px;height:36px}
 .player-team-logo{width:17px;height:17px;right:-4px;bottom:-3px}
-.player-image-wrap.logo-only .player-team-logo{
-  inset:2px;
-  width:30px;
-  height:30px;
-}
+.player-image-wrap.logo-only .player-team-logo{inset:2px;width:30px;height:30px}
 .roster-player-cell{gap:7px}
 .position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .scoring-columns{grid-template-columns:1fr}
@@ -283,10 +192,7 @@ footer{gap:8px;flex-direction:column}
 </section>
 
 <section class="tab-content" id="scoring">
-<div class="section-heading">
-<h2>Scoring & League Rules</h2>
-</div>
-
+<div class="section-heading"><h2>Scoring & League Rules</h2></div>
 <div class="rules-section">
   <div class="rules-panel">
     <h3>1. Roster Requirements</h3>
@@ -461,7 +367,6 @@ let playerDatabase = [];
 let teamDatabase = [];
 let espnPlayerDatabase = new Map();
 
-/* GET THE FIRST AVAILABLE VALUE FROM A CSV RECORD */
 function getField(record, names) {
   if (!record) return "";
 
@@ -475,14 +380,13 @@ function getField(record, names) {
   return "";
 }
 
-/* NORMALIZE NAMES FOR MATCHING */
 function normalizeName(value) {
   return String(value || "")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
 }
 
-/* FIND A PLAYER IN THE AUTOMATIC ESPN DATABASE OR PLAYERS.CSV */
+/* FIND A PLAYER IN ESPN DATABASE OR PLAYERS.CSV */
 function findPlayerRecord(playerName) {
   const target = normalizeName(playerName);
 
@@ -662,91 +566,126 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
 async function loadEspnPlayers() {
   espnPlayerDatabase.clear();
 
+  let successfulTeams = 0;
+  let failedTeams = [];
+
   const requests = Object.entries(ESPN_TEAM_IDS).map(
     async ([abbreviation, teamId]) => {
-      const url =
-        `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster?limit=1000`;
+      try {
+        const url =
+          `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster`;
 
-      const response = await fetch(url);
+        const response = await fetch(url);
 
-      if (!response.ok) {
-        throw new Error("ESPN roster unavailable for " + abbreviation);
-      }
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
 
-      const data = await response.json();
+        const data = await response.json();
 
-      const team = teamDatabase.find(t =>
-        getField(t, ["abbreviation", "abbr", "team abbreviation"])
-          .toUpperCase() === abbreviation
-      );
+        const team = teamDatabase.find(t =>
+          getField(t, ["abbreviation", "abbr", "team abbreviation"])
+            .toUpperCase() === abbreviation
+        );
 
-      if (!team) {
-        console.warn("Team not found in teams.csv:", abbreviation);
+        if (!team) {
+          throw new Error("Team missing from teams.csv");
+        }
+
+        const teamName = getField(team, [
+          "team",
+          "team name",
+          "name"
+        ]);
+
+        let added = 0;
+
+        /* SEARCH THE ENTIRE ESPN RESPONSE */
+        function scanForPlayers(node) {
+          if (!node) return;
+
+          if (Array.isArray(node)) {
+            node.forEach(scanForPlayers);
+            return;
+          }
+
+          if (typeof node !== "object") return;
+
+          const playerName =
+            node.fullName ||
+            node.displayName ||
+            node.name ||
+            "";
+
+          const playerId = node.id;
+
+          if (
+            playerName &&
+            playerId &&
+            /^\d+$/.test(String(playerId))
+          ) {
+            const player = {
+              player: String(playerName).trim(),
+              team: teamName,
+              position:
+                node.position?.abbreviation ||
+                node.position?.name ||
+                "",
+              espn_id: String(playerId),
+              abbreviation
+            };
+
+            espnPlayerDatabase.set(
+              normalizeName(player.player),
+              player
+            );
+
+            added++;
+          }
+
+          Object.values(node).forEach(scanForPlayers);
+        }
+
+        scanForPlayers(data);
+
+        successfulTeams++;
+
+        console.log(
+          abbreviation + ": " + added + " ESPN players loaded"
+        );
+
+        return added;
+
+      } catch (error) {
+        failedTeams.push(abbreviation);
+
+        console.warn(
+          "Could not load " + abbreviation + ":",
+          error.message
+        );
+
         return 0;
       }
-
-      let added = 0;
-
-      function processNode(node) {
-        if (!node) return;
-
-        if (Array.isArray(node)) {
-          node.forEach(processNode);
-          return;
-        }
-
-        if (typeof node !== "object") return;
-
-        if (node.id && node.fullName) {
-          const player = {
-            player: node.fullName,
-            team: getField(team, ["team", "team name", "name"]),
-            position:
-              node.position?.abbreviation ||
-              node.position?.name ||
-              "",
-            espn_id: String(node.id),
-            abbreviation
-          };
-
-          espnPlayerDatabase.set(
-            normalizeName(player.player),
-            player
-          );
-
-          added++;
-          return;
-        }
-
-        if (node.items) processNode(node.items);
-        if (node.athletes) processNode(node.athletes);
-      }
-
-      processNode(data.athletes);
-
-      console.log(
-        abbreviation + ": " + added + " players loaded from ESPN"
-      );
-
-      return added;
     }
   );
 
-  const results = await Promise.allSettled(requests);
+  await Promise.all(requests);
 
-  const successful = results.filter(
-    result => result.status === "fulfilled"
-  ).length;
+  const totalPlayers = espnPlayerDatabase.size;
 
-  const totalPlayers = [...espnPlayerDatabase.values()].length;
+  console.log("================================");
+  console.log("ESPN PLAYER DATABASE COMPLETE");
+  console.log("Teams loaded: " + successfulTeams + " of 32");
+  console.log("Players loaded: " + totalPlayers);
+  console.log("Teams with errors:", failedTeams);
+  console.log("================================");
 
-  console.log(
-    "ESPN player database: " +
+  document.getElementById("dataStatus").textContent =
+    "ESPN PLAYER DATABASE · " +
     totalPlayers +
-    " players loaded from " +
-    successful +
-    " of 32 teams."
-  );
+    " PLAYERS · " +
+    successfulTeams +
+    " OF 32 TEAMS LOADED";
 
   return totalPlayers;
 }
