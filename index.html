@@ -1,97 +1,383 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 Playoff Fantasy | League Hub</title>
+
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f5fbff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 78% 24%,#0878b9 0,#07588e 30%,#0a315b 60%,#07152b 100%);background-attachment:fixed}.topbar{height:62px;border-bottom:1px solid #4e9dc7;background:#09213cbb;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1160px)/2),5vw)}.brand{color:#fff;text-decoration:none;font-size:16px;font-weight:900;letter-spacing:.7px}.brand b{color:#65e7f1}.football{font-size:17px;margin-right:5px}.league-pill{border:1px solid #6cb8d9;border-radius:20px;padding:7px 13px;font-size:9px;font-weight:800;letter-spacing:.7px;color:#e4f8ff;background:#16476a88}main{max-width:1120px;margin:0 auto;padding:39px 22px 20px}.intro{padding:0 2px 24px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:#66f1f0;margin-bottom:9px}.intro h1{font-size:clamp(36px,5vw,58px);letter-spacing:-1.7px;line-height:1;margin:0 0 12px;font-weight:850}.intro h1 span{color:#63f2f3}.intro p{font-size:14px;line-height:1.5;color:#e3f2fc;margin:0}.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:29px 0 21px}.summary-card{min-height:116px;border:1px solid #69b9df;border-radius:15px;padding:17px 19px;background:linear-gradient(130deg,#2c7facaa,#15517daa);box-shadow:inset 0 1px 0 #ffffff22,0 7px 20px #00152c30}.summary-card label{display:block;font-size:10px;font-weight:900;letter-spacing:.4px;color:#e5f6ff}.summary-card strong{display:block;font-size:29px;margin:6px 0 2px;font-weight:900}.summary-card small{font-size:10px;color:#d3eafa}.summary-card.pot strong{color:#65f1f2}.payouts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.payouts span{background:#59b5df99;border:1px solid #8ad9f1;border-radius:7px;padding:5px 7px;font-size:9px;white-space:nowrap}.payouts b{margin-left:7px}.tabs{display:flex;gap:8px;border-bottom:1px solid #5da7cb;padding:0 2px 12px;flex-wrap:wrap}.tab{border:0;background:transparent;color:#f2f9ff;padding:11px 15px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(#38c8ff,#149ce3);box-shadow:0 4px 13px #0079bd66;color:white}.tab-content{display:none;padding:20px 2px}.tab-content.active{display:block}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-heading h2{font-size:19px;margin:0;font-weight:850}.section-heading input{width:220px;background:#0a3a60aa;border:1px solid #70b5d5;border-radius:9px;color:white;padding:10px 12px;font-size:12px;outline:none}.section-heading input::placeholder{color:#c5e1f1}.standings{display:grid;gap:9px}.standing{min-height:78px;display:grid;grid-template-columns:76px minmax(130px,1.2fr) minmax(90px,.65fr) minmax(100px,.65fr) minmax(90px,.55fr) 116px;align-items:center;gap:8px;padding:10px 15px;border:1.5px solid #d5b36c;border-radius:15px;background:linear-gradient(110deg,#17608cdd,#0b426dcc);box-shadow:0 5px 15px #00182c55}.place{font-size:21px;font-weight:900;color:#ffd56b}.manager{display:inline-block;justify-self:start;background:linear-gradient(110deg,#67e5ef,#b5fbf7);color:#07324c;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:850;box-shadow:0 3px 8px #001c3655}.stat{border-left:1px solid #8bc6df66;padding-left:14px}.stat label{display:block;font-size:8px;font-weight:800;color:#d3ecf8;margin-bottom:3px}.stat b{font-size:15px}.stat.projected b{color:#69f1f2}.stat.active b{color:#b5ffb6}.view{justify-self:end;border:1px solid #8dd8f0;background:linear-gradient(#51bce8,#2387bd);border-radius:9px;color:white;font-size:12px;font-weight:850;padding:11px 13px;cursor:pointer}.view:hover,.tab:hover{filter:brightness(1.12)}.preview-note{font-size:8px;letter-spacing:1px;color:#b8d9ed;margin:14px 2px}.playoff-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.conference,.scoring-grid article{background:#0a3154aa;border:1px solid #69b5d6;border-radius:12px;padding:17px}.conference h3{margin:0 0 13px;color:#6df0f2;letter-spacing:1px}.team-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.team-list span{padding:10px;background:#2a79a0a8;border:1px solid #75c5e2;border-radius:8px;font-size:12px;font-weight:750}.subtle{font-size:10px;color:#b7dced;letter-spacing:1px}.scoring-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.scoring-grid article{min-height:120px}.scoring-grid b{font-size:15px}.scoring-grid p{font-size:12px;line-height:1.5;color:#d2e7f4}footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
-@media(max-width:700px){.topbar{padding:0 14px}.brand{font-size:13px}.league-pill{font-size:7px;padding:6px 8px}main{padding:27px 13px}.intro p br{display:none}.summary{gap:7px;grid-template-columns:1fr 1fr}.summary-card{padding:13px;min-height:100px}.summary-card:last-child{grid-column:1/-1}.summary-card strong{font-size:25px}.payouts{flex-wrap:wrap}.tabs{gap:3px}.tab{font-size:10px;padding:10px 8px}.section-heading{gap:9px;align-items:flex-start;flex-direction:column}.section-heading input{width:100%}.standing{grid-template-columns:43px minmax(105px,1fr) 64px 64px;gap:6px;padding:9px}.place{font-size:17px}.manager{font-size:10px;padding:8px}.stat{padding-left:7px}.stat label{font-size:7px}.stat b{font-size:12px}.stat.active{display:none}.view{grid-column:2/-1;justify-self:stretch;padding:8px}.playoff-grid,.scoring-grid{grid-template-columns:1fr}footer{gap:8px;flex-direction:column}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f5fbff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 78% 24%,#0878b9,#07588e 30%,#0a315b 60%,#07152b);background-attachment:fixed}
+.topbar{height:62px;border-bottom:1px solid #4e9dc7;background:#09213cbb;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1160px)/2),5vw)}
+.brand{color:white;text-decoration:none;font-size:16px;font-weight:900;letter-spacing:.7px}
+.brand b{color:#65e7f1}
+main{max-width:1120px;margin:auto;padding:39px 22px 20px}
+.intro{padding-bottom:24px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:#66f1f0;margin-bottom:9px}
+.intro h1{font-size:clamp(36px,5vw,58px);letter-spacing:-1.7px;line-height:1;margin:0 0 12px}
+.intro h1 span{color:#63f2f3}
+.intro p{font-size:14px;line-height:1.5;color:#e3f2fc}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:29px 0 21px}
+.summary-card{min-height:116px;border:1px solid #69b9df;border-radius:15px;padding:17px 19px;background:linear-gradient(130deg,#2c7facaa,#15517daa);box-shadow:0 7px 20px #00152c30}
+.summary-card label{display:block;font-size:10px;font-weight:900;color:#e5f6ff}
+.summary-card strong{display:block;font-size:29px;margin:8px 0 3px}
+.summary-card small{font-size:10px;color:#d3eafa}
+.summary-card.pot strong{color:#65f1f2}
+.payouts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.payouts span{background:#59b5df99;border:1px solid #8ad9f1;border-radius:7px;padding:5px 7px;font-size:9px}
+.payouts b{margin-left:7px}
+.tabs{display:flex;gap:8px;border-bottom:1px solid #5da7cb;padding:0 2px 12px;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:white;padding:11px 15px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer}
+.tab.active{background:linear-gradient(#38c8ff,#149ce3);color:white}
+.tab-content{display:none;padding:20px 2px}
+.tab-content.active{display:block}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-heading h2{font-size:19px;margin:0}
+.section-heading input{width:220px;background:#0a3a60aa;border:1px solid #70b5d5;border-radius:9px;color:white;padding:10px 12px}
+.section-heading input::placeholder{color:#c5e1f1}
+.standings{display:grid;gap:9px}
+.standing{min-height:78px;display:grid;grid-template-columns:76px minmax(130px,1.2fr) minmax(90px,.65fr) minmax(100px,.65fr) 116px;align-items:center;gap:8px;padding:10px 15px;border:1.5px solid #d5b36c;border-radius:15px;background:linear-gradient(110deg,#17608cdd,#0b426dcc);box-shadow:0 5px 15px #00182c55}
+.place{font-size:21px;font-weight:900;color:#ffd56b}
+.manager{display:inline-block;background:linear-gradient(110deg,#67e5ef,#b5fbf7);color:#07324c;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:850}
+.stat{border-left:1px solid #8bc6df66;padding-left:14px}
+.stat label{display:block;font-size:8px;font-weight:800;color:#d3ecf8;margin-bottom:3px}
+.stat b{font-size:15px}
+.stat.active b{color:#b5ffb6}
+.view{justify-self:end;border:1px solid #8dd8f0;background:linear-gradient(#51bce8,#2387bd);border-radius:9px;color:white;font-size:12px;font-weight:850;padding:11px 13px;cursor:pointer}
+.empty{padding:30px 18px;text-align:center;border:1px dashed #75b9d7;border-radius:13px;background:#0a315477;color:#d8effb;font-size:13px;line-height:1.6}
+.preview-note{font-size:9px;letter-spacing:1px;color:#b8d9ed;margin:14px 2px}
+.playoff-grid,.scoring-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.conference,.scoring-grid article{background:#0a3154aa;border:1px solid #69b5d6;border-radius:12px;padding:17px}
+.conference h3{margin:0 0 13px;color:#6df0f2}
+.team-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.team-list span{padding:10px;background:#2a79a0a8;border:1px solid #75c5e2;border-radius:8px;font-size:12px;font-weight:750}
+.team-list .eliminated{background:#702e3b;border-color:#e78c98;color:#ffe0e3}
+.scoring-grid{grid-template-columns:repeat(3,1fr)}
+.scoring-grid article{min-height:120px}
+.scoring-grid b{font-size:15px}
+.scoring-grid p{font-size:12px;line-height:1.5;color:#d2e7f4}
+footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
+#rosterPanel{display:none;margin-top:18px;padding:18px;border:1px solid #75c5e2;border-radius:12px;background:#092b4eee}
+#rosterPanel h3{margin-top:0}
+.roster-line{display:grid;grid-template-columns:70px 1fr 1fr 65px;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff22;font-size:12px}
+#closeRoster{margin-top:14px;padding:9px 15px;border:0;border-radius:8px;background:#38bce9;color:white;font-weight:bold}
+@media(max-width:700px){
+.topbar{padding:0 14px}
+.brand{font-size:13px}
+main{padding:27px 13px}
+.summary{gap:7px;grid-template-columns:1fr 1fr}
+.summary-card{padding:13px;min-height:100px}
+.summary-card:last-child{grid-column:1/-1}
+.summary-card strong{font-size:25px}
+.tabs{gap:3px}
+.tab{font-size:10px;padding:10px 8px}
+.section-heading{gap:9px;align-items:flex-start;flex-direction:column}
+.section-heading input{width:100%}
+.standing{grid-template-columns:43px minmax(100px,1fr) 65px 75px;gap:6px;padding:9px}
+.place{font-size:17px}
+.manager{font-size:10px;padding:8px}
+.stat{padding-left:7px}
+.stat label{font-size:7px}
+.stat b{font-size:12px}
+.view{grid-column:2/-1;justify-self:stretch;padding:8px}
+.playoff-grid,.scoring-grid{grid-template-columns:1fr}
+footer{gap:8px;flex-direction:column}
+.roster-line{grid-template-columns:55px 1fr 1fr}
+.roster-line span:last-child{display:none}
+}
 </style>
 </head>
+
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="football">🏈</span> PLAYOFF <b>FANTASY</b></a><div class="league-pill">2027 POSTSEASON · LEAGUE HUB</div></header>
+<header class="topbar">
+<a class="brand" href="#">🏈 PLAYOFF <b>FANTASY</b></a>
+<div>2027 POSTSEASON · LEAGUE HUB</div>
+</header>
+
 <main>
-<section class="intro"><div class="eyebrow">THE ROAD TO THE CHAMPIONSHIP</div><h1>Every point <span>counts.</span></h1><p>Your playoff fantasy league, reimagined. Track the standings, explore every roster and see<br class="desktop"> who's still in the hunt.</p></section>
-<section class="summary">
-<article class="summary-card"><label>LEAGUE ENTRIES</label><strong id="entries">99</strong><small>MANAGERS IN THE LEAGUE</small></article>
-<article class="summary-card"><label>ENTRY FEE</label><strong id="fee">$25</strong><small>Per league entry</small></article>
-<article class="summary-card pot"><label>PROJECTED TOTAL POT</label><strong id="pot">$800.00</strong><div class="payouts"><span>🥇 1st · 75% <b>$600.00</b></span><span>🥈 2nd · 25% <b>$200.00</b></span></div></article>
+<section class="intro">
+<div class="eyebrow">THE ROAD TO THE CHAMPIONSHIP</div>
+<h1>Every point <span>counts.</span></h1>
+<p>Your playoff fantasy league. Track the standings, explore every roster and see who's still in the hunt.</p>
 </section>
-<nav class="tabs"><button class="tab active" data-tab="leaderboard">🏆 Leaderboard</button><button class="tab" data-tab="playoffs">🏈 Playoff Center</button><button class="tab" data-tab="scoring">📊 Scoring &amp; Projections</button></nav>
-<section class="tab-content active" id="leaderboard"><div class="section-heading"><h2>League Standings</h2><input id="search" type="search" placeholder="Search manager..." aria-label="Search manager"></div><div class="standings" id="standings"></div><p class="preview-note">DESIGN PREVIEW · SAMPLE ENTRIES UNTIL YOUR EXCEL WORKBOOK IS CONNECTED</p></section>
-<section class="tab-content" id="playoffs"><div class="section-heading"><h2>Playoff Center</h2><span class="subtle">14 TEAM TRACKER</span></div><div class="playoff-grid"><div class="conference"><h3>AFC</h3><div class="team-list"><span>Bills</span><span>Ravens</span><span>Chiefs</span><span>Texans</span><span>Bengals</span><span>Jets</span><span>Jaguars</span></div></div><div class="conference"><h3>NFC</h3><div class="team-list"><span>49ers</span><span>Eagles</span><span>Cowboys</span><span>Lions</span><span>Buccaneers</span><span>Rams</span><span>Packers</span></div></div></div><p class="preview-note">Illustrative team list for layout preview. Official teams will come from your league workbook.</p></section>
-<section class="tab-content" id="scoring"><div class="section-heading"><h2>Scoring &amp; Projections</h2></div><div class="scoring-grid"><article><b>Actual points</b><p>Points earned from completed playoff games.</p></article><article><b>Projected points</b><p>Estimated points from players remaining in the postseason.</p></article><article><b>Active players</b><p>Players still alive in the NFL playoffs.</p></article></div></section>
-<footer><span>🏈 PLAYOFF FANTASY · 2027</span><span>EVERY POINT COUNTS.</span></footer>
+
+<section class="summary">
+<article class="summary-card">
+<label>ROSTERS SUBMITTED</label>
+<strong id="entries">0</strong>
+<small>OFFICIAL LEAGUE ENTRIES</small>
+</article>
+<article class="summary-card">
+<label>ENTRY FEE</label>
+<strong id="fee">$25.00</strong>
+<small>Per submitted roster</small>
+</article>
+<article class="summary-card pot">
+<label>TOTAL PRIZE POOL</label>
+<strong id="pot">$0.00</strong>
+<div class="payouts">
+<span>🥇 1st · 75% <b id="first">$0.00</b></span>
+<span>🥈 2nd · 25% <b id="second">$0.00</b></span>
+</div>
+</article>
+</section>
+
+<nav class="tabs">
+<button class="tab active" data-tab="leaderboard">🏆 Leaderboard</button>
+<button class="tab" data-tab="playoffs">🏈 Playoff Center</button>
+<button class="tab" data-tab="scoring">📊 Scoring & Rules</button>
+</nav>
+
+<section class="tab-content active" id="leaderboard">
+<div class="section-heading">
+<h2>League Standings</h2>
+<input id="search" type="search" placeholder="Search manager..." aria-label="Search manager">
+</div>
+<div class="standings" id="standings">
+<div class="empty">League standings will appear here once submitted rosters and scores are imported.</div>
+</div>
+<p class="preview-note" id="dataStatus">WAITING FOR COMMISSIONER WORKBOOK DATA</p>
+<div id="rosterPanel">
+<h3 id="rosterTitle">Manager Roster</h3>
+<div id="rosterDetails"></div>
+<button id="closeRoster">Close roster</button>
+</div>
+</section>
+
+<section class="tab-content" id="playoffs">
+<div class="section-heading"><h2>Playoff Center</h2><span>14 TEAM TRACKER</span></div>
+<div class="playoff-grid">
+<div class="conference"><h3>AFC</h3><div class="team-list" id="afc"><span>Awaiting team data</span></div></div>
+<div class="conference"><h3>NFC</h3><div class="team-list" id="nfc"><span>Awaiting team data</span></div></div>
+</div>
+<p class="preview-note">Team status will update from the commissioner workbook.</p>
+</section>
+
+<section class="tab-content" id="scoring">
+<div class="section-heading"><h2>Scoring & League Rules</h2></div>
+<div class="scoring-grid">
+<article><b>Actual points</b><p>Points earned from completed playoff games.</p></article>
+<article><b>Projected points</b><p>Estimated points from players remaining in the postseason.</p></article>
+<article><b>Active players</b><p>Players still alive in the NFL playoffs.</p></article>
+<article><b>Quarterbacks</b><p>5 roster slots</p></article>
+<article><b>Running backs</b><p>5 roster slots</p></article>
+<article><b>Wide receivers</b><p>6 roster slots</p></article>
+<article><b>Tight ends</b><p>3 roster slots</p></article>
+<article><b>Kickers</b><p>3 roster slots</p></article>
+<article><b>Defense</b><p>4 roster slots</p></article>
+<article><b>Mega Superflex</b><p>4 slots. Any position may be selected.</p></article>
+<article><b>Team coverage</b><p>At least one player from each of the 14 playoff teams.</p></article>
+</div>
+</section>
+
+<footer>
+<span>🏈 PLAYOFF FANTASY · 2027</span>
+<span>EVERY POINT COUNTS.</span>
+</footer>
 </main>
-<script>
-const managers=[["Jackson Scott",0,264,25],["AJ Foschi",0,210,17],["Manager 3",0,198,20],["Manager 4",0,185,18],["Manager 5",0,172,16],["Manager 6",0,160,14],["Manager 7",0,149,13],["Manager 8",0,138,12]];
-const standings=document.getElementById("standings");
-function ordinal(n){return n===1?"1st":n===2?"2nd":n===3?"3rd":`${n}th`}
-function render(q=""){standings.innerHTML="";managers.filter(m=>m[0].toLowerCase().includes(q.toLowerCase())).forEach((m,i)=>{const row=document.createElement("article");row.className="standing";row.innerHTML=`<div class="place">${ordinal(i+1)}</div><div class="manager">${m[0]}</div><div class="stat"><label>ACTUAL</label><b>${m[1].toFixed(1)}</b></div><div class="stat projected"><label>PROJECTED</label><b>${m[2].toFixed(1)}</b></div><div class="stat active"><label>ACTIVE</label><b>${m[3]}</b></div><button class="view" type="button">View roster<br>→</button>`;row.querySelector(".view").addEventListener("click",()=>alert("Roster details will appear here after the Excel league data is connected."));standings.appendChild(row)})}
-render();document.getElementById("search").addEventListener("input",e=>render(e.target.value));
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));btn.classList.add("active");document.getElementById(btn.dataset.tab).classList.add("active")}));
-</script>
-<!-- Supabase Connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://pcdbgcatvrgswpnvrvdd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_FPm23VPJGsrg5jZrV-55DA_3n9sHzp8";
+const ENTRY_FEE = 25;
 
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+function parseCSV(text) {
+  const rows = [];
+  let row = [], value = "", quoted = false;
 
-supabaseClient
-  .from("entries")
-  .select("*")
-  .then(({ data, error }) => {
-    document.getElementById("entries").textContent =
-      error
-        ? error.message + " | " + error.code
-        : "ROWS: " + data.length;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], next = text[i + 1];
+
+    if (c === '"' && quoted && next === '"') {
+      value += '"'; i++;
+    } else if (c === '"') {
+      quoted = !quoted;
+    } else if (c === ',' && !quoted) {
+      row.push(value); value = "";
+    } else if ((c === '\n' || c === '\r') && !quoted) {
+      if (c === '\r' && next === '\n') i++;
+      row.push(value);
+      if (row.some(cell => cell.trim() !== "")) rows.push(row);
+      row = []; value = "";
+    } else {
+      value += c;
+    }
+  }
+
+  row.push(value);
+  if (row.some(cell => cell.trim() !== "")) rows.push(row);
+
+  const headers = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  return rows.map(r => {
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
+    return obj;
   });
-  
-async function updateLeagueSummary() {
-  const { count, error } = await supabaseClient
-    .from("entries")
-    .select("*", { count: "exact", head: true });
-
-  if (error) {
-    console.error("Entry count error:", error);
-    return;
-  }
-
-  const { data, error: settingsError } = await supabaseClient
-    .from("settings")
-    .select("entry_fee")
-    .eq("id", 1)
-    .single();
-
-  if (settingsError) {
-    console.error("Settings error:", settingsError);
-    return;
-  }
-
-  const fee = Number(data.entry_fee);
-  const total = count * fee;
-
-  document.getElementById("entries").textContent = count;
-  document.getElementById("fee").textContent = "$" + fee.toFixed(2);
-  document.getElementById("pot").textContent =
-    total.toLocaleString("en-US", {
-      style: "currency",
-      currency: "USD"
-    });
-
-  document.querySelector(".payouts").innerHTML = `
-    <span>🥇 1st · 75% <b>$${(total * .75).toFixed(2)}</b></span>
-    <span>🥈 2nd · 25% <b>$${(total * .25).toFixed(2)}</b></span>
-  `;
 }
 
-updateLeagueSummary();
+function money(n) {
+  return Number(n).toLocaleString("en-US", {
+    style:"currency", currency:"USD"
+  });
+}
+
+function ordinal(n) {
+  return n===1?"1st":n===2?"2nd":n===3?"3rd":n+"th";
+}
+
+let leaderboard = [];
+let rosters = [];
+
+async function loadCSV(file) {
+  const response = await fetch("data/" + file + "?v=" + Date.now());
+  if (!response.ok) throw new Error(file + " not found");
+  return parseCSV(await response.text());
+}
+
+function renderSummary(entries) {
+  const total = entries * ENTRY_FEE;
+  document.getElementById("entries").textContent = entries;
+  document.getElementById("fee").textContent = money(ENTRY_FEE);
+  document.getElementById("pot").textContent = money(total);
+  document.getElementById("first").textContent = money(total * .75);
+  document.getElementById("second").textContent = money(total * .25);
+}
+
+function renderLeaderboard(query="") {
+  const container = document.getElementById("standings");
+  container.innerHTML = "";
+
+  const filtered = leaderboard.filter(m =>
+    m.name.toLowerCase().includes(query.toLowerCase())
+  );
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty">No submitted rosters to display yet.</div>';
+    return;
+  }
+
+  filtered.forEach((m, i) => {
+    const row = document.createElement("article");
+    row.className = "standing";
+    row.innerHTML = `
+      <div class="place">${ordinal(i+1)}</div>
+      <div class="manager"></div>
+      <div class="stat"><label>POINTS</label><b>${Number(m.score||0).toFixed(1)}</b></div>
+      <div class="stat active"><label>PLAYERS LEFT</label><b>${m.playersremaining||"—"}</b></div>
+      <button class="view" type="button">View roster →</button>
+    `;
+    row.querySelector(".manager").textContent = m.name;
+    row.querySelector(".view").addEventListener("click", () => showRoster(m.name));
+    container.appendChild(row);
+  });
+}
+
+function showRoster(manager) {
+  const panel = document.getElementById("rosterPanel");
+  const title = document.getElementById("rosterTitle");
+  const details = document.getElementById("rosterDetails");
+
+  title.textContent = manager + " — Roster";
+  details.innerHTML = "";
+
+  const players = rosters.filter(p =>
+    (p.manager || "").toLowerCase() === manager.toLowerCase()
+  );
+
+  if (!players.length) {
+    details.textContent = "Roster details are not available yet.";
+  } else {
+    players.forEach(p => {
+      const line = document.createElement("div");
+      line.className = "roster-line";
+      [p.position, p.player, p.team, p.status].forEach(value => {
+        const span = document.createElement("span");
+        span.textContent = value || "";
+        line.appendChild(span);
+      });
+      details.appendChild(line);
+    });
+  }
+
+  panel.style.display = "block";
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function loadLeagueData() {
+  try {
+    const rows = await loadCSV("leaderboard.csv");
+
+    leaderboard = rows.filter(r =>
+      r.name &&
+      r.name !== "0" &&
+      ["true","yes","1","submitted"].includes(
+        (r.submitted || "").toLowerCase()
+      )
+    );
+
+    leaderboard.sort((a,b) => Number(b.score||0)-Number(a.score||0));
+    renderSummary(leaderboard.length);
+    renderLeaderboard();
+
+    document.getElementById("dataStatus").textContent =
+      "WORKBOOK DATA LOADED · " + leaderboard.length + " SUBMITTED ROSTERS";
+
+    try {
+      rosters = await loadCSV("rosters.csv");
+    } catch(e) {
+      rosters = [];
+    }
+
+    try {
+      const teams = await loadCSV("teams.csv");
+      renderTeams(teams);
+    } catch(e) {
+      console.log("Team data not uploaded yet.");
+    }
+
+  } catch(error) {
+    renderSummary(0);
+    leaderboard = [];
+    renderLeaderboard();
+    document.getElementById("dataStatus").textContent =
+      "WAITING FOR EXCEL CSV FILES · " + error.message;
+    console.log(error);
+  }
+}
+
+function renderTeams(teams) {
+  document.getElementById("afc").innerHTML = "";
+  document.getElementById("nfc").innerHTML = "";
+
+  teams.forEach(team => {
+    const item = document.createElement("span");
+    item.textContent = team.team + (team.status ? " · " + team.status : "");
+    if ((team.status || "").toLowerCase() === "eliminated") {
+      item.classList.add("eliminated");
+    }
+
+    const conference = (team.conference || "").toUpperCase();
+    document.getElementById(conference === "NFC" ? "nfc" : "afc").appendChild(item);
+  });
+}
+
+document.getElementById("search").addEventListener("input", e => {
+  renderLeaderboard(e.target.value);
+});
+
+document.getElementById("closeRoster").addEventListener("click", () => {
+  document.getElementById("rosterPanel").style.display = "none";
+});
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById(button.dataset.tab).classList.add("active");
+  });
+});
+
+loadLeagueData();
 </script>
-</body></html>
+</body>
+</html>
