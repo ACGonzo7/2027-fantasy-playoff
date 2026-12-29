@@ -1,33 +1,33 @@
-team,conference,status,playoff,abbreviation,logo
-Arizona Cardinals,NFC,Active,No,ARI,https://a.espncdn.com/i/teamlogos/nfl/500/ari.png
-Atlanta Falcons,NFC,Active,No,ATL,https://a.espncdn.com/i/teamlogos/nfl/500/atl.png
-Baltimore Ravens,AFC,Active,No,BAL,https://a.espncdn.com/i/teamlogos/nfl/500/bal.png
-Buffalo Bills,AFC,Active,No,BUF,https://a.espncdn.com/i/teamlogos/nfl/500/buf.png
-Carolina Panthers,NFC,Active,No,CAR,https://a.espncdn.com/i/teamlogos/nfl/500/car.png
-Chicago Bears,NFC,Active,No,CHI,https://a.espncdn.com/i/teamlogos/nfl/500/chi.png
-Cincinnati Bengals,AFC,Active,No,CIN,https://a.espncdn.com/i/teamlogos/nfl/500/cin.png
-Cleveland Browns,AFC,Active,No,CLE,https://a.espncdn.com/i/teamlogos/nfl/500/cle.png
-Dallas Cowboys,NFC,Active,No,DAL,https://a.espncdn.com/i/teamlogos/nfl/500/dal.png
-Denver Broncos,AFC,Active,No,DEN,https://a.espncdn.com/i/teamlogos/nfl/500/den.png
-Detroit Lions,NFC,Active,No,DET,https://a.espncdn.com/i/teamlogos/nfl/500/det.png
-Green Bay Packers,NFC,Active,No,GB,https://a.espncdn.com/i/teamlogos/nfl/500/gb.png
-Houston Texans,AFC,Active,No,HOU,https://a.espncdn.com/i/teamlogos/nfl/500/hou.png
-Indianapolis Colts,AFC,Active,No,IND,https://a.espncdn.com/i/teamlogos/nfl/500/ind.png
-Jacksonville Jaguars,AFC,Active,No,JAX,https://a.espncdn.com/i/teamlogos/nfl/500/jax.png
-Kansas City Chiefs,AFC,Active,No,KC,https://a.espncdn.com/i/teamlogos/nfl/500/kc.png
-Las Vegas Raiders,AFC,Active,No,LV,https://a.espncdn.com/i/teamlogos/nfl/500/lv.png
-Los Angeles Chargers,AFC,Active,No,LAC,https://a.espncdn.com/i/teamlogos/nfl/500/lac.png
-Los Angeles Rams,NFC,Active,No,LAR,https://a.espncdn.com/i/teamlogos/nfl/500/lar.png
-Miami Dolphins,AFC,Active,No,MIA,https://a.espncdn.com/i/teamlogos/nfl/500/mia.png
-Minnesota Vikings,NFC,Active,No,MIN,https://a.espncdn.com/i/teamlogos/nfl/500/min.png
-New England Patriots,AFC,Active,No,NE,https://a.espncdn.com/i/teamlogos/nfl/500/ne.png
-New Orleans Saints,NFC,Active,No,NO,https://a.espncdn.com/i/teamlogos/nfl/500/no.png
-New York Giants,NFC,Active,No,NYG,https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png
-New York Jets,AFC,Active,No,NYJ,https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png
-Philadelphia Eagles,NFC,Active,No,PHI,https://a.espncdn.com/i/teamlogos/nfl/500/phi.png
-Pittsburgh Steelers,AFC,Active,No,PIT,https://a.espncdn.com/i/teamlogos/nfl/500/pit.png
-San Francisco 49ers,NFC,Active,No,SF,https://a.espncdn.com/i/teamlogos/nfl/500/sf.png
-Seattle Seahawks,NFC,Active,No,SEA,https://a.espncdn.com/i/teamlogos/nfl/500/sea.png
-Tampa Bay Buccaneers,NFC,Active,No,TB,https://a.espncdn.com/i/teamlogos/nfl/500/tb.png
-Tennessee Titans,AFC,Active,No,TEN,https://a.espncdn.com/i/teamlogos/nfl/500/ten.png
-Washington Commanders,NFC,Active,No,WAS,https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png
+team,conference,status,abbreviation,logo
+Arizona Cardinals,NFC,Active,ARI,https://a.espncdn.com/i/teamlogos/nfl/500/ari.png
+Atlanta Falcons,NFC,Active,ATL,https://a.espncdn.com/i/teamlogos/nfl/500/atl.png
+Baltimore Ravens,AFC,Active,BAL,https://a.espncdn.com/i/teamlogos/nfl/500/bal.png
+Buffalo Bills,AFC,Active,BUF,https://a.espncdn.com/i/teamlogos/nfl/500/buf.png
+Carolina Panthers,NFC,Active,CAR,https://a.espncdn.com/i/teamlogos/nfl/500/car.png
+Chicago Bears,NFC,Active,CHI,https://a.espncdn.com/i/teamlogos/nfl/500/chi.png
+Cincinnati Bengals,AFC,Active,CIN,https://a.espncdn.com/i/teamlogos/nfl/500/cin.png
+Cleveland Browns,AFC,Active,CLE,https://a.espncdn.com/i/teamlogos/nfl/500/cle.png
+Dallas Cowboys,NFC,Active,DAL,https://a.espncdn.com/i/teamlogos/nfl/500/dal.png
+Denver Broncos,AFC,Active,DEN,https://a.espncdn.com/i/teamlogos/nfl/500/den.png
+Detroit Lions,NFC,Active,DET,https://a.espncdn.com/i/teamlogos/nfl/500/det.png
+Green Bay Packers,NFC,Active,GB,https://a.espncdn.com/i/teamlogos/nfl/500/gb.png
+Houston Texans,AFC,Active,HOU,https://a.espncdn.com/i/teamlogos/nfl/500/hou.png
+Indianapolis Colts,AFC,Active,IND,https://a.espncdn.com/i/teamlogos/nfl/500/ind.png
+Jacksonville Jaguars,AFC,Active,JAX,https://a.espncdn.com/i/teamlogos/nfl/500/jax.png
+Kansas City Chiefs,AFC,Active,KC,https://a.espncdn.com/i/teamlogos/nfl/500/kc.png
+Las Vegas Raiders,AFC,Active,LV,https://a.espncdn.com/i/teamlogos/nfl/500/lv.png
+Los Angeles Chargers,AFC,Active,LAC,https://a.espncdn.com/i/teamlogos/nfl/500/lac.png
+Los Angeles Rams,NFC,Active,LAR,https://a.espncdn.com/i/teamlogos/nfl/500/lar.png
+Miami Dolphins,AFC,Active,MIA,https://a.espncdn.com/i/teamlogos/nfl/500/mia.png
+Minnesota Vikings,NFC,Active,MIN,https://a.espncdn.com/i/teamlogos/nfl/500/min.png
+New England Patriots,AFC,Active,NE,https://a.espncdn.com/i/teamlogos/nfl/500/ne.png
+New Orleans Saints,NFC,Active,NO,https://a.espncdn.com/i/teamlogos/nfl/500/no.png
+New York Giants,NFC,Active,NYG,https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png
+New York Jets,AFC,Active,NYJ,https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png
+Philadelphia Eagles,NFC,Active,PHI,https://a.espncdn.com/i/teamlogos/nfl/500/phi.png
+Pittsburgh Steelers,AFC,Active,PIT,https://a.espncdn.com/i/teamlogos/nfl/500/pit.png
+San Francisco 49ers,NFC,Active,SF,https://a.espncdn.com/i/teamlogos/nfl/500/sf.png
+Seattle Seahawks,NFC,Active,SEA,https://a.espncdn.com/i/teamlogos/nfl/500/sea.png
+Tampa Bay Buccaneers,NFC,Active,TB,https://a.espncdn.com/i/teamlogos/nfl/500/tb.png
+Tennessee Titans,AFC,Active,TEN,https://a.espncdn.com/i/teamlogos/nfl/500/ten.png
+Washington Commanders,NFC,Active,WAS,https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png
