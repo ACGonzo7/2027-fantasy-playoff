@@ -180,43 +180,66 @@ footer{gap:8px;flex-direction:column}
 <script>
 const ENTRY_FEE = 25;
 
-function parseCSV(text) {
+// Reads CSV rows while correctly handling quoted commas.
+function parseCSVRows(text) {
   const rows = [];
-  let row = [], value = "", quoted = false;
+  let row = [];
+  let value = "";
+  let quoted = false;
+
+  text = text.replace(/^\uFEFF/, "");
 
   for (let i = 0; i < text.length; i++) {
-    const c = text[i], next = text[i + 1];
+    const c = text[i];
+    const next = text[i + 1];
 
     if (c === '"' && quoted && next === '"') {
-      value += '"'; i++;
+      value += '"';
+      i++;
     } else if (c === '"') {
       quoted = !quoted;
     } else if (c === ',' && !quoted) {
-      row.push(value); value = "";
+      row.push(value);
+      value = "";
     } else if ((c === '\n' || c === '\r') && !quoted) {
       if (c === '\r' && next === '\n') i++;
       row.push(value);
-      if (row.some(cell => cell.trim() !== "")) rows.push(row);
-      row = []; value = "";
+      rows.push(row);
+      row = [];
+      value = "";
     } else {
       value += c;
     }
   }
 
-  row.push(value);
-  if (row.some(cell => cell.trim() !== "")) rows.push(row);
+  if (row.length || value !== "") {
+    row.push(value);
+    rows.push(row);
+  }
 
-  const headers = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  return rows;
+}
+
+function parseCSV(text) {
+  const rows = parseCSVRows(text)
+    .filter(row => row.some(cell => cell.trim() !== ""));
+
+  const headers = (rows.shift() || [])
+    .map(h => h.trim().toLowerCase());
+
   return rows.map(r => {
     const obj = {};
-    headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
+    headers.forEach((h, i) => {
+      obj[h] = (r[i] || "").trim();
+    });
     return obj;
   });
 }
 
 function money(n) {
   return Number(n).toLocaleString("en-US", {
-    style:"currency", currency:"USD"
+    style:"currency",
+    currency:"USD"
   });
 }
 
@@ -232,20 +255,16 @@ async function loadCSV(file) {
   if (!response.ok) throw new Error(file + " not found");
   return parseCSV(await response.text());
 }
+
 async function loadRosterRows(file) {
   const response = await fetch("data/" + file + "?v=" + Date.now());
   if (!response.ok) throw new Error(file + " not found");
-
-  const text = await response.text();
-
-  return text
-    .replace(/^\uFEFF/, "")
-    .split(/\r?\n/)
-    .map(row => row.split(","));
+  return parseCSVRows(await response.text());
 }
-  
+
 function renderSummary(entries) {
   const total = entries * ENTRY_FEE;
+
   document.getElementById("entries").textContent = entries;
   document.getElementById("fee").textContent = money(ENTRY_FEE);
   document.getElementById("pot").textContent = money(total);
@@ -269,6 +288,7 @@ function renderLeaderboard(query="") {
   filtered.forEach((m, i) => {
     const row = document.createElement("article");
     row.className = "standing";
+
     row.innerHTML = `
       <div class="place">${ordinal(i+1)}</div>
       <div class="manager"></div>
@@ -276,8 +296,10 @@ function renderLeaderboard(query="") {
       <div class="stat active"><label>PLAYERS LEFT</label><b>${m.playersremaining||"—"}</b></div>
       <button class="view" type="button">View roster →</button>
     `;
+
     row.querySelector(".manager").textContent = m.name;
     row.querySelector(".view").addEventListener("click", () => showRoster(m.name));
+
     container.appendChild(row);
   });
 }
@@ -320,10 +342,6 @@ function showRoster(manager) {
   panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-  panel.style.display = "block";
-  panel.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
 async function loadLeagueData() {
   try {
     const rows = await loadCSV("leaderboard.csv");
@@ -335,8 +353,11 @@ async function loadLeagueData() {
         rank: r.rank,
         playersremaining: r["players remaining"]
       }));
-    
-    leaderboard.sort((a,b) => Number(b.score||0)-Number(a.score||0));
+
+    leaderboard.sort((a,b) =>
+      Number(b.score||0) - Number(a.score||0)
+    );
+
     renderSummary(leaderboard.length);
     renderLeaderboard();
 
@@ -345,34 +366,39 @@ async function loadLeagueData() {
 
     try {
       const rosterRows = await loadRosterRows("rosters.csv");
-rosters = [];
+      rosters = [];
 
-const rosterColumns = [1, 6, 11];
+      // Roster blocks begin in columns B, G and L.
+      // New groups of three begin every 33 rows.
+      const rosterColumns = [1, 6, 11];
 
-for (let start = 0; start < rosterRows.length; start += 33) {
-  rosterColumns.forEach(col => {
-    const manager = (rosterRows[start]?.[col + 1] || "").trim();
+      for (let start = 0; start < rosterRows.length; start += 33) {
+        rosterColumns.forEach(col => {
+          const manager = (rosterRows[start]?.[col + 1] || "").trim();
 
-    if (!manager) return;
+          if (!manager) return;
 
-    for (let r = start + 1; r <= start + 30; r++) {
-      const row = rosterRows[r] || [];
-      const player = (row[col + 1] || "").trim();
+          // Each roster contains 30 player rows.
+          for (let r = start + 1; r <= start + 30; r++) {
+            const row = rosterRows[r] || [];
+            const player = (row[col + 1] || "").trim();
 
-      if (!player) continue;
+            if (!player) continue;
 
-      rosters.push({
-        manager,
-        position: (row[col] || "").trim(),
-        player,
-        status: (row[col + 2] || "").trim(),
-        points: (row[col + 3] || "").trim()
-      });
-    }
-  });
-});
+            rosters.push({
+              manager,
+              position: (row[col] || "").trim(),
+              player,
+              status: (row[col + 2] || "").trim(),
+              points: (row[col + 3] || "").trim()
+            });
+          }
+        });
+      }
+
     } catch(e) {
       rosters = [];
+      console.log("Roster data could not be loaded:", e);
     }
 
     try {
@@ -386,8 +412,10 @@ for (let start = 0; start < rosterRows.length; start += 33) {
     renderSummary(0);
     leaderboard = [];
     renderLeaderboard();
+
     document.getElementById("dataStatus").textContent =
       "WAITING FOR EXCEL CSV FILES · " + error.message;
+
     console.log(error);
   }
 }
@@ -398,13 +426,18 @@ function renderTeams(teams) {
 
   teams.forEach(team => {
     const item = document.createElement("span");
+
     item.textContent = team.team + (team.status ? " · " + team.status : "");
+
     if ((team.status || "").toLowerCase() === "eliminated") {
       item.classList.add("eliminated");
     }
 
     const conference = (team.conference || "").toUpperCase();
-    document.getElementById(conference === "NFC" ? "nfc" : "afc").appendChild(item);
+
+    document.getElementById(
+      conference === "NFC" ? "nfc" : "afc"
+    ).appendChild(item);
   });
 }
 
@@ -418,8 +451,14 @@ document.getElementById("closeRoster").addEventListener("click", () => {
 
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    document.querySelectorAll(".tab-content").forEach(s =>
+      s.classList.remove("active")
+    );
+
     button.classList.add("active");
     document.getElementById(button.dataset.tab).classList.add("active");
   });
