@@ -27,6 +27,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .payouts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .payouts span{background:#59b5df99;border:1px solid #8ad9f1;border-radius:7px;padding:5px 7px;font-size:9px}
 .payouts b{margin-left:7px}
+.payouts .bronze-payout{background:#8b552d99;border-color:#e6a064}
 .tabs{display:flex;gap:8px;border-bottom:1px solid #5da7cb;padding:0 2px 12px;flex-wrap:wrap}
 .tab{border:0;background:transparent;color:white;padding:11px 15px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer}
 .tab.active{background:linear-gradient(#38c8ff,#149ce3);color:white}
@@ -38,6 +39,27 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .section-heading input::placeholder{color:#c5e1f1}
 .standings{display:grid;gap:9px}
 .standing{min-height:78px;display:grid;grid-template-columns:76px minmax(130px,1.2fr) minmax(90px,.65fr) minmax(100px,.65fr) 116px;align-items:center;gap:8px;padding:10px 15px;border:1.5px solid #d5b36c;border-radius:15px;background:linear-gradient(110deg,#17608cdd,#0b426dcc);box-shadow:0 5px 15px #00182c55}
+
+/* TOP THREE LEADERBOARD COLORS */
+.standing.first-place{
+  border-color:#f5c542;
+  background:linear-gradient(110deg,#76551b,#3d351f);
+  box-shadow:0 5px 18px #f5c54235;
+}
+.standing.second-place{
+  border-color:#c7d0d9;
+  background:linear-gradient(110deg,#53616e,#263746);
+  box-shadow:0 5px 18px #c7d0d935;
+}
+.standing.third-place{
+  border-color:#cd7f32;
+  background:linear-gradient(110deg,#754626,#3d3029);
+  box-shadow:0 5px 18px #cd7f3235;
+}
+.standing.first-place .place{color:#ffd95a}
+.standing.second-place .place{color:#e1e8ef}
+.standing.third-place .place{color:#e6a064}
+
 .place{font-size:21px;font-weight:900;color:#ffd56b}
 .manager{display:inline-block;background:linear-gradient(110deg,#67e5ef,#b5fbf7);color:#07324c;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:850}
 .stat{border-left:1px solid #8bc6df66;padding-left:14px}
@@ -147,6 +169,7 @@ footer{gap:8px;flex-direction:column}
 <div class="payouts">
 <span>🥇 1st · 75% <b id="first">$0.00</b></span>
 <span>🥈 2nd · 25% <b id="second">$0.00</b></span>
+<span class="bronze-payout">🥉 3rd · Refund <b id="third">$0.00</b></span>
 </div>
 </article>
 </section>
@@ -419,11 +442,21 @@ async function loadRosterRows(file) {
 
 function renderSummary(entries) {
   const total = entries * ENTRY_FEE;
+
+  // Third place receives their entry fee back.
+  const thirdPlaceRefund = entries >= 3 ? ENTRY_FEE : 0;
+
+  // First and second split the remaining pot 75% / 25%.
+  const payoutPot = total - thirdPlaceRefund;
+  const firstPlace = payoutPot * 0.75;
+  const secondPlace = payoutPot * 0.25;
+
   document.getElementById("entries").textContent = entries;
   document.getElementById("fee").textContent = money(ENTRY_FEE);
   document.getElementById("pot").textContent = money(total);
-  document.getElementById("first").textContent = money(total * .75);
-  document.getElementById("second").textContent = money(total * .25);
+  document.getElementById("first").textContent = money(firstPlace);
+  document.getElementById("second").textContent = money(secondPlace);
+  document.getElementById("third").textContent = money(thirdPlaceRefund);
 }
 
 function renderLeaderboard(query="") {
@@ -439,11 +472,20 @@ function renderLeaderboard(query="") {
     return;
   }
 
-  filtered.forEach((m, i) => {
+  filtered.forEach(m => {
     const row = document.createElement("article");
+
+    // Use the overall ranking, even when the list is filtered by search.
+    const overallRank = leaderboard.indexOf(m) + 1;
+
     row.className = "standing";
+
+    if (overallRank === 1) row.classList.add("first-place");
+    if (overallRank === 2) row.classList.add("second-place");
+    if (overallRank === 3) row.classList.add("third-place");
+
     row.innerHTML = `
-      <div class="place">${ordinal(i+1)}</div>
+      <div class="place">${ordinal(overallRank)}</div>
       <div class="manager"></div>
       <div class="stat"><label>POINTS</label><b>${Number(m.score||0).toFixed(1)}</b></div>
       <div class="stat active"><label>PLAYERS LEFT</label><b>${m.playersremaining||"—"}</b></div>
