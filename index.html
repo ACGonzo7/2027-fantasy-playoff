@@ -69,6 +69,32 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 .roster-line .active-player{color:#b5ffb6}
 .roster-empty{font-size:12px;color:#d8effb;padding:10px 0}
 
+/* RULES AND SCORING */
+.rules-section{display:grid;gap:17px}
+.rules-panel{background:#0a3154aa;border:1px solid #69b5d6;border-radius:14px;padding:19px;box-shadow:0 7px 20px #00152c30}
+.rules-panel h3{font-size:19px;margin:0 0 17px;color:#6df0f2}
+.rules-intro{font-size:12px;line-height:1.6;color:#d2e7f4;margin:-7px 0 17px}
+.position-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.position-card{background:#17608c99;border:1px solid #69b5d6;border-radius:11px;padding:14px}
+.position-name{font-size:11px;font-weight:800;color:#c6e5f5;line-height:1.4}
+.position-count{font-size:29px;font-weight:900;color:#fff;margin-top:5px}
+.position-count small{font-size:11px;font-weight:600;color:#b9d9eb}
+.roster-total{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff33;margin-top:15px;padding-top:14px;font-size:14px;font-weight:850}
+.roster-total strong{font-size:27px;color:#65f1f2}
+.rules-note{font-size:12px;line-height:1.7;color:#d2e7f4;margin:15px 0 0}
+.rules-note strong{color:#6df0f2}
+.scoring-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 24px}
+.scoring-group h4{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6df0f2;margin:0 0 9px}
+.scoring-table{width:100%;border-collapse:collapse;font-size:12px}
+.scoring-table td{padding:10px 8px;border-bottom:1px solid #ffffff20;color:#eaf4fc}
+.scoring-table tr:last-child td{border-bottom:none}
+.scoring-table td:last-child{text-align:right;white-space:nowrap;color:#75d6ff;font-weight:850}
+.scoring-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.scoring-example{background:#17608c99;border:1px solid #69b5d6;border-radius:10px;padding:12px}
+.scoring-example strong{display:block;color:#6df0f2;font-size:17px;margin-bottom:4px}
+.scoring-example span{font-size:11px;color:#d2e7f4;line-height:1.5}
+.rules-footnote{font-size:11px;color:#b9d9eb;line-height:1.6;margin:13px 0 0}
+
 @media(max-width:700px){
 .topbar{padding:0 14px}
 .brand{font-size:13px}
@@ -92,6 +118,10 @@ main{padding:27px 13px}
 footer{gap:8px;flex-direction:column}
 .roster-header,.roster-line{grid-template-columns:48px minmax(85px,1fr) 75px 55px;gap:5px;font-size:10px}
 .roster-details{padding:10px}
+.position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scoring-columns{grid-template-columns:1fr}
+.scoring-examples{grid-template-columns:1fr}
+.rules-panel{padding:14px}
 }
 </style>
 </head>
@@ -156,20 +186,197 @@ footer{gap:8px;flex-direction:column}
 <p class="preview-note">Team status will update from the commissioner workbook.</p>
 </section>
 
+<!-- UPDATED RULES AND SCORING PAGE -->
 <section class="tab-content" id="scoring">
-<div class="section-heading"><h2>Scoring & League Rules</h2></div>
-<div class="scoring-grid">
-<article><b>Actual points</b><p>Points earned from completed playoff games.</p></article>
-<article><b>Projected points</b><p>Estimated points from players remaining in the postseason.</p></article>
-<article><b>Active players</b><p>Players still alive in the NFL playoffs.</p></article>
-<article><b>Quarterbacks</b><p>5 roster slots</p></article>
-<article><b>Running backs</b><p>5 roster slots</p></article>
-<article><b>Wide receivers</b><p>6 roster slots</p></article>
-<article><b>Tight ends</b><p>3 roster slots</p></article>
-<article><b>Kickers</b><p>3 roster slots</p></article>
-<article><b>Defense</b><p>4 roster slots</p></article>
-<article><b>Mega Superflex</b><p>4 slots. Any position may be selected.</p></article>
-<article><b>Team coverage</b><p>At least one player from each of the 14 playoff teams.</p></article>
+<div class="section-heading">
+<h2>Scoring & League Rules</h2>
+</div>
+
+<div class="rules-section">
+
+  <!-- ROSTER REQUIREMENTS -->
+  <div class="rules-panel">
+    <h3>1. Roster Requirements</h3>
+    <p class="rules-intro">
+      Every roster must meet the following position requirements.
+    </p>
+
+    <div class="position-grid">
+
+      <div class="position-card">
+        <div class="position-name">Quarterback (QB)</div>
+        <div class="position-count">5 <small>players</small></div>
+      </div>
+
+      <div class="position-card">
+        <div class="position-name">Running Back (RB)</div>
+        <div class="position-count">5 <small>players</small></div>
+      </div>
+
+      <div class="position-card">
+        <div class="position-name">Wide Receiver (WR)</div>
+        <div class="position-count">6 <small>players</small></div>
+      </div>
+
+      <div class="position-card">
+        <div class="position-name">Tight End (TE)</div>
+        <div class="position-count">3 <small>players</small></div>
+      </div>
+
+      <div class="position-card">
+        <div class="position-name">Kicker (K)</div>
+        <div class="position-count">3 <small>players</small></div>
+      </div>
+
+      <div class="position-card">
+        <div class="position-name">Defense (DEF)</div>
+        <div class="position-count">4 <small>players</small></div>
+      </div>
+
+      <div class="position-card">
+        <div class="position-name">Mega Super Flex</div>
+        <div class="position-count">4 <small>players</small></div>
+      </div>
+
+    </div>
+
+    <div class="roster-total">
+      <span>Total Roster Size</span>
+      <strong>30</strong>
+    </div>
+
+    <p class="rules-note">
+      <strong>14-Team Requirement:</strong>
+      Every roster must include at least one player from each of the
+      14 NFL playoff teams.
+      <br><br>
+      <strong>Mega Super Flex:</strong>
+      All four Mega Super Flex positions can be filled by any position,
+      including Quarterback, Running Back, Wide Receiver, Tight End,
+      Kicker, or Defense.
+    </p>
+  </div>
+
+  <!-- LEAGUE SCORING -->
+  <div class="rules-panel">
+    <h3>2. League Scoring System</h3>
+    <p class="rules-intro">
+      Players earn fantasy points based on their performance in
+      completed NFL playoff games. Fractional points are awarded
+      for passing, rushing, and receiving yards.
+    </p>
+
+    <div class="scoring-columns">
+
+      <!-- PASSING -->
+      <div class="scoring-group">
+        <h4>Passing</h4>
+        <table class="scoring-table">
+          <tr><td>Passing Touchdown</td><td>4 points</td></tr>
+          <tr><td>Passing Yards</td><td>0.04 per yard</td></tr>
+          <tr><td>Interception Thrown</td><td>-2 points</td></tr>
+          <tr><td>2-Point Conversion</td><td>2 points</td></tr>
+        </table>
+      </div>
+
+      <!-- RUSHING -->
+      <div class="scoring-group">
+        <h4>Rushing</h4>
+        <table class="scoring-table">
+          <tr><td>Rushing Touchdown</td><td>6 points</td></tr>
+          <tr><td>Rushing Yards</td><td>0.1 per yard</td></tr>
+          <tr><td>2-Point Conversion</td><td>2 points</td></tr>
+        </table>
+      </div>
+
+      <!-- RECEIVING -->
+      <div class="scoring-group">
+        <h4>Receiving</h4>
+        <table class="scoring-table">
+          <tr><td>Receiving Touchdown</td><td>6 points</td></tr>
+          <tr><td>Receiving Yards</td><td>0.1 per yard</td></tr>
+          <tr><td>Reception</td><td>0.5 points</td></tr>
+          <tr><td>2-Point Conversion</td><td>2 points</td></tr>
+        </table>
+      </div>
+
+      <!-- DEFENSE -->
+      <div class="scoring-group">
+        <h4>Defense / Special Teams</h4>
+        <table class="scoring-table">
+          <tr><td>Defensive Touchdown</td><td>6 points</td></tr>
+          <tr><td>Safety</td><td>2 points</td></tr>
+          <tr><td>Sack</td><td>1 point</td></tr>
+          <tr><td>Interception</td><td>2 points</td></tr>
+          <tr><td>Fumble Recovery</td><td>2 points</td></tr>
+          <tr><td>Blocked Kick</td><td>2 points</td></tr>
+          <tr><td>Kick/Punt Return TD</td><td>6 points</td></tr>
+        </table>
+      </div>
+
+      <!-- DEFENSIVE POINTS ALLOWED -->
+      <div class="scoring-group">
+        <h4>Defense – Points Allowed</h4>
+        <table class="scoring-table">
+          <tr><td>0 Points Allowed</td><td>10 points</td></tr>
+          <tr><td>1–6 Points Allowed</td><td>7 points</td></tr>
+          <tr><td>7–13 Points Allowed</td><td>4 points</td></tr>
+          <tr><td>14–20 Points Allowed</td><td>1 point</td></tr>
+          <tr><td>21–27 Points Allowed</td><td>0 points</td></tr>
+          <tr><td>28–34 Points Allowed</td><td>-1 point</td></tr>
+          <tr><td>35+ Points Allowed</td><td>-4 points</td></tr>
+        </table>
+      </div>
+
+      <!-- KICKING -->
+      <div class="scoring-group">
+        <h4>Kicking</h4>
+        <table class="scoring-table">
+          <tr><td>Extra Point Made</td><td>1 point</td></tr>
+          <tr><td>Field Goal Made (0–39 yards)</td><td>3 points</td></tr>
+          <tr><td>Field Goal Made (40–49 yards)</td><td>4 points</td></tr>
+          <tr><td>Field Goal Made (50+ yards)</td><td>5 points</td></tr>
+          <tr><td>Missed Field Goal</td><td>-1 point</td></tr>
+          <tr><td>Missed Extra Point</td><td>-1 point</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FRACTIONAL SCORING EXAMPLES -->
+  <div class="rules-panel">
+    <h3>3. Fractional Scoring Examples</h3>
+    <p class="rules-intro">
+      Yardage is calculated to the exact yard. Players do not need
+      to reach a full 10-yard or 25-yard milestone to earn points.
+    </p>
+
+    <div class="scoring-examples">
+
+      <div class="scoring-example">
+        <strong>11.48 points</strong>
+        <span>287 passing yards × 0.04</span>
+      </div>
+
+      <div class="scoring-example">
+        <strong>8.7 points</strong>
+        <span>87 rushing yards × 0.1</span>
+      </div>
+
+      <div class="scoring-example">
+        <strong>10.3 points</strong>
+        <span>103 receiving yards × 0.1</span>
+      </div>
+
+    </div>
+
+    <p class="rules-footnote">
+      Receptions earn an additional 0.5 points each. All fractional
+      scoring is calculated and included in the player's fantasy total.
+    </p>
+  </div>
+
 </div>
 </section>
 
