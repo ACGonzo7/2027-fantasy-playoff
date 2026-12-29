@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -379,18 +380,7 @@ function getField(record, names) {
   return "";
 }
 
-/*
-  NORMALIZE PLAYER NAMES.
-
-  Removes punctuation and suffixes such as:
-  Jr., Sr., II, III, IV and V.
-
-  Examples:
-  Kenneth Walker III -> kennethwalker
-  Kenneth Walker     -> kennethwalker
-  Player Name Jr.    -> playername
-  Player Name        -> playername
-*/
+/* NORMALIZE PLAYER AND TEAM NAMES */
 function normalizeName(value) {
   let name = String(value || "").toLowerCase().trim();
 
@@ -407,12 +397,10 @@ function findPlayerRecord(playerName) {
 
   if (!target) return null;
 
-  /* FIRST CHECK ESPN */
   if (espnPlayerDatabase.has(target)) {
     return espnPlayerDatabase.get(target);
   }
 
-  /* THEN CHECK THE MANUAL PLAYERS CSV */
   const manualMatch = playerDatabase.find(player => {
     const name = getField(player, [
       "player",
@@ -426,7 +414,6 @@ function findPlayerRecord(playerName) {
 
   if (manualMatch) return manualMatch;
 
-  /* FINAL CHECK: MATCH AGAINST ESPN PLAYER NAMES */
   for (const player of espnPlayerDatabase.values()) {
     if (normalizeName(player.player) === target) {
       return player;
@@ -441,9 +428,9 @@ function findTeamRecord(teamName) {
   if (!teamName) return null;
 
   const target = normalizeName(teamName);
-
   if (!target) return null;
 
+  /* FIRST TRY AN EXACT MATCH */
   let match = teamDatabase.find(team => {
     const possibleNames = [
       getField(team, ["team", "team name", "name", "mascot"]),
@@ -456,6 +443,10 @@ function findTeamRecord(teamName) {
     );
   });
 
+  /*
+    THEN MATCH A MASCOT OR SHORT TEAM NAME.
+    Example: Bears matches Chicago Bears.
+  */
   if (!match) {
     match = teamDatabase.find(team => {
       const possibleNames = [
@@ -465,8 +456,12 @@ function findTeamRecord(teamName) {
 
       return possibleNames.some(name => {
         const normalized = normalizeName(name);
+
         return normalized &&
-          (normalized.includes(target) || target.includes(normalized));
+          (
+            normalized.endsWith(target) ||
+            target.endsWith(normalized)
+          );
       });
     });
   }
@@ -474,12 +469,54 @@ function findTeamRecord(teamName) {
   return match || null;
 }
 
-/* GET THE PLAYER'S TEAM */
-function getPlayerTeam(playerName, playerRecord) {
+/*
+  GET THE PLAYER'S TEAM.
+
+  IMPORTANT KICKER FIX:
+  A roster entry such as "Bears Kicker" is not an
+  actual player name. We remove "Kicker" and use
+  "Bears" to find the Bears entry in teams.csv.
+
+  This works even when ESPN has no player record
+  for the kicker label.
+*/
+function getPlayerTeam(playerName, playerRecord, position) {
+  const rosterName = String(playerName || "").trim();
+  const rosterPosition = String(position || "").trim().toUpperCase();
+
   /*
-    If the record wasn't passed in, look it up again.
-    This is especially useful for kickers whose names
-    may have suffixes or formatting differences.
+    Handle team-based kicker labels first.
+    Examples:
+    Bears Kicker
+    Chiefs Kicker
+    Panthers Kicker
+  */
+  if (
+    rosterPosition === "K" ||
+    /\bkicker$/i.test(rosterName)
+  ) {
+    const kickerTeamName = rosterName
+      .replace(/\s*kicker\s*$/i, "")
+      .trim();
+
+    if (kickerTeamName) {
+      const kickerTeam = findTeamRecord(kickerTeamName);
+
+      if (kickerTeam) {
+        return getField(kickerTeam, [
+          "team",
+          "team name",
+          "name"
+        ]) || kickerTeamName;
+      }
+
+      return kickerTeamName;
+    }
+  }
+
+  /*
+    For normal players, use the ESPN or manual
+    player database to identify their team.
   */
   if (!playerRecord) {
     playerRecord = findPlayerRecord(playerName);
@@ -494,17 +531,13 @@ function getPlayerTeam(playerName, playerRecord) {
     "abbr"
   ]);
 
-  /*
-    If the team name is missing but ESPN supplied an
-    abbreviation, use that abbreviation to find the team.
-  */
   if (!teamName && playerRecord?.abbreviation) {
     teamName = playerRecord.abbreviation;
   }
 
   /* DEFENSE FALLBACK */
-  if (!teamName && /defense$/i.test(playerName)) {
-    teamName = playerName.replace(/defense$/i, "").trim();
+  if (!teamName && /defense$/i.test(rosterName)) {
+    teamName = rosterName.replace(/defense$/i, "").trim();
   }
 
   return teamName;
@@ -650,7 +683,6 @@ async function loadEspnPlayers() {
 
         let added = 0;
 
-        /* SEARCH THE ESPN RESPONSE FOR PLAYER RECORDS */
         function scanForPlayers(node) {
           if (!node) return;
 
@@ -852,18 +884,19 @@ function showRoster(manager, row) {
       const line = document.createElement("div");
       line.className = "roster-line";
 
-      /*
-        Look up every player using the normalized name.
-        This handles Jr., Sr., II, III and IV differences.
-      */
       const playerRecord = findPlayerRecord(p.player);
 
       /*
-        Team lookup works for all positions, including K.
-        First use the matched player record, then retry
-        the database lookup if needed.
+        Pass the roster position into the team lookup.
+        This is what allows "Bears Kicker" to resolve
+        to the Bears logo without an ESPN player record.
       */
-      const playerTeam = getPlayerTeam(p.player, playerRecord);
+      const playerTeam = getPlayerTeam(
+        p.player,
+        playerRecord,
+        p.position
+      );
+
       const teamLogo = getTeamLogo(playerTeam);
 
       const position = document.createElement("span");
