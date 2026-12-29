@@ -36,12 +36,52 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = https://pcdbgcatvrgswpnvrvdd.supabase.co/rest/v1/;
-const SUPABASE_KEY = sb_publishable_FPm23VPJGsrg5jZrV-55DA_3n9sHzp8;
+const SUPABASE_URL = "https://pcdbgcatvrgswpnvrvdd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FPm23VPJGsrg5jZrV-55DA_3n9sHzp8";
 
 const supabaseClient = supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+async function updateLeagueSummary() {
+  const { count, error } = await supabaseClient
+    .from("entries")
+    .select("*", { count: "exact", head: true });
+
+  if (error) {
+    console.error("Entry count error:", error);
+    return;
+  }
+
+  const { data, error: settingsError } = await supabaseClient
+    .from("settings")
+    .select("entry_fee")
+    .eq("id", 1)
+    .single();
+
+  if (settingsError) {
+    console.error("Settings error:", settingsError);
+    return;
+  }
+
+  const fee = Number(data.entry_fee);
+  const total = count * fee;
+
+  document.getElementById("entries").textContent = count;
+  document.getElementById("fee").textContent = "$" + fee.toFixed(2);
+  document.getElementById("pot").textContent =
+    total.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+
+  document.querySelector(".payouts").innerHTML = `
+    <span>🥇 1st · 75% <b>$${(total * .75).toFixed(2)}</b></span>
+    <span>🥈 2nd · 25% <b>$${(total * .25).toFixed(2)}</b></span>
+  `;
+}
+
+updateLeagueSummary();
 </script>
 </body></html>
