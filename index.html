@@ -43,7 +43,7 @@ const supabaseClient = supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
+document.getElementById("entries").textContent = "CONNECTED";
 async function updateLeagueSummary() {
   const { count, error } = await supabaseClient
     .from("entries")
