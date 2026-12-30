@@ -431,7 +431,6 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <div class="standings" id="standings">
 <div class="empty">League standings will appear here once submitted rosters and scores are imported.</div>
 </div>
-<p class="preview-note" id="dataStatus">WAITING FOR COMMISSIONER WORKBOOK DATA</p>
 </section>
 
 <section class="tab-content" id="playoffs">
@@ -951,10 +950,6 @@ async function loadEspnPlayers() {
   console.log("ESPN players loaded:", totalPlayers);
   console.log("Teams loaded:", successfulTeams, "of 32");
   console.log("Teams with errors:", failedTeams);
-
-  document.getElementById("dataStatus").textContent =
-    "ESPN PLAYER DATABASE · " + totalPlayers +
-    " PLAYERS · " + successfulTeams + " OF 32 TEAMS LOADED";
 
   return totalPlayers;
 }
@@ -1864,9 +1859,6 @@ async function loadLeagueData() {
     renderSummary(leaderboard.length);
     renderLeaderboard();
 
-    document.getElementById("dataStatus").textContent =
-      "WORKBOOK DATA LOADED · " + leaderboard.length + " SUBMITTED ROSTERS";
-
     try {
       teamDatabase = await loadCSV("teams.csv");
       console.log("Team database loaded:", teamDatabase.length);
@@ -1932,9 +1924,6 @@ async function loadLeagueData() {
     renderSummary(0);
     leaderboard = [];
     renderLeaderboard();
-
-    document.getElementById("dataStatus").textContent =
-      "WAITING FOR EXCEL CSV FILES · " + error.message;
 
     console.log(error);
   }
