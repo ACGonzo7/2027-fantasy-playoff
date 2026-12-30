@@ -2015,5 +2015,558 @@ setInterval(() => {
   if (teamDatabase.length) refreshPlayoffTracker();
 }, 30 * 60 * 1000);
 </script>
+
+<style>
+/* ROSTER BUILDER */
+.builder-panel{background:#0a3154cc;border:1px solid #69b5d6;border-radius:14px;padding:17px;margin-bottom:15px}
+.builder-panel h3{margin:0 0 12px;color:#6df0f2;font-size:17px}
+.builder-intro{font-size:12px;line-height:1.6;color:#d2e7f4}
+.builder-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.builder-fields input,.builder-search,.roster-slot select{
+ width:100%;min-width:0;padding:12px;border:1px solid #70b5d5;
+ border-radius:8px;background:#082b49;color:white;font-size:13px
+}
+.builder-fields input::placeholder,.builder-search::placeholder{color:#b9d9eb}
+.builder-search{margin:10px 0}
+.builder-progress{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:800;margin:12px 0;color:#d9effa}
+.builder-progress strong{color:#6df0f2}
+.builder-progress-bar{height:9px;background:#08243e;border-radius:10px;overflow:hidden;margin:8px 0 14px}
+.builder-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#31c7e9,#6df0c1);transition:width .2s}
+.builder-team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.builder-team{font-size:10px;text-align:center;padding:7px 4px;border:1px solid #6798b3;border-radius:7px;background:#103d5d;color:#c6e5f5}
+.builder-team.filled{background:#145b50;border-color:#63e6ae;color:#baffd7}
+.builder-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roster-slot{background:#10466b;border:1px solid #5a9fc1;border-radius:9px;padding:10px;min-width:0}
+.roster-slot label{display:block;font-size:11px;font-weight:900;color:#9fe9f2;margin-bottom:7px}
+.roster-slot select{font-size:11px;padding:9px}
+.roster-slot select:disabled{opacity:.55}
+.builder-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.builder-button{border:1px solid #8dd8f0;background:linear-gradient(#51bce8,#2387bd);border-radius:9px;color:white;font-size:12px;font-weight:900;padding:12px 15px;cursor:pointer}
+.builder-button.secondary{background:#164363}
+.builder-button:disabled{opacity:.4;cursor:not-allowed}
+.builder-message{font-size:12px;line-height:1.6;padding:12px;border-radius:9px;margin-top:12px;background:#082b49;border:1px solid #70b9d9;color:#d8effb}
+.builder-message.error{border-color:#ff8794;color:#ffd0d5}
+.builder-message.success{border-color:#63e6ae;color:#baffd7}
+.builder-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.builder-review-item{padding:9px;background:#10466b;border-radius:7px;font-size:11px}
+.builder-review-item strong{display:block;color:#6df0f2;margin-bottom:4px}
+@media(max-width:700px){
+ .builder-fields,.builder-slots,.builder-review{grid-template-columns:1fr}
+ .builder-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
+<script>
+(() => {
+  const requirements = [
+    ["QB",5],["RB",5],["WR",6],["TE",3],["K",3],["DEF",4],["FLEX",4]
+  ];
+
+  const mascots = {
+    ARI:"Cardinals",ATL:"Falcons",BAL:"Ravens",BUF:"Bills",
+    CAR:"Panthers",CHI:"Bears",CIN:"Bengals",CLE:"Browns",
+    DAL:"Cowboys",DEN:"Broncos",DET:"Lions",GB:"Packers",
+    HOU:"Texans",IND:"Colts",JAX:"Jaguars",KC:"Chiefs",
+    LV:"Raiders",LAC:"Chargers",LAR:"Rams",MIA:"Dolphins",
+    MIN:"Vikings",NE:"Patriots",NO:"Saints",NYG:"Giants",
+    NYJ:"Jets",PHI:"Eagles",PIT:"Steelers",SF:"49ers",
+    SEA:"Seahawks",TB:"Buccaneers",TEN:"Titans",WAS:"Commanders"
+  };
+
+  let playoffTeams = [];
+  let slots = [];
+  let selectedPlayerIds = new Set();
+  let builderInitialized = false;
+  let playerSearch = "";
+
+  function normalizePosition(value) {
+    const p = String(value || "").toUpperCase().trim();
+    if (p === "QB" || p.includes("QUARTERBACK")) return "QB";
+    if (p === "RB" || p.includes("RUNNING BACK")) return "RB";
+    if (p === "WR" || p.includes("WIDE RECEIVER")) return "WR";
+    if (p === "TE" || p.includes("TIGHT END")) return "TE";
+    if (p === "K" || p.includes("KICKER")) return "K";
+    if (p === "DEF" || p === "D/ST" || p.includes("DEFENSE")) return "DEF";
+    return "";
+  }
+
+  function getAbbreviation(player) {
+    return normalizeAbbreviation(player.abbreviation || "");
+  }
+
+  function getTeamName(abbreviation) {
+    const team = teamDatabase.find(t =>
+      normalizeAbbreviation(getField(t,[
+        "abbreviation","abbr","team abbreviation"
+      ])) === abbreviation
+    );
+    return team ? getField(team,["team","team name","name"]) : abbreviation;
+  }
+
+  function makePlayerPool() {
+    const playoffAbbreviations = new Set(
+      playoffTeams.map(t => t.abbreviation)
+    );
+
+    const players = [];
+
+    for (const player of espnPlayerDatabase.values()) {
+      const abbreviation = getAbbreviation(player);
+      const position = normalizePosition(player.position);
+
+      if (!playoffAbbreviations.has(abbreviation)) continue;
+      if (!["QB","RB","WR","TE","K"].includes(position)) continue;
+
+      players.push({
+        id:"player-" + player.espn_id,
+        name:player.player,
+        position,
+        abbreviation,
+        team:getTeamName(abbreviation),
+        label:player.player + " — " + abbreviation + " (" + position + ")"
+      });
+    }
+
+    playoffTeams.forEach(team => {
+      const abbreviation = team.abbreviation;
+      const defenseName = mascots[abbreviation] + " Defense";
+
+      players.push({
+        id:"defense-" + abbreviation,
+        name:defenseName,
+        position:"DEF",
+        abbreviation,
+        team:getTeamName(abbreviation),
+        label:defenseName + " — " + abbreviation + " (DEF)"
+      });
+    });
+
+    return players.sort((a,b) =>
+      a.name.localeCompare(b.name)
+    );
+  }
+
+  let playerPool = [];
+
+  function addBuilderTab() {
+    const nav = document.querySelector(".tabs");
+    if (!nav || document.getElementById("submit")) return;
+
+    const button = document.createElement("button");
+    button.className = "tab";
+    button.dataset.tab = "submit";
+    button.textContent = "📝 Submit Roster";
+    nav.appendChild(button);
+
+    const section = document.createElement("section");
+    section.className = "tab-content";
+    section.id = "submit";
+
+    section.innerHTML = `
+      <div class="section-heading">
+        <h2>Build Your Playoff Roster</h2>
+      </div>
+
+      <div class="builder-panel">
+        <h3>Manager Information</h3>
+        <p class="builder-intro">
+          Enter your information before building your 2027 playoff roster.
+          Your roster must contain 30 unique selections and at least one
+          player from every playoff team.
+        </p>
+        <div class="builder-fields">
+          <input id="builderManager" type="text" maxlength="70"
+            placeholder="Your name" autocomplete="name">
+          <input id="builderEmail" type="email" maxlength="120"
+            placeholder="Your email address" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="builder-panel">
+        <h3>Roster Progress</h3>
+        <div class="builder-progress">
+          <span>Selections: <strong id="builderCount">0 / 30</strong></span>
+          <span>Teams covered: <strong id="builderCoverage">0 / 14</strong></span>
+        </div>
+        <div class="builder-progress-bar">
+          <div class="builder-progress-fill" id="builderFill"></div>
+        </div>
+        <div class="builder-team-grid" id="builderTeams"></div>
+      </div>
+
+      <div class="builder-panel">
+        <h3>Player Selection</h3>
+        <p class="builder-intro">
+          Search for a player by name or team. Choose a player for each
+          required position. Mega Super Flex can be any position, including
+          kicker and defense. A player can only be selected once.
+        </p>
+        <input class="builder-search" id="builderSearch" type="search"
+          placeholder="Search players or teams...">
+        <div id="builderSlots" class="builder-slots"></div>
+      </div>
+
+      <div class="builder-panel">
+        <h3>Roster Review</h3>
+        <p class="builder-intro">
+          Review your selections before submitting.
+        </p>
+        <div id="builderReview" class="builder-review">
+          <div class="builder-message">Your roster selections will appear here.</div>
+        </div>
+        <div id="builderMessage" class="builder-message">
+          Complete all 30 selections and cover all 14 playoff teams.
+        </div>
+        <div class="builder-actions">
+          <button class="builder-button" id="builderReviewButton" type="button">
+            Review My Roster
+          </button>
+          <button class="builder-button secondary" id="builderResetButton" type="button">
+            Clear Roster
+          </button>
+          <button class="builder-button" id="builderSubmitButton" type="button" disabled>
+            Submit Roster
+          </button>
+        </div>
+        <p class="builder-intro">
+          Email submission will be connected after the roster builder is
+          tested. Your selections are not emailed or saved to the league yet.
+        </p>
+      </div>
+    `;
+
+    document.querySelector("main").insertBefore(
+      section,
+      document.querySelector("footer")
+    );
+
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+      button.classList.add("active");
+      section.classList.add("active");
+      initializeBuilder();
+    });
+
+    document.getElementById("builderSearch").addEventListener("input", e => {
+      playerSearch = e.target.value.toLowerCase().trim();
+      renderSlots();
+    });
+
+    document.getElementById("builderReviewButton").addEventListener("click", reviewRoster);
+    document.getElementById("builderResetButton").addEventListener("click", resetRoster);
+    document.getElementById("builderSubmitButton").addEventListener("click", () => {
+      showMessage(
+        "The roster builder is ready, but email submission has not been connected yet. Your roster has not been sent.",
+        "error"
+      );
+    });
+  }
+
+  function initializeBuilder() {
+    if (builderInitialized) {
+      renderSlots();
+      updateProgress();
+      return;
+    }
+
+    if (!playoffTeams.length || !playerPool.length) {
+      showMessage(
+        "The playoff teams and player database are still loading. Please try again in a moment.",
+        "error"
+      );
+      return;
+    }
+
+    builderInitialized = true;
+    slots = [];
+
+    requirements.forEach(([position,count]) => {
+      for (let i=1;i<=count;i++) {
+        slots.push({
+          id:position + "-" + i,
+          position,
+          number:i,
+          playerId:""
+        });
+      }
+    });
+
+    renderTeamCoverage();
+    renderSlots();
+    updateProgress();
+  }
+
+  function renderTeamCoverage() {
+    const container = document.getElementById("builderTeams");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    playoffTeams.forEach(team => {
+      const item = document.createElement("div");
+      item.className = "builder-team";
+      item.id = "coverage-" + team.abbreviation;
+      item.textContent = getTeamCity(team.team,team.abbreviation);
+      container.appendChild(item);
+    });
+  }
+
+  function getSelectedIds(exceptSlotId) {
+    return new Set(
+      slots
+        .filter(slot => slot.id !== exceptSlotId && slot.playerId)
+        .map(slot => slot.playerId)
+    );
+  }
+
+  function getEligiblePlayers(slot) {
+    const used = getSelectedIds(slot.id);
+
+    return playerPool.filter(player => {
+      if (used.has(player.id)) return false;
+
+      if (slot.position !== "FLEX" &&
+          player.position !== slot.position) return false;
+
+      if (playerSearch) {
+        const searchable = (
+          player.name + " " + player.team + " " +
+          player.abbreviation + " " + player.position
+        ).toLowerCase();
+
+        if (!searchable.includes(playerSearch)) return false;
+      }
+
+      return true;
+    });
+  }
+
+  function renderSlots() {
+    const container = document.getElementById("builderSlots");
+    if (!container || !builderInitialized) return;
+
+    container.innerHTML = "";
+
+    requirements.forEach(([position,count]) => {
+      const heading = document.createElement("div");
+      heading.className = "builder-panel";
+      heading.style.gridColumn = "1 / -1";
+      heading.style.margin = "8px 0 0";
+      heading.style.padding = "10px 12px";
+      heading.innerHTML = "<h3 style='margin:0'>" +
+        (position === "FLEX" ? "Mega Super Flex" : position) +
+        " · " + count + " slots</h3>";
+      container.appendChild(heading);
+
+      slots.filter(s => s.position === position).forEach(slot => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "roster-slot";
+
+        const label = document.createElement("label");
+        label.textContent =
+          (position === "FLEX" ? "MEGA SUPER FLEX" : position) +
+          " · SLOT " + slot.number;
+
+        const select = document.createElement("select");
+        select.dataset.slot = slot.id;
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Choose a player...";
+        select.appendChild(placeholder);
+
+        const selected = playerPool.find(p => p.id === slot.playerId);
+
+        if (selected) {
+          const option = document.createElement("option");
+          option.value = selected.id;
+          option.textContent = selected.label;
+          option.selected = true;
+          select.appendChild(option);
+        }
+
+        getEligiblePlayers(slot).forEach(player => {
+          const option = document.createElement("option");
+          option.value = player.id;
+          option.textContent = player.label;
+          select.appendChild(option);
+        });
+
+        select.value = slot.playerId || "";
+
+        select.addEventListener("change", () => {
+          slot.playerId = select.value;
+          renderSlots();
+          updateProgress();
+          renderReview();
+        });
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(select);
+        container.appendChild(wrapper);
+      });
+    });
+  }
+
+  function getChosenPlayers() {
+    return slots.map(slot => ({
+      slot,
+      player:playerPool.find(p => p.id === slot.playerId)
+    })).filter(item => item.player);
+  }
+
+  function updateProgress() {
+    const chosen = getChosenPlayers();
+    const count = chosen.length;
+    const covered = new Set(chosen.map(item => item.player.abbreviation));
+
+    document.getElementById("builderCount").textContent = count + " / 30";
+    document.getElementById("builderCoverage").textContent =
+      covered.size + " / 14";
+    document.getElementById("builderFill").style.width =
+      (count / 30 * 100) + "%";
+
+    playoffTeams.forEach(team => {
+      const badge = document.getElementById("coverage-" + team.abbreviation);
+      if (badge) badge.classList.toggle("filled",covered.has(team.abbreviation));
+    });
+
+    const valid = count === 30 && covered.size === 14 &&
+      new Set(chosen.map(item => item.player.id)).size === 30;
+
+    document.getElementById("builderSubmitButton").disabled = !valid;
+  }
+
+  function renderReview() {
+    const container = document.getElementById("builderReview");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const chosen = getChosenPlayers();
+
+    if (!chosen.length) {
+      container.textContent = "Your roster selections will appear here.";
+      return;
+    }
+
+    chosen.forEach(({slot,player}) => {
+      const item = document.createElement("div");
+      item.className = "builder-review-item";
+
+      const heading = document.createElement("strong");
+      heading.textContent =
+        (slot.position === "FLEX" ? "MEGA SUPER FLEX" : slot.position) +
+        " · " + slot.number;
+
+      const detail = document.createElement("span");
+      detail.textContent = player.name + " — " + player.abbreviation;
+
+      item.appendChild(heading);
+      item.appendChild(detail);
+      container.appendChild(item);
+    });
+  }
+
+  function validateRoster() {
+    const manager = document.getElementById("builderManager").value.trim();
+    const email = document.getElementById("builderEmail").value.trim();
+    const chosen = getChosenPlayers();
+    const covered = new Set(chosen.map(item => item.player.abbreviation));
+
+    if (!manager) return "Please enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return "Please enter a valid email address.";
+    }
+    if (chosen.length !== 30) {
+      return "Your roster needs 30 players. You currently have " + chosen.length + ".";
+    }
+    if (new Set(chosen.map(item => item.player.id)).size !== 30) {
+      return "A player has been selected more than once.";
+    }
+
+    const missing = playoffTeams.filter(team =>
+      !covered.has(team.abbreviation)
+    );
+
+    if (missing.length) {
+      return "You still need a player from: " +
+        missing.map(t => t.abbreviation).join(", ") + ".";
+    }
+
+    return "";
+  }
+
+  function reviewRoster() {
+    renderReview();
+
+    const error = validateRoster();
+
+    if (error) {
+      showMessage(error,"error");
+      return;
+    }
+
+    showMessage(
+      "Your roster passes all checks! Review the selections above. Email submission will be enabled when the secure email service is connected.",
+      "success"
+    );
+  }
+
+  function showMessage(message,type) {
+    const box = document.getElementById("builderMessage");
+    if (!box) return;
+    box.className = "builder-message" + (type ? " " + type : "");
+    box.textContent = message;
+  }
+
+  function resetRoster() {
+    if (!confirm("Clear all 30 roster selections?")) return;
+
+    slots.forEach(slot => slot.playerId = "");
+    playerSearch = "";
+    document.getElementById("builderSearch").value = "";
+    renderSlots();
+    renderReview();
+    updateProgress();
+    showMessage("Your roster has been cleared.");
+  }
+
+  async function loadBuilderPlayoffTeams() {
+    try {
+      playoffTeams = await loadEspnStandings();
+      playerPool = makePlayerPool();
+
+      if (builderInitialized) {
+        renderTeamCoverage();
+        renderSlots();
+        updateProgress();
+      }
+
+      console.log(
+        "Roster builder playoff teams:",
+        playoffTeams.length,
+        "players:",
+        playerPool.length
+      );
+    } catch(error) {
+      console.warn("Roster builder could not load playoff teams:",error);
+    }
+  }
+
+  function waitForDatabase() {
+    if (teamDatabase.length && espnPlayerDatabase.size) {
+      loadBuilderPlayoffTeams();
+    } else {
+      setTimeout(waitForDatabase,1000);
+    }
+  }
+
+  addBuilderTab();
+  waitForDatabase();
+})();
+</script>
+
 </body>
 </html>
