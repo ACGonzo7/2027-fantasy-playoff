@@ -1335,8 +1335,15 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   if (eliminated) row.classList.add("eliminated");
   else if (advanced) row.classList.add("advanced");
 
-  const name = getField(item.team, ["team", "team name", "name"]);
-  const logoUrl = getTeamLogo(name);
+  // Keep the full team name for logo matching and the tooltip.
+  const fullName = getField(item.team, ["team", "team name", "name"]);
+
+  // Display only the city in the playoff banner.
+  // If the city field is missing, fall back to the full team name.
+  const city = getField(item.team, ["city"]);
+  const displayName = city || fullName;
+
+  const logoUrl = getTeamLogo(fullName);
 
   if (logoUrl) {
     row.style.setProperty("--team-logo", `url("${logoUrl}")`);
@@ -1349,8 +1356,8 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
 
   const teamName = document.createElement("span");
   teamName.className = "bracket-name";
-  teamName.textContent = name;
-  teamName.title = name;
+  teamName.textContent = displayName;
+  teamName.title = fullName;
   row.appendChild(teamName);
 
   return row;
