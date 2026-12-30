@@ -148,37 +148,64 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   background:#10466b;
   box-shadow:0 3px 9px #00182c55;
 }
+
+/* TEAM LOGO BANNER BACKGROUNDS */
 .bracket-team{
-  min-height:30px;
+  --team-logo:none;
+  min-height:43px;
   display:flex;
   align-items:center;
-  gap:4px;
-  padding:4px 5px;
-  border-bottom:1px solid #ffffff20;
+  gap:7px;
+  padding:5px 8px;
+  border-bottom:1px solid #ffffff25;
   font-size:9px;
   font-weight:800;
+  background-color:#10466b;
+  background-image:
+    linear-gradient(90deg,rgba(5,28,49,.88),rgba(5,28,49,.48)),
+    var(--team-logo);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  text-shadow:0 1px 3px #000;
 }
 .bracket-team:last-child{border-bottom:0}
-.bracket-team img{
-  width:18px;
-  height:18px;
-  flex:0 0 18px;
-  object-fit:contain;
-  background:white;
-  border-radius:50%;
-  padding:2px;
+.bracket-seed{
+  flex:0 0 19px;
+  text-align:center;
+  color:#ffd56b;
+  font-size:10px;
+  font-weight:900;
 }
-.bracket-seed{flex:0 0 14px;text-align:center;color:#ffd56b;font-size:8px}
 .bracket-name{
   min-width:0;
   flex:1;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+  font-size:10px;
 }
-.bracket-team.eliminated{background:#702e3b;color:#ffd0d5;opacity:.75}
-.bracket-team.advanced{background:#145b50;color:#baffd7;border-left:3px solid #63e6ae}
-.bracket-team.tbd{color:#91b8ce;font-style:italic;font-weight:600}
+.bracket-team.eliminated{
+  background-color:#702e3b;
+  background-image:
+    linear-gradient(90deg,rgba(75,12,25,.88),rgba(75,12,25,.55)),
+    var(--team-logo);
+  color:#ffd0d5;
+  opacity:.75;
+}
+.bracket-team.advanced{
+  background-color:#145b50;
+  background-image:
+    linear-gradient(90deg,rgba(5,65,48,.85),rgba(5,65,48,.45)),
+    var(--team-logo);
+  color:#baffd7;
+  border-left:3px solid #63e6ae;
+}
+.bracket-team.tbd{
+  color:#91b8ce;
+  font-style:italic;
+  font-weight:600;
+}
 
 /* SVG CONNECTORS ARE DRAWN FROM REAL CARD POSITIONS */
 .bracket-connectors{
@@ -301,9 +328,9 @@ footer{gap:8px;flex-direction:column}
 .bracket-title span{font-size:7px}
 .bracket-flow{grid-template-columns:1.1fr 1fr .9fr;gap:7px}
 .bracket-round h4{font-size:7px;letter-spacing:0}
-.bracket-team{min-height:27px;gap:3px;padding:3px;font-size:7px}
-.bracket-team img{width:14px;height:14px;flex-basis:14px}
-.bracket-seed{flex-basis:11px;font-size:7px}
+.bracket-team{min-height:35px;gap:5px;padding:4px 5px;font-size:8px}
+.bracket-seed{flex-basis:17px;font-size:9px}
+.bracket-name{font-size:8px}
 .bracket-games{gap:7px}
 .bracket-round.divisional .bracket-games,
 .bracket-round.championship .bracket-games{min-height:225px}
@@ -1254,7 +1281,7 @@ async function loadEspnStandings() {
   return playoffTeams;
 }
 
-/* CREATE BRACKET TEAM ROW */
+/* CREATE BRACKET TEAM ROW WITH LOGO BANNER */
 function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   const row = document.createElement("div");
   row.className = "bracket-team";
@@ -1275,12 +1302,7 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   const logoUrl = getTeamLogo(name);
 
   if (logoUrl) {
-    const logo = document.createElement("img");
-    logo.src = logoUrl;
-    logo.alt = name + " logo";
-    logo.loading = "lazy";
-    logo.onerror = () => logo.remove();
-    row.appendChild(logo);
+    row.style.setProperty("--team-logo", `url("${logoUrl}")`);
   }
 
   const seed = document.createElement("span");
