@@ -2017,6 +2017,8 @@ setInterval(() => {
 </script>
 
 <style>
+
+<style>
 /* ROSTER BUILDER */
 .builder-panel{background:#0a3154cc;border:1px solid #69b5d6;border-radius:14px;padding:17px;margin-bottom:15px}
 .builder-panel h3{margin:0 0 12px;color:#6df0f2;font-size:17px}
@@ -2061,6 +2063,15 @@ setInterval(() => {
   const requirements = [
     ["QB",5],["RB",5],["WR",6],["TE",3],["K",3],["DEF",4],["FLEX",4]
   ];
+
+  // Maximum number of players shown per team and position.
+  const positionLimits = {
+    QB:1,
+    RB:2,
+    WR:4,
+    TE:2,
+    K:1
+  };
 
   const mascots = {
     ARI:"Cardinals",ATL:"Falcons",BAL:"Ravens",BUF:"Bills",
@@ -2110,12 +2121,22 @@ setInterval(() => {
 
     const players = [];
 
+    // Track how many players have been added for each team/position.
+    const positionCounts = {};
+
     for (const player of espnPlayerDatabase.values()) {
       const abbreviation = getAbbreviation(player);
       const position = normalizePosition(player.position);
 
       if (!playoffAbbreviations.has(abbreviation)) continue;
-      if (!["QB","RB","WR","TE","K"].includes(position)) continue;
+      if (!Object.prototype.hasOwnProperty.call(positionLimits,position)) continue;
+
+      const countKey = abbreviation + "-" + position;
+      const currentCount = positionCounts[countKey] || 0;
+      const limit = positionLimits[position];
+
+      // Keep only the first players returned for each position/team.
+      if (currentCount >= limit) continue;
 
       players.push({
         id:"player-" + player.espn_id,
@@ -2125,8 +2146,11 @@ setInterval(() => {
         team:getTeamName(abbreviation),
         label:player.player + " — " + abbreviation + " (" + position + ")"
       });
+
+      positionCounts[countKey] = currentCount + 1;
     }
 
+    // Add one defense selection for each playoff team.
     playoffTeams.forEach(team => {
       const abbreviation = team.abbreviation;
       const defenseName = mascots[abbreviation] + " Defense";
@@ -2172,7 +2196,8 @@ setInterval(() => {
         <p class="builder-intro">
           Enter your information before building your 2027 playoff roster.
           Your roster must contain 30 unique selections and at least one
-          player from every playoff team.
+          player from every playoff team. Enter your email address to receive
+          a copy of your submitted roster once email delivery is connected.
         </p>
         <div class="builder-fields">
           <input id="builderManager" type="text" maxlength="70"
@@ -2197,9 +2222,10 @@ setInterval(() => {
       <div class="builder-panel">
         <h3>Player Selection</h3>
         <p class="builder-intro">
-          Search for a player by name or team. Choose a player for each
-          required position. Mega Super Flex can be any position, including
-          kicker and defense. A player can only be selected once.
+          Player options are limited to the top 1 QB, 2 RBs, 4 WRs,
+          2 TEs and 1 kicker per playoff team, plus that team's defense.
+          Mega Super Flex can be any position, including kicker and defense.
+          A player can only be selected once.
         </p>
         <input class="builder-search" id="builderSearch" type="search"
           placeholder="Search players or teams...">
@@ -2229,8 +2255,8 @@ setInterval(() => {
           </button>
         </div>
         <p class="builder-intro">
-          Email submission will be connected after the roster builder is
-          tested. Your selections are not emailed or saved to the league yet.
+          Email delivery is not connected yet. Your roster will not be emailed
+          until the secure submission service is configured.
         </p>
       </div>
     `;
@@ -2256,8 +2282,15 @@ setInterval(() => {
     document.getElementById("builderReviewButton").addEventListener("click", reviewRoster);
     document.getElementById("builderResetButton").addEventListener("click", resetRoster);
     document.getElementById("builderSubmitButton").addEventListener("click", () => {
+      const error = validateRoster();
+
+      if (error) {
+        showMessage(error,"error");
+        return;
+      }
+
       showMessage(
-        "The roster builder is ready, but email submission has not been connected yet. Your roster has not been sent.",
+        "Your roster is valid, but email submission has not been connected yet. Your roster has not been sent.",
         "error"
       );
     });
@@ -2567,6 +2600,5 @@ setInterval(() => {
   waitForDatabase();
 })();
 </script>
-
 </body>
 </html>
