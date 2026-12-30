@@ -2198,9 +2198,7 @@ setInterval(() => {
       throw new Error("Missing ESPN team ID for " + team.abbreviation);
     }
 
-    const url =
-      "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/" +
-      encodeURIComponent(teamId) + "/depthcharts";
+    const url = "/api/depthcharts?teamId=" + encodeURIComponent(teamId);
 
     const response = await fetch(url);
 
