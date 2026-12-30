@@ -113,8 +113,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .bracket-title h3{margin:0;font-size:18px;letter-spacing:.7px}
 .afc-section .bracket-title h3{color:#78d0ff}
 .nfc-section .bracket-title h3{color:#ffc477}
-
-/* AFC AND NFC CONFERENCE LOGOS */
 .conference-logo{
   display:block;
   width:76px;
@@ -132,8 +130,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   isolation:isolate;
 }
 .bracket-round{min-width:0;position:relative;z-index:1}
-
-/* LARGER ATHLETIC ROUND HEADINGS */
 .bracket-round h4{
   margin:0 0 12px;
   min-height:25px;
@@ -165,8 +161,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   background:#10466b;
   box-shadow:0 3px 9px #00182c55;
 }
-
-/* TEAM SEED AND FULL-WIDTH LOGO BANNER */
 .bracket-team{
   --team-logo:none;
   display:flex;
@@ -178,7 +172,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   background:transparent;
 }
 .bracket-team:last-child{border-bottom:0}
-
 .bracket-seed{
   flex:0 0 30px;
   display:flex;
@@ -191,7 +184,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   font-size:16px;
   font-weight:900;
 }
-
 .bracket-name{
   flex:1;
   min-width:0;
@@ -217,7 +209,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   background-position:center;
   background-repeat:no-repeat;
 }
-
 .bracket-team.eliminated .bracket-name{
   background-image:
     linear-gradient(90deg,rgba(75,12,25,.88),rgba(75,12,25,.50)),
@@ -225,7 +216,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   color:#ffd0d5;
   opacity:.75;
 }
-
 .bracket-team.advanced .bracket-name{
   background-image:
     linear-gradient(90deg,rgba(5,65,48,.78),rgba(5,65,48,.35)),
@@ -233,14 +223,11 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   color:#baffd7;
   border-left:3px solid #63e6ae;
 }
-
 .bracket-team.tbd{
   color:#91b8ce;
   font-style:italic;
   font-weight:600;
 }
-
-/* SVG CONNECTORS ARE DRAWN FROM REAL CARD POSITIONS */
 .bracket-connectors{
   position:absolute;
   inset:0;
@@ -377,7 +364,6 @@ footer{gap:8px;flex-direction:column}
 .bracket-bye strong{font-size:7px}
 .super-bowl-section{padding:13px 7px}
 }
-
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
 </style>
 </head>
@@ -845,7 +831,6 @@ const TEAM_CITIES = {
   WAS:"Washington"
 };
 
-/* FIX: USE THE ESPN TEAM ABBREVIATION WHEN AVAILABLE */
 function getTeamCity(team, teamAbbreviation = "") {
   const abbreviation = normalizeAbbreviation(
     teamAbbreviation ||
@@ -1369,7 +1354,6 @@ async function loadEspnStandings() {
   return playoffTeams;
 }
 
-/* CREATE BRACKET TEAM ROW WITH SEED AND CITY-ONLY LOGO BANNER */
 function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   const row = document.createElement("div");
   row.className = "bracket-team";
@@ -1387,10 +1371,7 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   else if (advanced) row.classList.add("advanced");
 
   const fullName = getField(item.team, ["team", "team name", "name"]);
-
-  /* FIX: PASS THE ESPN ABBREVIATION INTO THE CITY LOOKUP */
   const displayName = getTeamCity(item.team, item.abbreviation);
-
   const logoUrl = getTeamLogo(fullName);
 
   if (logoUrl) {
@@ -1426,7 +1407,6 @@ function makeBracketGame(label, team1, team2, eliminated, advanced) {
   return game;
 }
 
-/* BUILD ONE CONFERENCE BRACKET */
 function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
   const prefix = conference.toLowerCase();
 
@@ -1454,7 +1434,6 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
     createBracketTeam(topSeed, eliminatedTeams, results.advanced)
   );
 
-  // Wild Card matchups: 2 vs 7, 3 vs 6, 4 vs 5.
   const wildPairs = [[2,7],[3,6],[4,5]];
 
   wildPairs.forEach((pair,index) => {
@@ -1472,7 +1451,6 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
     );
   });
 
-  // Divisional Round: #1 plays the lowest remaining seed.
   const remaining = [topSeed, ...(results.wildCardWinners || [])]
     .filter(Boolean)
     .sort((a,b) => a.displaySeed - b.displaySeed);
@@ -1500,7 +1478,6 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
     );
   });
 
-  // Conference Championship.
   const divisionalWinners = results.divisionalWinners || [];
 
   championship.appendChild(
@@ -1514,7 +1491,6 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
   );
 }
 
-/* DRAW CONNECTOR LINES USING THE ACTUAL CARD POSITIONS */
 function drawBracketConnectors() {
   document.querySelectorAll(".bracket-flow").forEach(flow => {
     const oldSvg = flow.querySelector(".bracket-connectors");
@@ -1595,12 +1571,10 @@ function drawBracketConnectors() {
       )
     ];
 
-    // Connect the top seed's bye to the first divisional matchup.
     if (bye && divisionalGames[0]) {
       addPath(bye, divisionalGames[0]);
     }
 
-    // Connect Wild Card games into the two Divisional games.
     if (wildCardGames.length && divisionalGames.length) {
       wildCardGames.forEach((game, index) => {
         const target = index === 0
@@ -1611,7 +1585,6 @@ function drawBracketConnectors() {
       });
     }
 
-    // Connect both Divisional games to the Conference Championship.
     if (championshipGames[0]) {
       divisionalGames.forEach(game => {
         addPath(game, championshipGames[0]);
@@ -1630,7 +1603,6 @@ window.addEventListener("resize", () => {
   }, 150);
 });
 
-/* DRAW AFC AND NFC */
 function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) {
   const afc = playoffTeams.filter(item =>
     item.conference === "AFC"
@@ -1664,7 +1636,6 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
     element.classList.toggle("advanced", !!team);
 
     if (team) {
-      /* FIX: PASS THE TEAM ABBREVIATION FOR CITY-ONLY CHAMPION NAME */
       element.textContent =
         getTeamCity(team.team, team.abbreviation) +
         " · " + conference + " CHAMPION";
@@ -1677,13 +1648,11 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
   showChampion(afcChampion, afcWinner, "AFC");
   showChampion(nfcChampion, nfcWinner, "NFC");
 
-  // Wait until the browser has laid out the newly rendered bracket cards.
   requestAnimationFrame(() => {
     drawBracketConnectors();
   });
 }
 
-/* GET COMPLETED PLAYOFF GAME WINNER */
 function getGameWinner(event) {
   const competition = event.competitions?.[0];
   if (!competition) return null;
@@ -1719,7 +1688,6 @@ function getGameWinner(event) {
   return abbreviation || null;
 }
 
-/* IDENTIFY CONFERENCE AND EXCLUDE SUPER BOWL */
 function getEventConference(event, teamLookup) {
   const competitors = event.competitions?.[0]?.competitors || [];
 
@@ -1733,8 +1701,6 @@ function getEventConference(event, teamLookup) {
     return teamLookup.get(abbreviation)?.conference || "";
   });
 
-  // A Super Bowl has one AFC and one NFC team.
-  // Only return a conference when both teams are from the same conference.
   if (!conferences[0] || conferences[0] !== conferences[1]) {
     return "";
   }
@@ -1742,7 +1708,6 @@ function getEventConference(event, teamLookup) {
   return conferences[0];
 }
 
-/* LOAD PLAYOFF RESULTS AND ADVANCEMENT PATHS */
 async function loadPlayoffResults(playoffTeams) {
   const playoffYear = NFL_SEASON + 1;
 
@@ -1847,7 +1812,6 @@ async function loadPlayoffResults(playoffTeams) {
   return { eliminated, results };
 }
 
-/* REFRESH PLAYOFF TRACKER */
 async function refreshPlayoffTracker() {
   const status = document.getElementById("playoffStatus");
 
@@ -1897,7 +1861,6 @@ async function refreshPlayoffTracker() {
   }
 }
 
-/* LOAD LEAGUE DATA */
 async function loadLeagueData() {
   try {
     const rows = await loadCSV("leaderboard.csv");
@@ -1985,12 +1948,10 @@ async function loadLeagueData() {
   }
 }
 
-/* SEARCH MANAGERS */
 document.getElementById("search").addEventListener("input", e => {
   renderLeaderboard(e.target.value);
 });
 
-/* NAVIGATION TABS */
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
@@ -1998,7 +1959,6 @@ document.querySelectorAll(".tab").forEach(button => {
     button.classList.add("active");
     document.getElementById(button.dataset.tab).classList.add("active");
 
-    // Redraw bracket connectors after the Playoff Center becomes visible.
     if (button.dataset.tab === "playoffs") {
       requestAnimationFrame(() => {
         drawBracketConnectors();
@@ -2007,18 +1967,12 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
-/* INITIAL LOAD */
 loadLeagueData();
 
-/* REFRESH PLAYOFF DATA EVERY 30 MINUTES */
 setInterval(() => {
   if (teamDatabase.length) refreshPlayoffTracker();
 }, 30 * 60 * 1000);
 </script>
-
-<style>
-
-<style>
 
 <style>
 /* ROSTER BUILDER */
@@ -2092,14 +2046,17 @@ setInterval(() => {
   let depthChartErrors = [];
   let builderDataReady = false;
 
+  /* UPDATED POSITION RECOGNITION */
   function normalizePosition(value) {
     const p = String(value || "").toUpperCase().trim();
+
     if (p === "QB" || p.includes("QUARTERBACK")) return "QB";
     if (p === "RB" || p.includes("RUNNING BACK")) return "RB";
     if (p === "WR" || p.includes("WIDE RECEIVER")) return "WR";
     if (p === "TE" || p.includes("TIGHT END")) return "TE";
-    if (p === "K" || p.includes("KICKER")) return "K";
+    if (p === "K" || p === "PK" || p.includes("KICKER")) return "K";
     if (p === "DEF" || p === "D/ST" || p.includes("DEFENSE")) return "DEF";
+
     return "";
   }
 
@@ -2131,8 +2088,9 @@ setInterval(() => {
     return match ? Number(match[1]) : 1;
   }
 
+  /* FIXED ESPN DEPTH-CHART PLAYER EXTRACTION */
   function extractDepthChartCandidates(data) {
-    const groups = data.depthchart || data.depthCharts || [];
+    const groups = data.depthCharts || data.depthchart || [];
     const candidates = [];
 
     if (!Array.isArray(groups) || !groups.length) {
@@ -2142,31 +2100,42 @@ setInterval(() => {
     groups.forEach(group => {
       const positions = group.positions || {};
 
-      Object.entries(positions).forEach(([slotKey,positionData]) => {
-        const abbreviation =
-          positionData.position?.abbreviation ||
-          positionData.position?.displayName ||
-          slotKey;
+      Object.entries(positions).forEach(([slotKey, positionData]) => {
+        const positionInfo = positionData.position || {};
 
-        const position = normalizePosition(abbreviation);
+        const position = normalizePosition(
+          positionInfo.abbreviation ||
+          positionInfo.name ||
+          positionInfo.displayName ||
+          slotKey
+        );
 
-        if (!Object.prototype.hasOwnProperty.call(positionLimits,position)) {
+        if (!Object.prototype.hasOwnProperty.call(positionLimits, position)) {
           return;
         }
 
         const athletes = positionData.athletes || [];
 
-        athletes.forEach((athlete,index) => {
-          const name = athlete.displayName || athlete.fullName;
-          const id = athlete.id || athlete.athlete?.id;
+        athletes.forEach((entry, index) => {
+          // ESPN nests the actual player details inside entry.athlete.
+          const athlete = entry.athlete || entry;
+
+          const name =
+            athlete.displayName ||
+            athlete.fullName ||
+            athlete.shortName ||
+            entry.displayName ||
+            entry.fullName;
+
+          const id = athlete.id || entry.id;
 
           if (!name || !id) return;
 
           candidates.push({
             id:String(id),
-            name,
+            name:String(name).trim(),
             position,
-            depthRank:Number(athlete.rank || index + 1),
+            depthRank:Number(entry.rank || athlete.rank || index + 1),
             slotOrder:getSlotOrder(slotKey),
             slotKey,
             groupName:group.name || ""
@@ -2176,7 +2145,9 @@ setInterval(() => {
     });
 
     if (!candidates.length) {
-      throw new Error("No eligible offensive players were found in the depth chart.");
+      throw new Error(
+        "ESPN returned depth charts, but no player names could be extracted."
+      );
     }
 
     return candidates;
