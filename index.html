@@ -1,4 +1,4 @@
-
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -845,12 +845,14 @@ const TEAM_CITIES = {
   WAS:"Washington"
 };
 
-function getTeamCity(team) {
-  if (!team) return "";
-
-  const abbreviation = normalizeAbbreviation(getField(team, [
-    "abbreviation", "abbr", "team abbreviation"
-  ]));
+/* FIX: USE THE ESPN TEAM ABBREVIATION WHEN AVAILABLE */
+function getTeamCity(team, teamAbbreviation = "") {
+  const abbreviation = normalizeAbbreviation(
+    teamAbbreviation ||
+    getField(team, [
+      "abbreviation", "abbr", "team abbreviation"
+    ])
+  );
 
   if (TEAM_CITIES[abbreviation]) {
     return TEAM_CITIES[abbreviation];
@@ -1385,7 +1387,10 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   else if (advanced) row.classList.add("advanced");
 
   const fullName = getField(item.team, ["team", "team name", "name"]);
-  const displayName = getTeamCity(item.team);
+
+  /* FIX: PASS THE ESPN ABBREVIATION INTO THE CITY LOOKUP */
+  const displayName = getTeamCity(item.team, item.abbreviation);
+
   const logoUrl = getTeamLogo(fullName);
 
   if (logoUrl) {
@@ -1659,8 +1664,9 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
     element.classList.toggle("advanced", !!team);
 
     if (team) {
+      /* FIX: PASS THE TEAM ABBREVIATION FOR CITY-ONLY CHAMPION NAME */
       element.textContent =
-        getTeamCity(team.team) +
+        getTeamCity(team.team, team.abbreviation) +
         " · " + conference + " CHAMPION";
     } else {
       element.innerHTML =
@@ -2011,3 +2017,4 @@ setInterval(() => {
 </script>
 </body>
 </html>
+```
