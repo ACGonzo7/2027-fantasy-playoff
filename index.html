@@ -151,12 +151,12 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   box-shadow:0 3px 9px #00182c55;
 }
 
-/* TEAM SEED, ABBREVIATION AND LOGO BANNER */
+/* TEAM SEED AND FULL-WIDTH LOGO BANNER */
 .bracket-team{
   --team-logo:none;
   display:flex;
   align-items:stretch;
-  gap:4px;
+  gap:5px;
   min-height:43px;
   padding:4px;
   border-bottom:1px solid #ffffff25;
@@ -175,21 +175,6 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
   font-size:16px;
   font-weight:900;
-}
-
-.bracket-abbr{
-  flex:0 0 43px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#050505;
-  color:#fff;
-  border:1px solid #ffffff66;
-  border-radius:3px;
-  font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:.5px;
 }
 
 .bracket-name{
@@ -361,9 +346,8 @@ footer{gap:8px;flex-direction:column}
 .bracket-title span{font-size:7px}
 .bracket-flow{grid-template-columns:1.1fr 1fr .9fr;gap:7px}
 .bracket-round h4{font-size:7px;letter-spacing:0}
-.bracket-team{min-height:35px;gap:3px;padding:3px}
+.bracket-team{min-height:35px;gap:4px;padding:3px}
 .bracket-seed{flex-basis:24px;font-size:13px}
-.bracket-abbr{flex-basis:35px;font-size:11px}
 .bracket-name{font-size:12px;padding:0 5px}
 .bracket-games{gap:7px}
 .bracket-round.divisional .bracket-games,
@@ -1315,7 +1299,7 @@ async function loadEspnStandings() {
   return playoffTeams;
 }
 
-/* CREATE BRACKET TEAM ROW WITH SEED, ABBREVIATION AND LOGO BANNER */
+/* CREATE BRACKET TEAM ROW WITH SEED AND LOGO BANNER */
 function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   const row = document.createElement("div");
   row.className = "bracket-team";
@@ -1343,11 +1327,6 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   seed.className = "bracket-seed";
   seed.textContent = "#" + item.displaySeed;
   row.appendChild(seed);
-
-  const abbreviation = document.createElement("span");
-  abbreviation.className = "bracket-abbr";
-  abbreviation.textContent = item.abbreviation || "";
-  row.appendChild(abbreviation);
 
   const teamName = document.createElement("span");
   teamName.className = "bracket-name";
