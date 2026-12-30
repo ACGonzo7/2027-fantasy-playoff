@@ -441,9 +441,7 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <div class="bracket-section afc-section">
 <div class="bracket-title">
 <h3>🏈 AFC PLAYOFFS</h3>
-<img class="conference-logo"
-src="https://a.espncdn.com/i/teamlogos/nfl/500/afc.png"
-alt="American Football Conference logo">
+<img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/afc.png" alt="American Football Conference logo">
 </div>
 <div class="bracket-flow">
 <div class="bracket-round">
@@ -465,9 +463,7 @@ alt="American Football Conference logo">
 <div class="bracket-section nfc-section">
 <div class="bracket-title">
 <h3>🏈 NFC PLAYOFFS</h3>
-<img class="conference-logo"
-src="https://a.espncdn.com/i/teamlogos/nfl/500/nfc.png"
-alt="National Football Conference logo">
+<img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nfc.png" alt="National Football Conference logo">
 </div>
 <div class="bracket-flow">
 <div class="bracket-round">
@@ -811,6 +807,59 @@ function getTeamLogo(teamName) {
     "logo_url", "logo url", "team logo url",
     "team logo", "logo", "image_url", "image url", "image"
   ]);
+}
+
+/* CITY-ONLY TEAM DISPLAY */
+const TEAM_CITIES = {
+  ARI:"Arizona",
+  ATL:"Atlanta",
+  BAL:"Baltimore",
+  BUF:"Buffalo",
+  CAR:"Carolina",
+  CHI:"Chicago",
+  CIN:"Cincinnati",
+  CLE:"Cleveland",
+  DAL:"Dallas",
+  DEN:"Denver",
+  DET:"Detroit",
+  GB:"Green Bay",
+  HOU:"Houston",
+  IND:"Indianapolis",
+  JAX:"Jacksonville",
+  KC:"Kansas City",
+  LV:"Las Vegas",
+  LAC:"Los Angeles",
+  LAR:"Los Angeles",
+  MIA:"Miami",
+  MIN:"Minnesota",
+  NE:"New England",
+  NO:"New Orleans",
+  NYG:"New York",
+  NYJ:"New York",
+  PHI:"Philadelphia",
+  PIT:"Pittsburgh",
+  SF:"San Francisco",
+  SEA:"Seattle",
+  TB:"Tampa Bay",
+  TEN:"Tennessee",
+  WAS:"Washington"
+};
+
+function getTeamCity(team) {
+  if (!team) return "";
+
+  const abbreviation = normalizeAbbreviation(getField(team, [
+    "abbreviation", "abbr", "team abbreviation"
+  ]));
+
+  if (TEAM_CITIES[abbreviation]) {
+    return TEAM_CITIES[abbreviation];
+  }
+
+  const city = getField(team, ["city"]);
+  if (city) return city;
+
+  return getField(team, ["team", "team name", "name"]);
 }
 
 function getPlayerHeadshot(playerRecord) {
@@ -1318,7 +1367,7 @@ async function loadEspnStandings() {
   return playoffTeams;
 }
 
-/* CREATE BRACKET TEAM ROW WITH SEED AND LOGO BANNER */
+/* CREATE BRACKET TEAM ROW WITH SEED AND CITY-ONLY LOGO BANNER */
 function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   const row = document.createElement("div");
   row.className = "bracket-team";
@@ -1335,14 +1384,8 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   if (eliminated) row.classList.add("eliminated");
   else if (advanced) row.classList.add("advanced");
 
-  // Keep the full team name for logo matching and the tooltip.
   const fullName = getField(item.team, ["team", "team name", "name"]);
-
-  // Display only the city in the playoff banner.
-  // If the city field is missing, fall back to the full team name.
-  const city = getField(item.team, ["city"]);
-  const displayName = city || fullName;
-
+  const displayName = getTeamCity(item.team);
   const logoUrl = getTeamLogo(fullName);
 
   if (logoUrl) {
@@ -1617,7 +1660,7 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
 
     if (team) {
       element.textContent =
-        getField(team.team, ["team", "team name", "name"]) +
+        getTeamCity(team.team) +
         " · " + conference + " CHAMPION";
     } else {
       element.innerHTML =
