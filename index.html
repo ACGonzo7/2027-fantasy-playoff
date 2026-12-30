@@ -2191,7 +2191,8 @@ setInterval(() => {
     return selected;
   }
 
-  async function loadTeamDepthChart(team) {
+  
+async function loadTeamDepthChart(team) {
     const teamId = getEspnTeamId(team.abbreviation);
 
     if (!teamId) {
@@ -2216,18 +2217,34 @@ setInterval(() => {
       throw new Error("No eligible players could be selected.");
     }
 
-    return selected.map(player => ({
-      id:"player-" + player.id,
-      espnId:player.id,
-      name:player.name,
-      position:player.position,
+    const players = selected
+      .filter(player => player.position !== "K")
+      .map(player => ({
+        id:"player-" + player.id,
+        espnId:player.id,
+        name:player.name,
+        position:player.position,
+        abbreviation:team.abbreviation,
+        team:getTeamName(team.abbreviation),
+        depthRank:player.depthRank,
+        depthSlot:player.slotKey,
+        label:player.name + " — " + team.abbreviation +
+          " (" + player.position + ")"
+      }));
+
+    // Add one team-based kicker instead of the individual kicker.
+    const kickerName = mascots[team.abbreviation] + " Kicker";
+
+    players.push({
+      id:"kicker-" + team.abbreviation,
+      name:kickerName,
+      position:"K",
       abbreviation:team.abbreviation,
       team:getTeamName(team.abbreviation),
-      depthRank:player.depthRank,
-      depthSlot:player.slotKey,
-      label:player.name + " — " + team.abbreviation +
-        " (" + player.position + ")"
-    }));
+      label:kickerName + " — " + team.abbreviation + " (K)"
+    });
+
+    return players;
   }
 
   function addTeamDefenses(players,teams) {
@@ -2298,8 +2315,9 @@ setInterval(() => {
         <h3>Player Selection</h3>
         <p class="builder-intro">
           Eligible players are selected from ESPN's team depth charts:
-          starting QB, top 2 RBs, top 4 WRs, top 2 TEs and starting kicker.
-          Each team's defense is also available. Mega Super Flex can be any
+          starting QB, top 2 RBs, top 4 WRs, top 2 TEs and team kicker.
+          Each team's defense is also available. Kickers are listed by team
+          rather than individual player name. Mega Super Flex can be any
           position. A player can only be selected once.
         </p>
         <input class="builder-search" id="builderSearch" type="search"
@@ -2747,6 +2765,7 @@ setInterval(() => {
   addBuilderTab();
   waitForDatabase();
 })();
+
 </script>
 </body>
 </html>
