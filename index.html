@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -112,6 +113,8 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .bracket-title h3{margin:0;font-size:18px;letter-spacing:.7px}
 .afc-section .bracket-title h3{color:#78d0ff}
 .nfc-section .bracket-title h3{color:#ffc477}
+
+/* AFC AND NFC CONFERENCE LOGOS */
 .conference-logo{
   display:block;
   width:76px;
@@ -129,6 +132,8 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   isolation:isolate;
 }
 .bracket-round{min-width:0;position:relative;z-index:1}
+
+/* LARGER ATHLETIC ROUND HEADINGS */
 .bracket-round h4{
   margin:0 0 12px;
   min-height:25px;
@@ -160,6 +165,8 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   background:#10466b;
   box-shadow:0 3px 9px #00182c55;
 }
+
+/* TEAM SEED AND FULL-WIDTH LOGO BANNER */
 .bracket-team{
   --team-logo:none;
   display:flex;
@@ -171,6 +178,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   background:transparent;
 }
 .bracket-team:last-child{border-bottom:0}
+
 .bracket-seed{
   flex:0 0 30px;
   display:flex;
@@ -183,6 +191,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   font-size:16px;
   font-weight:900;
 }
+
 .bracket-name{
   flex:1;
   min-width:0;
@@ -208,6 +217,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   background-position:center;
   background-repeat:no-repeat;
 }
+
 .bracket-team.eliminated .bracket-name{
   background-image:
     linear-gradient(90deg,rgba(75,12,25,.88),rgba(75,12,25,.50)),
@@ -215,6 +225,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   color:#ffd0d5;
   opacity:.75;
 }
+
 .bracket-team.advanced .bracket-name{
   background-image:
     linear-gradient(90deg,rgba(5,65,48,.78),rgba(5,65,48,.35)),
@@ -222,11 +233,14 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
   color:#baffd7;
   border-left:3px solid #63e6ae;
 }
+
 .bracket-team.tbd{
   color:#91b8ce;
   font-style:italic;
   font-weight:600;
 }
+
+/* SVG CONNECTORS ARE DRAWN FROM REAL CARD POSITIONS */
 .bracket-connectors{
   position:absolute;
   inset:0;
@@ -363,13 +377,14 @@ footer{gap:8px;flex-direction:column}
 .bracket-bye strong{font-size:7px}
 .super-bowl-section{padding:13px 7px}
 }
+
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
 </style>
 </head>
 
 <body>
 <header class="topbar">
-<a class="brand" href="#">ðŸˆ 2027 <b>FANTASY</b> NFL PLAYOFFS</a>
+<a class="brand" href="#">🏈 2027 <b>FANTASY</b> NFL PLAYOFFS</a>
 </header>
 
 <main>
@@ -395,17 +410,17 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <label>TOTAL PRIZE POOL</label>
 <strong id="pot">$0.00</strong>
 <div class="payouts">
-<span>ðŸ¥‡ 1st Â· 75% <b id="first">$0.00</b></span>
-<span>ðŸ¥ˆ 2nd Â· 25% <b id="second">$0.00</b></span>
-<span class="bronze-payout">ðŸ¥‰ 3rd Â· Refund <b id="third">$0.00</b></span>
+<span>🥇 1st · 75% <b id="first">$0.00</b></span>
+<span>🥈 2nd · 25% <b id="second">$0.00</b></span>
+<span class="bronze-payout">🥉 3rd · Refund <b id="third">$0.00</b></span>
 </div>
 </article>
 </section>
 
 <nav class="tabs">
-<button class="tab active" data-tab="leaderboard">ðŸ† Leaderboard</button>
-<button class="tab" data-tab="playoffs">ðŸˆ Playoff Center</button>
-<button class="tab" data-tab="scoring">ðŸ“Š Scoring & Rules</button>
+<button class="tab active" data-tab="leaderboard">🏆 Leaderboard</button>
+<button class="tab" data-tab="playoffs">🏈 Playoff Center</button>
+<button class="tab" data-tab="scoring">📊 Scoring & Rules</button>
 </nav>
 
 <section class="tab-content active" id="leaderboard">
@@ -425,7 +440,7 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 
 <div class="bracket-section afc-section">
 <div class="bracket-title">
-<h3>ðŸˆ AFC PLAYOFFS</h3>
+<h3>🏈 AFC PLAYOFFS</h3>
 <img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/afc.png" alt="American Football Conference logo">
 </div>
 <div class="bracket-flow">
@@ -447,7 +462,7 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 
 <div class="bracket-section nfc-section">
 <div class="bracket-title">
-<h3>ðŸˆ NFC PLAYOFFS</h3>
+<h3>🏈 NFC PLAYOFFS</h3>
 <img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nfc.png" alt="National Football Conference logo">
 </div>
 <div class="bracket-flow">
@@ -468,7 +483,7 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 </div>
 
 <div class="super-bowl-section">
-<h3>ðŸ† SUPER BOWL</h3>
+<h3>🏆 SUPER BOWL</h3>
 <p>THE AFC CHAMPION TAKES ON THE NFC CHAMPION</p>
 <div class="super-bowl-matchup">
 <div class="super-bowl-team" id="afcChampion">AFC CHAMPION<br>TO BE DETERMINED</div>
@@ -549,14 +564,14 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 </table>
 </div>
 <div class="scoring-group">
-<h4>Defense â€“ Points Allowed</h4>
+<h4>Defense – Points Allowed</h4>
 <table class="scoring-table">
 <tr><td>0 Points Allowed</td><td>10 points</td></tr>
-<tr><td>1â€“6 Points Allowed</td><td>7 points</td></tr>
-<tr><td>7â€“13 Points Allowed</td><td>4 points</td></tr>
-<tr><td>14â€“20 Points Allowed</td><td>1 point</td></tr>
-<tr><td>21â€“27 Points Allowed</td><td>0 points</td></tr>
-<tr><td>28â€“34 Points Allowed</td><td>-1 points</td></tr>
+<tr><td>1–6 Points Allowed</td><td>7 points</td></tr>
+<tr><td>7–13 Points Allowed</td><td>4 points</td></tr>
+<tr><td>14–20 Points Allowed</td><td>1 point</td></tr>
+<tr><td>21–27 Points Allowed</td><td>0 points</td></tr>
+<tr><td>28–34 Points Allowed</td><td>-1 points</td></tr>
 <tr><td>35+ Points Allowed</td><td>-4 points</td></tr>
 </table>
 </div>
@@ -564,8 +579,8 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <h4>Kicking</h4>
 <table class="scoring-table">
 <tr><td>Extra Point Made</td><td>1 point</td></tr>
-<tr><td>Field Goal Made (0â€“39 yards)</td><td>3 points</td></tr>
-<tr><td>Field Goal Made (40â€“49 yards)</td><td>4 points</td></tr>
+<tr><td>Field Goal Made (0–39 yards)</td><td>3 points</td></tr>
+<tr><td>Field Goal Made (40–49 yards)</td><td>4 points</td></tr>
 <tr><td>Field Goal Made (50+ yards)</td><td>5 points</td></tr>
 <tr><td>Missed Field Goal</td><td>-1 point</td></tr>
 <tr><td>Missed Extra Point</td><td>-1 point</td></tr>
@@ -577,7 +592,7 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 </section>
 
 <footer>
-<span>ðŸˆ PLAYOFF FANTASY Â· 2027</span>
+<span>🏈 PLAYOFF FANTASY · 2027</span>
 <span>EVERY POINT COUNTS.</span>
 </footer>
 </main>
@@ -689,7 +704,7 @@ function getField(record, names) {
 
 function normalizeName(value) {
   let name = String(value || "").toLowerCase().trim();
-  name = name.replace(/[.'â€™]/g, "");
+  name = name.replace(/[.'’]/g, "");
   name = name.replace(/,/g, " ");
   name = name.replace(/\s+(jr|sr|ii|iii|iv|v)$/i, "");
   return name.replace(/[^a-z0-9]/g, "");
@@ -830,6 +845,7 @@ const TEAM_CITIES = {
   WAS:"Washington"
 };
 
+/* FIX: USE THE ESPN TEAM ABBREVIATION WHEN AVAILABLE */
 function getTeamCity(team, teamAbbreviation = "") {
   const abbreviation = normalizeAbbreviation(
     teamAbbreviation ||
@@ -1036,8 +1052,8 @@ function renderLeaderboard(query="") {
       <div class="place">${ordinal(overallRank)}</div>
       <div class="manager"></div>
       <div class="stat"><label>POINTS</label><b>${Number(m.score||0).toFixed(1)}</b></div>
-      <div class="stat active"><label>PLAYERS LEFT</label><b>${m.playersremaining||"â€”"}</b></div>
-      <button class="view" type="button">View roster â†“</button>
+      <div class="stat active"><label>PLAYERS LEFT</label><b>${m.playersremaining||"—"}</b></div>
+      <button class="view" type="button">View roster ↓</button>
     `;
 
     row.querySelector(".manager").textContent = m.name;
@@ -1048,12 +1064,12 @@ function renderLeaderboard(query="") {
 
       if (existing) {
         existing.remove();
-        button.textContent = "View roster â†“";
+        button.textContent = "View roster ↓";
         return;
       }
 
       showRoster(m.name, row);
-      button.textContent = "Hide roster â†‘";
+      button.textContent = "Hide roster ↑";
     });
 
     container.appendChild(row);
@@ -1065,7 +1081,7 @@ function showRoster(manager, row) {
   details.className = "roster-details";
 
   const heading = document.createElement("h3");
-  heading.textContent = manager + " â€” Roster";
+  heading.textContent = manager + " — Roster";
   details.appendChild(heading);
 
   const players = rosters.filter(p =>
@@ -1353,6 +1369,7 @@ async function loadEspnStandings() {
   return playoffTeams;
 }
 
+/* CREATE BRACKET TEAM ROW WITH SEED AND CITY-ONLY LOGO BANNER */
 function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   const row = document.createElement("div");
   row.className = "bracket-team";
@@ -1370,7 +1387,10 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   else if (advanced) row.classList.add("advanced");
 
   const fullName = getField(item.team, ["team", "team name", "name"]);
+
+  /* FIX: PASS THE ESPN ABBREVIATION INTO THE CITY LOOKUP */
   const displayName = getTeamCity(item.team, item.abbreviation);
+
   const logoUrl = getTeamLogo(fullName);
 
   if (logoUrl) {
@@ -1406,6 +1426,7 @@ function makeBracketGame(label, team1, team2, eliminated, advanced) {
   return game;
 }
 
+/* BUILD ONE CONFERENCE BRACKET */
 function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
   const prefix = conference.toLowerCase();
 
@@ -1426,13 +1447,14 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
   const topSeed = sorted.find(t => t.displaySeed === 1);
 
   const byeHeading = document.createElement("strong");
-  byeHeading.textContent = "NO. 1 SEED Â· BYE";
+  byeHeading.textContent = "NO. 1 SEED · BYE";
   bye.appendChild(byeHeading);
 
   bye.appendChild(
     createBracketTeam(topSeed, eliminatedTeams, results.advanced)
   );
 
+  // Wild Card matchups: 2 vs 7, 3 vs 6, 4 vs 5.
   const wildPairs = [[2,7],[3,6],[4,5]];
 
   wildPairs.forEach((pair,index) => {
@@ -1450,6 +1472,7 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
     );
   });
 
+  // Divisional Round: #1 plays the lowest remaining seed.
   const remaining = [topSeed, ...(results.wildCardWinners || [])]
     .filter(Boolean)
     .sort((a,b) => a.displaySeed - b.displaySeed);
@@ -1477,6 +1500,7 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
     );
   });
 
+  // Conference Championship.
   const divisionalWinners = results.divisionalWinners || [];
 
   championship.appendChild(
@@ -1490,6 +1514,7 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
   );
 }
 
+/* DRAW CONNECTOR LINES USING THE ACTUAL CARD POSITIONS */
 function drawBracketConnectors() {
   document.querySelectorAll(".bracket-flow").forEach(flow => {
     const oldSvg = flow.querySelector(".bracket-connectors");
@@ -1570,10 +1595,12 @@ function drawBracketConnectors() {
       )
     ];
 
+    // Connect the top seed's bye to the first divisional matchup.
     if (bye && divisionalGames[0]) {
       addPath(bye, divisionalGames[0]);
     }
 
+    // Connect Wild Card games into the two Divisional games.
     if (wildCardGames.length && divisionalGames.length) {
       wildCardGames.forEach((game, index) => {
         const target = index === 0
@@ -1584,6 +1611,7 @@ function drawBracketConnectors() {
       });
     }
 
+    // Connect both Divisional games to the Conference Championship.
     if (championshipGames[0]) {
       divisionalGames.forEach(game => {
         addPath(game, championshipGames[0]);
@@ -1602,6 +1630,7 @@ window.addEventListener("resize", () => {
   }, 150);
 });
 
+/* DRAW AFC AND NFC */
 function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) {
   const afc = playoffTeams.filter(item =>
     item.conference === "AFC"
@@ -1635,9 +1664,10 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
     element.classList.toggle("advanced", !!team);
 
     if (team) {
+      /* FIX: PASS THE TEAM ABBREVIATION FOR CITY-ONLY CHAMPION NAME */
       element.textContent =
         getTeamCity(team.team, team.abbreviation) +
-        " Â· " + conference + " CHAMPION";
+        " · " + conference + " CHAMPION";
     } else {
       element.innerHTML =
         conference + " CHAMPION<br>TO BE DETERMINED";
@@ -1647,11 +1677,13 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
   showChampion(afcChampion, afcWinner, "AFC");
   showChampion(nfcChampion, nfcWinner, "NFC");
 
+  // Wait until the browser has laid out the newly rendered bracket cards.
   requestAnimationFrame(() => {
     drawBracketConnectors();
   });
 }
 
+/* GET COMPLETED PLAYOFF GAME WINNER */
 function getGameWinner(event) {
   const competition = event.competitions?.[0];
   if (!competition) return null;
@@ -1687,6 +1719,7 @@ function getGameWinner(event) {
   return abbreviation || null;
 }
 
+/* IDENTIFY CONFERENCE AND EXCLUDE SUPER BOWL */
 function getEventConference(event, teamLookup) {
   const competitors = event.competitions?.[0]?.competitors || [];
 
@@ -1700,6 +1733,8 @@ function getEventConference(event, teamLookup) {
     return teamLookup.get(abbreviation)?.conference || "";
   });
 
+  // A Super Bowl has one AFC and one NFC team.
+  // Only return a conference when both teams are from the same conference.
   if (!conferences[0] || conferences[0] !== conferences[1]) {
     return "";
   }
@@ -1707,6 +1742,7 @@ function getEventConference(event, teamLookup) {
   return conferences[0];
 }
 
+/* LOAD PLAYOFF RESULTS AND ADVANCEMENT PATHS */
 async function loadPlayoffResults(playoffTeams) {
   const playoffYear = NFL_SEASON + 1;
 
@@ -1811,6 +1847,7 @@ async function loadPlayoffResults(playoffTeams) {
   return { eliminated, results };
 }
 
+/* REFRESH PLAYOFF TRACKER */
 async function refreshPlayoffTracker() {
   const status = document.getElementById("playoffStatus");
 
@@ -1844,9 +1881,9 @@ async function refreshPlayoffTracker() {
     ).length;
 
     status.textContent =
-      "CURRENT NFL STANDINGS Â· 14 TEAMS Â· " +
+      "CURRENT NFL STANDINGS · 14 TEAMS · " +
       eliminatedCount +
-      " ELIMINATED Â· LAST UPDATED " +
+      " ELIMINATED · LAST UPDATED " +
       new Date().toLocaleTimeString([], {
         hour:"numeric",
         minute:"2-digit"
@@ -1860,6 +1897,7 @@ async function refreshPlayoffTracker() {
   }
 }
 
+/* LOAD LEAGUE DATA */
 async function loadLeagueData() {
   try {
     const rows = await loadCSV("leaderboard.csv");
@@ -1947,10 +1985,12 @@ async function loadLeagueData() {
   }
 }
 
+/* SEARCH MANAGERS */
 document.getElementById("search").addEventListener("input", e => {
   renderLeaderboard(e.target.value);
 });
 
+/* NAVIGATION TABS */
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
@@ -1958,6 +1998,7 @@ document.querySelectorAll(".tab").forEach(button => {
     button.classList.add("active");
     document.getElementById(button.dataset.tab).classList.add("active");
 
+    // Redraw bracket connectors after the Playoff Center becomes visible.
     if (button.dataset.tab === "playoffs") {
       requestAnimationFrame(() => {
         drawBracketConnectors();
@@ -1966,12 +2007,16 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
+/* INITIAL LOAD */
 loadLeagueData();
 
+/* REFRESH PLAYOFF DATA EVERY 30 MINUTES */
 setInterval(() => {
   if (teamDatabase.length) refreshPlayoffTracker();
 }, 30 * 60 * 1000);
 </script>
+
+<style>
 
 <style>
 /* ROSTER BUILDER */
@@ -1996,6 +2041,7 @@ setInterval(() => {
 .roster-slot{background:#10466b;border:1px solid #5a9fc1;border-radius:9px;padding:10px;min-width:0}
 .roster-slot label{display:block;font-size:11px;font-weight:900;color:#9fe9f2;margin-bottom:7px}
 .roster-slot select{font-size:11px;padding:9px}
+.roster-slot select:disabled{opacity:.55}
 .builder-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .builder-button{border:1px solid #8dd8f0;background:linear-gradient(#51bce8,#2387bd);border-radius:9px;color:white;font-size:12px;font-weight:900;padding:12px 15px;cursor:pointer}
 .builder-button.secondary{background:#164363}
@@ -2018,6 +2064,7 @@ setInterval(() => {
     ["QB",5],["RB",5],["WR",6],["TE",3],["K",3],["DEF",4],["FLEX",4]
   ];
 
+  // Maximum number of players shown per team and position.
   const positionLimits = {
     QB:1,
     RB:2,
@@ -2039,23 +2086,18 @@ setInterval(() => {
 
   let playoffTeams = [];
   let slots = [];
-  let playerPool = [];
+  let selectedPlayerIds = new Set();
   let builderInitialized = false;
   let playerSearch = "";
-  let depthChartErrors = [];
-  let builderDataReady = false;
 
-  /* UPDATED POSITION RECOGNITION */
   function normalizePosition(value) {
     const p = String(value || "").toUpperCase().trim();
-
     if (p === "QB" || p.includes("QUARTERBACK")) return "QB";
     if (p === "RB" || p.includes("RUNNING BACK")) return "RB";
     if (p === "WR" || p.includes("WIDE RECEIVER")) return "WR";
     if (p === "TE" || p.includes("TIGHT END")) return "TE";
-    if (p === "K" || p === "PK" || p.includes("KICKER")) return "K";
+    if (p === "K" || p.includes("KICKER")) return "K";
     if (p === "DEF" || p === "D/ST" || p.includes("DEFENSE")) return "DEF";
-
     return "";
   }
 
@@ -2072,182 +2114,44 @@ setInterval(() => {
     return team ? getField(team,["team","team name","name"]) : abbreviation;
   }
 
-  function getEspnTeamId(abbreviation) {
-    if (typeof ESPN_TEAM_IDS === "undefined") return null;
+  function makePlayerPool() {
+    const playoffAbbreviations = new Set(
+      playoffTeams.map(t => t.abbreviation)
+    );
 
-    if (ESPN_TEAM_IDS instanceof Map) {
-      return ESPN_TEAM_IDS.get(abbreviation) || null;
-    }
+    const players = [];
 
-    return ESPN_TEAM_IDS[abbreviation] || null;
-  }
+    // Track how many players have been added for each team/position.
+    const positionCounts = {};
 
-  function getSlotOrder(slotKey) {
-    const match = String(slotKey || "").match(/(\d+)$/);
-    return match ? Number(match[1]) : 1;
-  }
+    for (const player of espnPlayerDatabase.values()) {
+      const abbreviation = getAbbreviation(player);
+      const position = normalizePosition(player.position);
 
-  /* FIXED ESPN DEPTH-CHART PLAYER EXTRACTION */
-  function extractDepthChartCandidates(data) {
-    const groups = data.depthCharts || data.depthchart || [];
-    const candidates = [];
+      if (!playoffAbbreviations.has(abbreviation)) continue;
+      if (!Object.prototype.hasOwnProperty.call(positionLimits,position)) continue;
 
-    if (!Array.isArray(groups) || !groups.length) {
-      throw new Error("ESPN returned no depth-chart groups.");
-    }
-
-    groups.forEach(group => {
-      const positions = group.positions || {};
-
-      Object.entries(positions).forEach(([slotKey, positionData]) => {
-        const positionInfo = positionData.position || {};
-
-        const position = normalizePosition(
-          positionInfo.abbreviation ||
-          positionInfo.name ||
-          positionInfo.displayName ||
-          slotKey
-        );
-
-        if (!Object.prototype.hasOwnProperty.call(positionLimits, position)) {
-          return;
-        }
-
-        const athletes = positionData.athletes || [];
-
-        athletes.forEach((entry, index) => {
-          // ESPN nests the actual player details inside entry.athlete.
-          const athlete = entry.athlete || entry;
-
-          const name =
-            athlete.displayName ||
-            athlete.fullName ||
-            athlete.shortName ||
-            entry.displayName ||
-            entry.fullName;
-
-          const id = athlete.id || entry.id;
-
-          if (!name || !id) return;
-
-          candidates.push({
-            id:String(id),
-            name:String(name).trim(),
-            position,
-            depthRank:Number(entry.rank || athlete.rank || index + 1),
-            slotOrder:getSlotOrder(slotKey),
-            slotKey,
-            groupName:group.name || ""
-          });
-        });
-      });
-    });
-
-    if (!candidates.length) {
-      throw new Error(
-        "ESPN returned depth charts, but no player names could be extracted."
-      );
-    }
-
-    return candidates;
-  }
-
-  function selectDepthChartPlayers(candidates) {
-    const selected = [];
-
-    ["QB","RB","WR","TE","K"].forEach(position => {
+      const countKey = abbreviation + "-" + position;
+      const currentCount = positionCounts[countKey] || 0;
       const limit = positionLimits[position];
 
-      const matching = candidates
-        .filter(player => player.position === position)
-        .sort((a,b) => {
-          // Position-slot priority first, then ESPN depth rank.
-          if (position === "WR" && a.slotOrder !== b.slotOrder) {
-            return a.slotOrder - b.slotOrder;
-          }
-          return a.depthRank - b.depthRank;
-        });
+      // Keep only the first players returned for each position/team.
+      if (currentCount >= limit) continue;
 
-      const seen = new Set();
+      players.push({
+        id:"player-" + player.espn_id,
+        name:player.player,
+        position,
+        abbreviation,
+        team:getTeamName(abbreviation),
+        label:player.player + " — " + abbreviation + " (" + position + ")"
+      });
 
-      for (const player of matching) {
-        if (seen.has(player.id)) continue;
-
-        selected.push(player);
-        seen.add(player.id);
-
-        if (seen.size >= limit) break;
-      }
-
-      if (selected.filter(p => p.position === position).length < limit) {
-        console.warn(
-          "ESPN depth chart has fewer than " + limit +
-          " eligible " + position + " players."
-        );
-      }
-    });
-
-    return selected;
-  }
-
-  
-async function loadTeamDepthChart(team) {
-    const teamId = getEspnTeamId(team.abbreviation);
-
-    if (!teamId) {
-      throw new Error("Missing ESPN team ID for " + team.abbreviation);
+      positionCounts[countKey] = currentCount + 1;
     }
 
-    const url = "/api/depthcharts?teamId=" + encodeURIComponent(teamId);
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error(
-        "ESPN depth chart request failed (" + response.status + ")."
-      );
-    }
-
-    const data = await response.json();
-    const candidates = extractDepthChartCandidates(data);
-    const selected = selectDepthChartPlayers(candidates);
-
-    if (!selected.length) {
-      throw new Error("No eligible players could be selected.");
-    }
-
-    const players = selected
-      .filter(player => player.position !== "K")
-      .map(player => ({
-        id:"player-" + player.id,
-        espnId:player.id,
-        name:player.name,
-        position:player.position,
-        abbreviation:team.abbreviation,
-        team:getTeamName(team.abbreviation),
-        depthRank:player.depthRank,
-        depthSlot:player.slotKey,
-        label:player.name + " â€” " + team.abbreviation +
-          " (" + player.position + ")"
-      }));
-
-    // Add one team-based kicker instead of the individual kicker.
-    const kickerName = mascots[team.abbreviation] + " Kicker";
-
-    players.push({
-      id:"kicker-" + team.abbreviation,
-      name:kickerName,
-      position:"K",
-      abbreviation:team.abbreviation,
-      team:getTeamName(team.abbreviation),
-      label:kickerName + " â€” " + team.abbreviation + " (K)"
-    });
-
-    return players;
-  }
-
-  function addTeamDefenses(players,teams) {
-    teams.forEach(team => {
+    // Add one defense selection for each playoff team.
+    playoffTeams.forEach(team => {
       const abbreviation = team.abbreviation;
       const defenseName = mascots[abbreviation] + " Defense";
 
@@ -2257,12 +2161,16 @@ async function loadTeamDepthChart(team) {
         position:"DEF",
         abbreviation,
         team:getTeamName(abbreviation),
-        label:defenseName + " â€” " + abbreviation + " (DEF)"
+        label:defenseName + " — " + abbreviation + " (DEF)"
       });
     });
 
-    return players;
+    return players.sort((a,b) =>
+      a.name.localeCompare(b.name)
+    );
   }
+
+  let playerPool = [];
 
   function addBuilderTab() {
     const nav = document.querySelector(".tabs");
@@ -2271,7 +2179,7 @@ async function loadTeamDepthChart(team) {
     const button = document.createElement("button");
     button.className = "tab";
     button.dataset.tab = "submit";
-    button.textContent = "ðŸ“ Submit Roster";
+    button.textContent = "📝 Submit Roster";
     nav.appendChild(button);
 
     const section = document.createElement("section");
@@ -2288,7 +2196,8 @@ async function loadTeamDepthChart(team) {
         <p class="builder-intro">
           Enter your information before building your 2027 playoff roster.
           Your roster must contain 30 unique selections and at least one
-          player from every playoff team.
+          player from every playoff team. Enter your email address to receive
+          a copy of your submitted roster once email delivery is connected.
         </p>
         <div class="builder-fields">
           <input id="builderManager" type="text" maxlength="70"
@@ -2313,11 +2222,10 @@ async function loadTeamDepthChart(team) {
       <div class="builder-panel">
         <h3>Player Selection</h3>
         <p class="builder-intro">
-          Eligible players are selected from ESPN's team depth charts:
-          starting QB, top 2 RBs, top 4 WRs, top 2 TEs and team kicker.
-          Each team's defense is also available. Kickers are listed by team
-          rather than individual player name. Mega Super Flex can be any
-          position. A player can only be selected once.
+          Player options are limited to the top 1 QB, 2 RBs, 4 WRs,
+          2 TEs and 1 kicker per playoff team, plus that team's defense.
+          Mega Super Flex can be any position, including kicker and defense.
+          A player can only be selected once.
         </p>
         <input class="builder-search" id="builderSearch" type="search"
           placeholder="Search players or teams...">
@@ -2326,12 +2234,14 @@ async function loadTeamDepthChart(team) {
 
       <div class="builder-panel">
         <h3>Roster Review</h3>
-        <p class="builder-intro">Review your selections before submitting.</p>
+        <p class="builder-intro">
+          Review your selections before submitting.
+        </p>
         <div id="builderReview" class="builder-review">
           <div class="builder-message">Your roster selections will appear here.</div>
         </div>
         <div id="builderMessage" class="builder-message">
-          Loading playoff team depth charts...
+          Complete all 30 selections and cover all 14 playoff teams.
         </div>
         <div class="builder-actions">
           <button class="builder-button" id="builderReviewButton" type="button">
@@ -2371,7 +2281,6 @@ async function loadTeamDepthChart(team) {
 
     document.getElementById("builderReviewButton").addEventListener("click", reviewRoster);
     document.getElementById("builderResetButton").addEventListener("click", resetRoster);
-
     document.getElementById("builderSubmitButton").addEventListener("click", () => {
       const error = validateRoster();
 
@@ -2388,20 +2297,17 @@ async function loadTeamDepthChart(team) {
   }
 
   function initializeBuilder() {
-    if (!builderDataReady) {
-      showMessage(
-        depthChartErrors.length
-          ? "Some team depth charts could not be loaded: " +
-            depthChartErrors.join("; ")
-          : "ESPN depth charts are still loading. Please try again shortly.",
-        "error"
-      );
-      return;
-    }
-
     if (builderInitialized) {
       renderSlots();
       updateProgress();
+      return;
+    }
+
+    if (!playoffTeams.length || !playerPool.length) {
+      showMessage(
+        "The playoff teams and player database are still loading. Please try again in a moment.",
+        "error"
+      );
       return;
     }
 
@@ -2422,7 +2328,6 @@ async function loadTeamDepthChart(team) {
     renderTeamCoverage();
     renderSlots();
     updateProgress();
-    showMessage("All playoff team depth charts loaded successfully.","success");
   }
 
   function renderTeamCoverage() {
@@ -2484,7 +2389,7 @@ async function loadTeamDepthChart(team) {
       heading.style.padding = "10px 12px";
       heading.innerHTML = "<h3 style='margin:0'>" +
         (position === "FLEX" ? "Mega Super Flex" : position) +
-        " Â· " + count + " slots</h3>";
+        " · " + count + " slots</h3>";
       container.appendChild(heading);
 
       slots.filter(s => s.position === position).forEach(slot => {
@@ -2494,9 +2399,10 @@ async function loadTeamDepthChart(team) {
         const label = document.createElement("label");
         label.textContent =
           (position === "FLEX" ? "MEGA SUPER FLEX" : position) +
-          " Â· SLOT " + slot.number;
+          " · SLOT " + slot.number;
 
         const select = document.createElement("select");
+        select.dataset.slot = slot.id;
 
         const placeholder = document.createElement("option");
         placeholder.value = "";
@@ -2559,9 +2465,7 @@ async function loadTeamDepthChart(team) {
       if (badge) badge.classList.toggle("filled",covered.has(team.abbreviation));
     });
 
-    const valid = builderDataReady &&
-      count === 30 &&
-      covered.size === 14 &&
+    const valid = count === 30 && covered.size === 14 &&
       new Set(chosen.map(item => item.player.id)).size === 30;
 
     document.getElementById("builderSubmitButton").disabled = !valid;
@@ -2587,10 +2491,10 @@ async function loadTeamDepthChart(team) {
       const heading = document.createElement("strong");
       heading.textContent =
         (slot.position === "FLEX" ? "MEGA SUPER FLEX" : slot.position) +
-        " Â· " + slot.number;
+        " · " + slot.number;
 
       const detail = document.createElement("span");
-      detail.textContent = player.name + " â€” " + player.abbreviation;
+      detail.textContent = player.name + " — " + player.abbreviation;
 
       item.appendChild(heading);
       item.appendChild(detail);
@@ -2604,7 +2508,6 @@ async function loadTeamDepthChart(team) {
     const chosen = getChosenPlayers();
     const covered = new Set(chosen.map(item => item.player.abbreviation));
 
-    if (!builderDataReady) return "The playoff depth charts have not all loaded.";
     if (!manager) return "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return "Please enter a valid email address.";
@@ -2639,7 +2542,7 @@ async function loadTeamDepthChart(team) {
     }
 
     showMessage(
-      "Your roster passes all checks! Email submission will be enabled when the secure email service is connected.",
+      "Your roster passes all checks! Review the selections above. Email submission will be enabled when the secure email service is connected.",
       "success"
     );
   }
@@ -2666,53 +2569,7 @@ async function loadTeamDepthChart(team) {
   async function loadBuilderPlayoffTeams() {
     try {
       playoffTeams = await loadEspnStandings();
-
-      if (!Array.isArray(playoffTeams) || playoffTeams.length !== 14) {
-        throw new Error("ESPN did not return all 14 playoff teams.");
-      }
-
-      const results = await Promise.all(
-        playoffTeams.map(async team => {
-          try {
-            const players = await loadTeamDepthChart(team);
-            return {team,players,error:null};
-          } catch(error) {
-            return {
-              team,
-              players:[],
-              error:team.abbreviation + ": " + error.message
-            };
-          }
-        })
-      );
-
-      depthChartErrors = results
-        .filter(result => result.error)
-        .map(result => result.error);
-
-      if (depthChartErrors.length) {
-        builderDataReady = false;
-        playerPool = [];
-
-        showMessage(
-          "Roster builder paused. These team depth charts could not be loaded: " +
-          depthChartErrors.join(" | "),
-          "error"
-        );
-
-        console.error("Depth chart loading errors:",depthChartErrors);
-        return;
-      }
-
-      playerPool = [];
-
-      results.forEach(result => {
-        playerPool.push(...result.players);
-      });
-
-      addTeamDefenses(playerPool,playoffTeams);
-
-      builderDataReady = true;
+      playerPool = makePlayerPool();
 
       if (builderInitialized) {
         renderTeamCoverage();
@@ -2720,41 +2577,19 @@ async function loadTeamDepthChart(team) {
         updateProgress();
       }
 
-      showMessage(
-        "All 14 playoff team depth charts loaded. " +
-        playerPool.length + " eligible selections are available.",
-        "success"
-      );
-
       console.log(
-        "Depth-chart roster builder loaded:",
+        "Roster builder playoff teams:",
         playoffTeams.length,
-        "teams;",
-        playerPool.length,
-        "eligible players."
+        "players:",
+        playerPool.length
       );
-
     } catch(error) {
-      builderDataReady = false;
-      depthChartErrors = [error.message];
-
-      showMessage(
-        "The roster builder could not load playoff depth charts: " +
-        error.message,
-        "error"
-      );
-
-      console.error("Roster builder loading error:",error);
+      console.warn("Roster builder could not load playoff teams:",error);
     }
   }
 
   function waitForDatabase() {
-    if (
-      typeof teamDatabase !== "undefined" &&
-      teamDatabase.length &&
-      typeof espnPlayerDatabase !== "undefined" &&
-      espnPlayerDatabase.size
-    ) {
+    if (teamDatabase.length && espnPlayerDatabase.size) {
       loadBuilderPlayoffTeams();
     } else {
       setTimeout(waitForDatabase,1000);
@@ -2764,7 +2599,6 @@ async function loadTeamDepthChart(team) {
   addBuilderTab();
   waitForDatabase();
 })();
-
 </script>
 </body>
 </html>
