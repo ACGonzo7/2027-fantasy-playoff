@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
     const playerList = players.map((item, index) => {
       const player = item.player || item;
 
-      return `${index + 1}. ${player.name || "Unknown"} - ${player.position || ""} - ${player.team || player.abbreviation || ""}`;
+      return player.name || "Unknown";
     }).join("\n");
 
     const emailBody = `
