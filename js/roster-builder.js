@@ -40,6 +40,318 @@
   let depthChartErrors = [];
   let builderDataReady = false;
 
+  /* SERVER-CONTROLLED ROSTER SUBMISSION DEADLINE */
+
+  let submissionStatusReady = false;
+  let submissionsLocked = false;
+  let deadlineMs = null;
+  let deadlineAnchor = null;
+  let deadlineTimer = null;
+  let statusPoll = null;
+  let checkingStatus = false;
+  let builderLoadingStarted = false;
+  let submitting = false;
+
+  function deadlineReached() {
+    if (!deadlineAnchor) return false;
+
+    return performance.now() - deadlineAnchor.checkedAt >=
+      deadlineAnchor.remaining;
+  }
+
+  function formatDeadline(value) {
+    return new Intl.DateTimeFormat("en-US",{
+      timeZone:"America/New_York",
+      weekday:"short",
+      month:"short",
+      day:"numeric",
+      hour:"numeric",
+      minute:"2-digit",
+      timeZoneName:"short"
+    }).format(new Date(value));
+  }
+
+  function setSubmissionCardChecking(message) {
+    if (submissionStatusReady || submissionsLocked) return;
+
+    const card = document.getElementById("openSubmit");
+
+    if (!card) return;
+
+    card.disabled = true;
+
+    const status = card.querySelector(".submission-status");
+    const action = card.querySelector(".card-action");
+
+    if (status) status.textContent = message;
+    if (action) action.textContent = "Please wait...";
+  }
+
+  function showOpenSubmissionCard() {
+    const card = document.getElementById("openSubmit");
+
+    if (!card || submissionsLocked) return;
+
+    card.disabled = false;
+
+    const status = card.querySelector(".submission-status");
+    const action = card.querySelector(".card-action");
+
+    if (status) {
+      status.textContent = "🏈 Roster Submissions Are Open";
+    }
+
+    if (action) {
+      action.textContent = "Submit a Roster →";
+    }
+
+    let deadlineLabel = document.getElementById("rosterDeadline");
+
+    if (!deadlineLabel) {
+      deadlineLabel = document.createElement("span");
+
+      deadlineLabel.id = "rosterDeadline";
+      deadlineLabel.className = "submission-details";
+
+      deadlineLabel.style.color = "#ffd982";
+      deadlineLabel.style.fontWeight = "900";
+
+      card.appendChild(deadlineLabel);
+    }
+
+    deadlineLabel.textContent =
+      "Deadline: " + formatDeadline(deadlineMs);
+  }
+
+  /* ROSTER SUBMISSIONS LOCKED ANNOUNCEMENT */
+
+  function lockRosterSubmissions() {
+    if (submissionsLocked) return;
+
+    submissionsLocked = true;
+    submissionStatusReady = true;
+
+    clearTimeout(deadlineTimer);
+    clearInterval(statusPoll);
+
+    const card = document.getElementById("openSubmit");
+
+    if (card) {
+      card.disabled = true;
+
+      card.setAttribute("aria-expanded","false");
+
+      card.style.cursor = "default";
+      card.style.animation = "none";
+      card.style.transform = "none";
+      card.style.borderColor = "#69b5d6";
+      card.style.boxShadow = "0 7px 20px #00152c55";
+
+      const status = card.querySelector(".submission-status");
+      const heading = card.querySelector("h3");
+      const description = card.querySelector("p");
+      const action = card.querySelector(".card-action");
+      const details = card.querySelector(".submission-details");
+      const deadlineLabel = document.getElementById("rosterDeadline");
+
+      if (status) {
+        status.textContent = "🔒 ROSTER SUBMISSIONS ARE LOCKED!";
+      }
+
+      if (heading) {
+        heading.textContent = "Enjoy the Playoffs!";
+      }
+
+      if (description) {
+        description.textContent = "Good luck to all our managers.";
+      }
+
+      if (action) {
+        action.style.display = "none";
+      }
+
+      if (details) {
+        details.textContent = "🏈 EVERY POINT COUNTS.";
+      }
+
+      if (deadlineLabel) {
+        deadlineLabel.style.display = "none";
+      }
+    }
+
+    const section = document.getElementById("submit");
+
+    const tab = document.querySelector(
+      '.tab[data-tab="submit"]'
+    );
+
+    const submitButton = document.getElementById(
+      "builderSubmitButton"
+    );
+
+    const wasOpen =
+      section && section.classList.contains("active");
+
+    if (tab) {
+      tab.disabled = true;
+      tab.classList.remove("active");
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
+
+    if (wasOpen) {
+      const leaderboardTab = document.querySelector(
+        '.tab[data-tab="leaderboard"]'
+      );
+
+      if (leaderboardTab) leaderboardTab.click();
+    }
+
+    if (section) {
+      section.classList.remove("active");
+      section.hidden = true;
+    }
+
+    if (wasOpen && card) {
+      card.scrollIntoView({
+        block:"start",
+        behavior:"auto"
+      });
+    }
+  }
+
+  function scheduleRosterLock() {
+    clearTimeout(deadlineTimer);
+
+    if (submissionsLocked || !deadlineAnchor) return;
+
+    const remaining =
+      deadlineAnchor.remaining -
+      (performance.now() - deadlineAnchor.checkedAt);
+
+    if (remaining <= 0) {
+      lockRosterSubmissions();
+      return;
+    }
+
+    deadlineTimer = setTimeout(
+      scheduleRosterLock,
+      Math.min(remaining,2147483647)
+    );
+  }
+
+  async function checkSubmissionStatus() {
+    if (submissionsLocked || checkingStatus) return;
+
+    if (deadlineReached()) {
+      lockRosterSubmissions();
+      return;
+    }
+
+    checkingStatus = true;
+
+    try {
+      const response = await fetch("/api/send-rosters",{
+        method:"GET",
+        cache:"no-store",
+
+        headers:{
+          "Accept":"application/json"
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission status unavailable.");
+      }
+
+      const status = await response.json();
+
+      const nextDeadline = Date.parse(status.deadline);
+      const serverTime = Date.parse(status.serverTime);
+
+      if (
+        typeof status.locked !== "boolean" ||
+        !Number.isFinite(nextDeadline) ||
+        !Number.isFinite(serverTime)
+      ) {
+        throw new Error("Invalid submission status.");
+      }
+
+      deadlineMs = nextDeadline;
+
+      deadlineAnchor = {
+        checkedAt:performance.now(),
+        remaining:nextDeadline - serverTime
+      };
+
+      submissionStatusReady = true;
+
+      if (status.locked || deadlineReached()) {
+        lockRosterSubmissions();
+        return;
+      }
+
+      if (submissionsLocked) return;
+
+      showOpenSubmissionCard();
+      scheduleRosterLock();
+
+      if (!builderLoadingStarted) {
+        builderLoadingStarted = true;
+        waitForDatabase();
+      }
+
+      if (builderInitialized) {
+        updateProgress();
+      }
+
+    } catch(error) {
+      console.warn(
+        "Could not verify submission status:",
+        error
+      );
+
+      if (!submissionStatusReady) {
+        setSubmissionCardChecking(
+          "Checking roster availability — retrying..."
+        );
+      }
+
+      if (deadlineReached()) {
+        lockRosterSubmissions();
+      }
+
+    } finally {
+      checkingStatus = false;
+    }
+  }
+
+  function initializeSubmissionDeadline() {
+    setSubmissionCardChecking(
+      "Checking roster availability..."
+    );
+
+    statusPoll = setInterval(
+      checkSubmissionStatus,
+      60000
+    );
+
+    window.addEventListener(
+      "pageshow",
+      checkSubmissionStatus
+    );
+
+    document.addEventListener("visibilitychange",() => {
+      if (!document.hidden) {
+        checkSubmissionStatus();
+      }
+    });
+
+    checkSubmissionStatus();
+  }
+
   /* POSITION RECOGNITION */
 
   function normalizePosition(value) {
@@ -396,6 +708,13 @@
     );
 
     button.addEventListener("click",() => {
+      if (submissionsLocked || deadlineReached()) {
+        lockRosterSubmissions();
+        return;
+      }
+
+      if (!submissionStatusReady) return;
+
       document.querySelectorAll(".tab").forEach(b =>
         b.classList.remove("active")
       );
@@ -437,6 +756,8 @@
 
       const chosen = getChosenPlayers();
 
+      submitting = true;
+
       submitButton.disabled = true;
       submitButton.textContent = "Sending...";
 
@@ -464,6 +785,14 @@
 
         const result = await response.json().catch(() => ({}));
 
+        if (result.locked === true) {
+          lockRosterSubmissions();
+
+          throw new Error(
+            "Roster submissions are locked! Enjoy the playoffs!"
+          );
+        }
+
         if (!response.ok || !result.success) {
           throw new Error(
             result.error ||
@@ -485,6 +814,8 @@
         );
 
       } finally {
+        submitting = false;
+
         submitButton.textContent = "Submit Roster";
         updateProgress();
       }
@@ -783,7 +1114,14 @@
       }
     });
 
-    const valid = builderDataReady &&
+    if (deadlineReached()) {
+      lockRosterSubmissions();
+    }
+
+    const valid = submissionStatusReady &&
+      !submissionsLocked &&
+      !submitting &&
+      builderDataReady &&
       count === 30 &&
       covered.size === 14 &&
       new Set(chosen.map(item => item.player.id)).size === 30;
@@ -863,7 +1201,19 @@
     });
   }
 
+  /* ROSTER VALIDATION */
+
   function validateRoster() {
+    if (submissionsLocked || deadlineReached()) {
+      lockRosterSubmissions();
+
+      return "Roster submissions are locked! Enjoy the playoffs!";
+    }
+
+    if (!submissionStatusReady) {
+      return "Roster availability is still being verified.";
+    }
+
     const manager = document.getElementById("builderManager").value.trim();
 
     const email = document.getElementById("builderEmail").value.trim();
@@ -1046,6 +1396,8 @@
   }
 
   function waitForDatabase() {
+    if (submissionsLocked) return;
+
     if (
       typeof teamDatabase !== "undefined" &&
       teamDatabase.length &&
@@ -1058,7 +1410,9 @@
     }
   }
 
+  /* INITIALIZE WEBSITE AND ROSTER BUILDER */
+
   placeScoringCardFirst();
   addBuilderTab();
-  waitForDatabase();
+  initializeSubmissionDeadline();
 })();
