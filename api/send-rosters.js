@@ -1,8 +1,57 @@
+/* ROSTER SUBMISSION DEADLINE */
+
+const DEFAULT_ROSTER_LOCK_AT = "2027-01-16T16:30:00-05:00";
 
 module.exports = async (req, res) => {
-  if (req.method !== "POST") {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+
+  if (req.method !== "GET" && req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST");
+
     return res.status(405).json({
       error: "Method not allowed."
+    });
+  }
+
+  const configuredDeadline =
+    process.env.ROSTER_LOCK_AT || DEFAULT_ROSTER_LOCK_AT;
+
+  const lockTime = Date.parse(configuredDeadline);
+
+  if (
+    !/(Z|[+-]\d{2}:\d{2})$/.test(configuredDeadline) ||
+    !Number.isFinite(lockTime)
+  ) {
+    console.error("Invalid roster submission deadline.");
+
+    return res.status(503).json({
+      success: false,
+      error: "Roster submissions are temporarily unavailable."
+    });
+  }
+
+  const serverTime = Date.now();
+  const locked = serverTime >= lockTime;
+  const deadline = new Date(lockTime).toISOString();
+
+  /* WEBSITE SUBMISSION STATUS */
+
+  if (req.method === "GET") {
+    return res.status(200).json({
+      locked,
+      deadline,
+      serverTime: new Date(serverTime).toISOString()
+    });
+  }
+
+  /* AUTOMATIC ROSTER LOCK */
+
+  if (locked) {
+    return res.status(403).json({
+      success: false,
+      locked: true,
+      deadline,
+      error: "Roster submissions are locked! Enjoy the playoffs!"
     });
   }
 
@@ -29,12 +78,14 @@ module.exports = async (req, res) => {
     }
 
     // Names only for the league administrator.
+
     const adminPlayerList = players.map((item) => {
       const player = item.player || item;
       return player.name || "Unknown";
     }).join("\n");
 
     // Complete roster for the submitting participant.
+
     const fullPlayerList = players.map((item, index) => {
       const player = item.player || item;
 
@@ -42,6 +93,7 @@ module.exports = async (req, res) => {
     }).join("\n");
 
     // Email sent privately to the league administrator.
+
     const adminEmailBody = `
 New 2027 Fantasy NFL Playoff Roster Submission
 
@@ -56,10 +108,12 @@ Total Players: ${players.length}
 
     const adminResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
+
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json"
       },
+
       body: JSON.stringify({
         from: "2027 Fantasy Playoffs <rosters@send.fantasyplayoffleague.com>",
         to: ["Gonzales.aaronc@gmail.com"],
@@ -80,6 +134,7 @@ Total Players: ${players.length}
     }
 
     // Full roster confirmation sent to the participant.
+
     const submitterEmailBody = `
 Hi ${managerName},
 
@@ -101,10 +156,12 @@ AG
 
     const submitterResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
+
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json"
       },
+
       body: JSON.stringify({
         from: "2027 Fantasy Playoffs <rosters@send.fantasyplayoffleague.com>",
         to: [managerEmail],
@@ -119,6 +176,7 @@ AG
       console.error("Submitter confirmation email error:", submitterResult);
 
       // The administrator already received the roster.
+
       return res.status(200).json({
         success: true,
         message: "Roster submitted successfully. Confirmation email could not be sent.",
