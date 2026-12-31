@@ -82,7 +82,7 @@
   transition:width .2s;
 }
 
-/* PLAYOFF TEAM COVERAGE */
+/* FULL UPPERCASE PLAYOFF TEAM NAMES */
 
 .builder-team-grid{
   display:grid;
@@ -91,13 +91,22 @@
 }
 
 .builder-team{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:32px;
   font-size:10px;
+  font-weight:800;
   text-align:center;
-  padding:7px 4px;
+  text-transform:uppercase;
+  line-height:1.4;
+  padding:7px 5px;
   border:1px solid #6798b3;
   border-radius:7px;
   background:#103d5d;
   color:#c6e5f5;
+  overflow-wrap:anywhere;
 }
 
 .builder-team.filled{
@@ -106,7 +115,7 @@
   color:#baffd7;
 }
 
-/* TWO-COLUMN POSITION GROUPS */
+/* COMPACT TWO-COLUMN POSITION LAYOUT */
 
 .builder-slots,
 .builder-review,
@@ -114,12 +123,14 @@
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
-  align-items:start;
+  align-items:stretch;
 }
 
-/* INDIVIDUAL POSITION SECTIONS */
+/* POSITION SECTIONS */
 
 .builder-position-group{
+  display:flex;
+  flex-direction:column;
   min-width:0;
   background:linear-gradient(145deg,#10466b,#0a3154);
   border:1px solid #69b5d6;
@@ -173,10 +184,34 @@
   line-height:1.5;
 }
 
-/* MEGA SUPER FLEX - FULL WIDTH */
+/* STACK TIGHT ENDS ABOVE KICKERS */
+
+.builder-position-stack{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  min-width:0;
+  align-content:start;
+  align-self:start;
+}
+
+/* ALIGN WIDE RECEIVERS WITH TIGHT ENDS AND KICKERS */
+
+.builder-selection-group[data-position="WR"] .builder-position-items{
+  flex:1;
+  grid-auto-rows:1fr;
+}
+
+.builder-selection-group[data-position="WR"] .roster-slot{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* MEGA SUPER FLEX BESIDE DEFENSES */
 
 .builder-flex-group{
-  grid-column:1/-1;
+  grid-column:auto;
   border-color:#d9b75f;
 }
 
@@ -190,8 +225,7 @@
 }
 
 .builder-flex-group .builder-position-items{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
+  grid-template-columns:minmax(0,1fr);
 }
 
 /* PLAYER SELECTION SLOTS */
@@ -373,10 +407,20 @@
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
+  .builder-team{
+    font-size:10px;
+    min-height:30px;
+    padding:7px 4px;
+  }
+
   .builder-slots,
   .builder-review,
   .builder-position-grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+
+  .builder-position-stack{
     gap:7px;
   }
 
@@ -431,12 +475,12 @@
   }
 
   .builder-flex-group{
-    grid-column:1/-1;
+    grid-column:auto;
   }
 
   .builder-flex-group .builder-position-items{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:6px;
+    grid-template-columns:minmax(0,1fr);
+    gap:5px;
   }
 
   .builder-actions{
@@ -459,7 +503,7 @@
     grid-template-columns:1fr;
   }
 
-  .builder-flex-group .builder-position-items{
+  .builder-position-stack{
     grid-template-columns:1fr;
   }
 
