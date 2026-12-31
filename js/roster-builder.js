@@ -40,7 +40,7 @@
   let depthChartErrors = [];
   let builderDataReady = false;
 
-  /* UPDATED POSITION RECOGNITION */
+  /* POSITION RECOGNITION */
 
   function normalizePosition(value) {
     const p = String(value || "").toUpperCase().trim();
@@ -86,7 +86,7 @@
     return match ? Number(match[1]) : 1;
   }
 
-  /* FIXED ESPN DEPTH-CHART PLAYER EXTRACTION */
+  /* ESPN DEPTH-CHART PLAYER EXTRACTION */
 
   function extractDepthChartCandidates(data) {
     const groups = data.depthCharts || data.depthchart || [];
@@ -229,8 +229,6 @@
           " (" + player.position + ")"
       }));
 
-    // Add one team-based kicker instead of the individual kicker.
-
     const kickerName = mascots[team.abbreviation] + " Kicker";
 
     players.push({
@@ -261,6 +259,26 @@
     });
   }
 
+  /* SCORING & RULES ABOVE SUBMIT A ROSTER */
+
+  function placeScoringCardFirst() {
+    const actionCards = document.querySelector(".action-cards");
+    const scoringCard = document.getElementById("openScoring");
+    const submitCard = document.getElementById("openSubmit");
+
+    if (
+      actionCards &&
+      scoringCard &&
+      submitCard &&
+      scoringCard.parentElement === actionCards &&
+      submitCard.parentElement === actionCards
+    ) {
+      actionCards.insertBefore(scoringCard,submitCard);
+    }
+  }
+
+  /* ROSTER BUILDER */
+
   function addBuilderTab() {
     const nav = document.querySelector(".tabs");
 
@@ -286,6 +304,7 @@
 
       <div class="builder-panel">
         <h3>Manager Information</h3>
+
         <p class="builder-intro">
           Enter your information before building your 2027 playoff roster.
           Your roster must contain 30 unique selections and at least one
@@ -515,6 +534,8 @@
     );
   }
 
+  /* FULL UPPERCASE NFL TEAM NAMES */
+
   function renderTeamCoverage() {
     const container = document.getElementById("builderTeams");
 
@@ -527,7 +548,14 @@
 
       item.className = "builder-team";
       item.id = "coverage-" + team.abbreviation;
-      item.textContent = getTeamCity(team.team,team.abbreviation);
+
+      const abbreviation = team.abbreviation;
+      const city = getTeamCity(team.team,abbreviation);
+      const mascot = mascots[abbreviation];
+
+      item.textContent = (
+        mascot ? city + " " + mascot : getTeamName(abbreviation)
+      ).toUpperCase();
 
       container.appendChild(item);
     });
@@ -567,12 +595,13 @@
     });
   }
 
-  /* NEW GROUPED POSITION LAYOUT */
+  /* GROUPED POSITION LAYOUT */
 
   function createPositionGroup(position,count,reviewCount = null) {
     const group = document.createElement("div");
 
     group.className = "builder-position-group";
+    group.dataset.position = position;
 
     if (position === "FLEX") {
       group.classList.add("builder-flex-group");
@@ -608,6 +637,32 @@
     group.appendChild(items);
 
     return {group,items};
+  }
+
+  /* TIGHT ENDS AND KICKERS SHARE ONE COLUMN */
+
+  function appendPositionGroup(container,group,position) {
+    if (position === "TE") {
+      const stack = document.createElement("div");
+
+      stack.className = "builder-position-stack";
+
+      stack.appendChild(group);
+      container.appendChild(stack);
+
+      return;
+    }
+
+    if (position === "K") {
+      const stack = container.querySelector(".builder-position-stack");
+
+      if (stack) {
+        stack.appendChild(group);
+        return;
+      }
+    }
+
+    container.appendChild(group);
   }
 
   /* GROUPED PLAYER SELECTION */
@@ -686,7 +741,7 @@
         items.appendChild(wrapper);
       });
 
-      container.appendChild(group);
+      appendPositionGroup(container,group,position);
     });
   }
 
@@ -736,7 +791,7 @@
     document.getElementById("builderSubmitButton").disabled = !valid;
   }
 
-  /* NEW GROUPED ROSTER REVIEW */
+  /* GROUPED ROSTER REVIEW */
 
   function renderReview() {
     const container = document.getElementById("builderReview");
@@ -804,7 +859,7 @@
         items.appendChild(item);
       });
 
-      container.appendChild(group);
+      appendPositionGroup(container,group,position);
     });
   }
 
@@ -1003,6 +1058,7 @@
     }
   }
 
+  placeScoringCardFirst();
   addBuilderTab();
   waitForDatabase();
 })();
