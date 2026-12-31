@@ -364,6 +364,7 @@ footer{gap:8px;flex-direction:column}
 .super-bowl-section{padding:13px 7px}
 }
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
+
 /* HOMEPAGE ACTION CARDS */
 .action-cards {
   display: grid;
@@ -434,7 +435,7 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
     min-height: 125px;
   }
 }
-  
+
 /* LEADERBOARD + PLAYOFF CENTER EMPHASIS */
 
 #leaderboard,
@@ -502,8 +503,60 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
   }
 }
 
+
+/* Keep the upper action cards and lower league navigation distinct.
+   The hidden legacy tabs remain in the DOM for the existing tab handlers. */
+.tabs .tab[data-tab="scoring"],
+.tabs .tab[data-tab="submit"] {
+  display: none;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tabs .tab[data-tab="leaderboard"],
+.tabs .tab[data-tab="playoffs"] {
+  min-height: 52px;
+  padding: 14px 12px;
+  font-size: 17px;
+  border: 1px solid #69b5d6;
+  background: #0a3154aa;
+}
+
+.tabs .tab[data-tab="leaderboard"].active,
+.tabs .tab[data-tab="playoffs"].active {
+  border-color: #8bdcf3;
+  background: linear-gradient(#38c8ff,#149ce3);
+}
+
+.action-card[aria-expanded="true"] {
+  border-color: #6df0f2;
+  box-shadow: 0 0 0 2px #6df0f255;
+}
+
+#scoring,
+#submit {
+  scroll-margin-top: 12px;
+}
+
+@media(max-width:700px) {
+  .tabs {
+    gap: 7px;
+  }
+
+  .tabs .tab[data-tab="leaderboard"],
+  .tabs .tab[data-tab="playoffs"] {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 10px 6px;
+  }
+}
+
 </style>
-  <link rel="stylesheet" href="css/roster-builder.css">
+<link rel="stylesheet" href="css/roster-builder.css">
 </head>
 
 <body>
@@ -521,119 +574,19 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <!-- HOMEPAGE ACTION CARDS -->
 <div class="action-cards">
 
-  <button class="action-card" id="openScoring" type="button">
+  <button class="action-card" id="openScoring" type="button" aria-controls="scoring" aria-expanded="false">
     <h3>Scoring & Rules</h3>
     <p>Need a refresher on roster requirements, scoring, or league rules?</p>
     <span class="card-action">View Scoring & Rules →</span>
   </button>
 
-  <button class="action-card submit-card" id="openSubmit" type="button">
+  <button class="action-card submit-card" id="openSubmit" type="button" aria-controls="submit" aria-expanded="false">
     <h3>Submit Your Roster</h3>
     <p>Build your playoff roster, make your selections, and officially enter the competition.</p>
     <span class="card-action">Build Your Roster →</span>
   </button>
 
 </div>
-
-<section class="summary">
-<article class="summary-card">
-<label>ROSTERS SUBMITTED</label>
-<strong id="entries">0</strong>
-<small>OFFICIAL LEAGUE ENTRIES</small>
-</article>
-<article class="summary-card">
-<label>ENTRY FEE</label>
-<strong id="fee">$25.00</strong>
-<small>Per submitted roster</small>
-</article>
-<article class="summary-card pot">
-<label>TOTAL PRIZE POOL</label>
-<strong id="pot">$0.00</strong>
-<div class="payouts">
-<span>🥇 1st · 75% <b id="first">$0.00</b></span>
-<span>🥈 2nd · 25% <b id="second">$0.00</b></span>
-<span class="bronze-payout">🥉 3rd · Refund <b id="third">$0.00</b></span>
-</div>
-</article>
-</section>
-
-<nav class="tabs">
-<button class="tab active" data-tab="leaderboard">🏆 Leaderboard</button>
-<button class="tab" data-tab="playoffs">🏈 Playoff Center</button>
-<button class="tab" data-tab="scoring">📊 Scoring & Rules</button>
-</nav>
-
-<section class="tab-content active" id="leaderboard">
-<div class="section-heading">
-<h2>League Standings</h2>
-<input id="search" type="search" placeholder="Search manager..." aria-label="Search manager">
-</div>
-<div class="standings" id="standings">
-<div class="empty">League standings will appear here once submitted rosters and scores are imported.</div>
-</div>
-</section>
-
-<section class="tab-content" id="playoffs">
-<div class="section-heading">
-<h2>2027 NFL Playoff Bracket</h2>
-</div>
-
-<div class="bracket-section afc-section">
-<div class="bracket-title">
-<h3>🏈 AFC PLAYOFFS</h3>
-<img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/afc.png" alt="American Football Conference logo">
-</div>
-<div class="bracket-flow">
-<div class="bracket-round">
-<h4>WILD CARD</h4>
-<div class="bracket-bye" id="afcBye"></div>
-<div class="bracket-games" id="afcWildCard"></div>
-</div>
-<div class="bracket-round divisional">
-<h4>DIVISIONAL</h4>
-<div class="bracket-games" id="afcDivisional"></div>
-</div>
-<div class="bracket-round championship">
-<h4>AFC CHAMPIONSHIP</h4>
-<div class="bracket-games" id="afcChampionship"></div>
-</div>
-</div>
-</div>
-
-<div class="bracket-section nfc-section">
-<div class="bracket-title">
-<h3>🏈 NFC PLAYOFFS</h3>
-<img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nfc.png" alt="National Football Conference logo">
-</div>
-<div class="bracket-flow">
-<div class="bracket-round">
-<h4>WILD CARD</h4>
-<div class="bracket-bye" id="nfcBye"></div>
-<div class="bracket-games" id="nfcWildCard"></div>
-</div>
-<div class="bracket-round divisional">
-<h4>DIVISIONAL</h4>
-<div class="bracket-games" id="nfcDivisional"></div>
-</div>
-<div class="bracket-round championship">
-<h4>NFC CHAMPIONSHIP</h4>
-<div class="bracket-games" id="nfcChampionship"></div>
-</div>
-</div>
-</div>
-
-<div class="super-bowl-section">
-<h3>🏆 SUPER BOWL</h3>
-<p>THE AFC CHAMPION TAKES ON THE NFC CHAMPION</p>
-<div class="super-bowl-matchup">
-<div class="super-bowl-team" id="afcChampion">AFC CHAMPION<br>TO BE DETERMINED</div>
-<div class="super-bowl-vs">VS.</div>
-<div class="super-bowl-team" id="nfcChampion">NFC CHAMPION<br>TO BE DETERMINED</div>
-</div>
-</div>
-
-<p class="bracket-note" id="playoffStatus">CONNECTING TO CURRENT NFL STANDINGS...</p>
-</section>
 
 <section class="tab-content" id="scoring">
 <div class="section-heading"><h2>Scoring & League Rules</h2></div>
@@ -729,6 +682,106 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 </div>
 </div>
 </div>
+</section>
+
+<section class="summary">
+<article class="summary-card">
+<label>ROSTERS SUBMITTED</label>
+<strong id="entries">0</strong>
+<small>OFFICIAL LEAGUE ENTRIES</small>
+</article>
+<article class="summary-card">
+<label>ENTRY FEE</label>
+<strong id="fee">$25.00</strong>
+<small>Per submitted roster</small>
+</article>
+<article class="summary-card pot">
+<label>TOTAL PRIZE POOL</label>
+<strong id="pot">$0.00</strong>
+<div class="payouts">
+<span>🥇 1st · 75% <b id="first">$0.00</b></span>
+<span>🥈 2nd · 25% <b id="second">$0.00</b></span>
+<span class="bronze-payout">🥉 3rd · Refund <b id="third">$0.00</b></span>
+</div>
+</article>
+</section>
+
+<nav class="tabs" aria-label="League navigation">
+<button class="tab active" data-tab="leaderboard">🏆 Leaderboard</button>
+<button class="tab" data-tab="playoffs">🏈 Playoff Center</button>
+<button class="tab" data-tab="scoring">📊 Scoring & Rules</button>
+</nav>
+
+<section class="tab-content active" id="leaderboard">
+<div class="section-heading">
+<h2>League Standings</h2>
+<input id="search" type="search" placeholder="Search manager..." aria-label="Search manager">
+</div>
+<div class="standings" id="standings">
+<div class="empty">League standings will appear here once submitted rosters and scores are imported.</div>
+</div>
+</section>
+
+<section class="tab-content" id="playoffs">
+<div class="section-heading">
+<h2>2027 NFL Playoff Bracket</h2>
+</div>
+
+<div class="bracket-section afc-section">
+<div class="bracket-title">
+<h3>🏈 AFC PLAYOFFS</h3>
+<img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/afc.png" alt="American Football Conference logo">
+</div>
+<div class="bracket-flow">
+<div class="bracket-round">
+<h4>WILD CARD</h4>
+<div class="bracket-bye" id="afcBye"></div>
+<div class="bracket-games" id="afcWildCard"></div>
+</div>
+<div class="bracket-round divisional">
+<h4>DIVISIONAL</h4>
+<div class="bracket-games" id="afcDivisional"></div>
+</div>
+<div class="bracket-round championship">
+<h4>AFC CHAMPIONSHIP</h4>
+<div class="bracket-games" id="afcChampionship"></div>
+</div>
+</div>
+</div>
+
+<div class="bracket-section nfc-section">
+<div class="bracket-title">
+<h3>🏈 NFC PLAYOFFS</h3>
+<img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nfc.png" alt="National Football Conference logo">
+</div>
+<div class="bracket-flow">
+<div class="bracket-round">
+<h4>WILD CARD</h4>
+<div class="bracket-bye" id="nfcBye"></div>
+<div class="bracket-games" id="nfcWildCard"></div>
+</div>
+<div class="bracket-round divisional">
+<h4>DIVISIONAL</h4>
+<div class="bracket-games" id="nfcDivisional"></div>
+</div>
+<div class="bracket-round championship">
+<h4>NFC CHAMPIONSHIP</h4>
+<div class="bracket-games" id="nfcChampionship"></div>
+</div>
+</div>
+</div>
+
+<div class="super-bowl-section">
+<h3>🏆 SUPER BOWL</h3>
+<p>THE AFC CHAMPION TAKES ON THE NFC CHAMPION</p>
+<div class="super-bowl-matchup">
+<div class="super-bowl-team" id="afcChampion">AFC CHAMPION<br>TO BE DETERMINED</div>
+<div class="super-bowl-vs">VS.</div>
+<div class="super-bowl-team" id="nfcChampion">NFC CHAMPION<br>TO BE DETERMINED</div>
+</div>
+</div>
+
+<p class="bracket-note" id="playoffStatus">CONNECTING TO CURRENT NFL STANDINGS...</p>
 </section>
 
 <footer>
@@ -1214,7 +1267,8 @@ function renderLeaderboard(query="") {
     container.appendChild(row);
   });
 }
-  function showRoster(manager, row) {
+
+function showRoster(manager, row) {
   const details = document.createElement("div");
   details.className = "roster-details";
 
@@ -2127,18 +2181,78 @@ setInterval(() => {
 }, 30 * 60 * 1000);
 </script>
 
+<script src="js/roster-builder.js"></script>
+
 <script>
 // HOMEPAGE ACTION CARD NAVIGATION
-document.getElementById("openScoring")?.addEventListener("click", () => {
-  document.querySelector('.tab[data-tab="scoring"]')?.click();
-});
+// The roster-builder script owns the Submit tab, form and all submission logic.
+// Move the existing section instead of rebuilding it, so its event listeners,
+// selected players and form state stay intact.
+(() => {
+  const main = document.querySelector("main");
+  const summary = document.querySelector(".summary");
+  const scoringCard = document.getElementById("openScoring");
+  const submitCard = document.getElementById("openSubmit");
 
-document.getElementById("openSubmit")?.addEventListener("click", () => {
-  document.querySelector('.tab[data-tab="submit"]')?.click();
-});
+  function placeRosterBuilder() {
+    const section = document.getElementById("submit");
+    if (!section || !main || !summary) return false;
+
+    if (section.parentElement !== main || section.nextElementSibling !== summary) {
+      main.insertBefore(section, summary);
+    }
+
+    return true;
+  }
+
+  // Support the builder whether it creates its section immediately or later.
+  if (!placeRosterBuilder() && main) {
+    const observer = new MutationObserver(() => {
+      if (placeRosterBuilder()) observer.disconnect();
+    });
+    observer.observe(main, {childList: true, subtree: true});
+  }
+
+  function syncActionCards() {
+    scoringCard.setAttribute("aria-expanded",
+      String(document.getElementById("scoring")?.classList.contains("active") || false));
+    submitCard.setAttribute("aria-expanded",
+      String(document.getElementById("submit")?.classList.contains("active") || false));
+  }
+
+  function openUpperPanel(tabName) {
+    if (tabName === "submit") placeRosterBuilder();
+
+    const button = document.querySelector('.tab[data-tab="' + tabName + '"]');
+    const panel = document.getElementById(tabName);
+    if (!button || !panel) return;
+
+    // Use the existing tab click handler, including roster initialization.
+    button.click();
+    syncActionCards();
+
+    if (panel.classList.contains("active")) {
+      requestAnimationFrame(() => {
+        panel.scrollIntoView({
+          block: "start",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto" : "smooth"
+        });
+      });
+    }
+  }
+
+  scoringCard.addEventListener("click", () => openUpperPanel("scoring"));
+  submitCard.addEventListener("click", () => openUpperPanel("submit"));
+
+  // Keep the action card state in sync when returning to the lower tabs.
+  document.addEventListener("click", event => {
+    if (event.target.closest(".tab")) syncActionCards();
+  });
+
+  syncActionCards();
+})();
 </script>
-
-<script src="js/roster-builder.js"></script>
 
 </body>
 </html>
