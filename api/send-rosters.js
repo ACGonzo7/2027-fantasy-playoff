@@ -94,6 +94,8 @@ Total Players: ${players.length}
 
 Good luck!
 
+AG
+
 2027 Fantasy Playoffs
 `;
 
