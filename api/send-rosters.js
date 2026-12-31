@@ -53,7 +53,7 @@ Total Players: ${players.length}
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: "2027 Fantasy Playoffs <onboarding@resend.dev>",
+        from: "2027 Fantasy Playoffs <rosters@send.fantasyplayoffleague.com>",
         to: ["Gonzales.aaronc@gmail.com"],
         subject: `New Fantasy Playoff Roster - ${managerName}`,
         text: emailBody
