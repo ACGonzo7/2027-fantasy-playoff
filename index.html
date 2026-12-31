@@ -91,6 +91,7 @@ main{max-width:1120px;margin:auto;padding:39px 22px 20px}
 .scoring-table td small{display:block;font-size:10px;font-weight:500;color:#a9cce0;margin-top:3px;white-space:normal}
 
 /* UPDATED AFC AND NFC BRACKET LAYOUT */
+
 .bracket-section{
   margin:14px 0 20px;
   padding:13px;
@@ -366,192 +367,273 @@ footer{gap:8px;flex-direction:column}
 footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
 
 /* HOMEPAGE ACTION CARDS */
-.action-cards {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 16px;
-  margin: 22px 0;
+
+.action-cards{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:13px;
+  margin:5px 0 22px;
 }
 
-.action-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 145px;
-  padding: 22px;
-  border: 1px solid #69b5d6;
-  border-radius: 14px;
-  background: #0a3154;
-  color: white;
-  cursor: pointer;
-  text-align: left;
-  transition: transform .2s, border-color .2s;
+.action-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:110px;
+  padding:18px 22px;
+  border:1px solid #69b5d6;
+  border-radius:14px;
+  background:#0a3154;
+  color:white;
+  cursor:pointer;
+  text-align:left;
+  transition:transform .2s,border-color .2s;
 }
 
-.action-card:hover {
-  transform: translateY(-3px);
-  border-color: #6df0f2;
+.action-card:hover{
+  transform:translateY(-3px);
+  border-color:#6df0f2;
 }
 
-.action-card h3 {
-  margin: 0 0 8px;
-  color: #6df0f2;
-  font-size: 21px;
+.action-card:focus-visible{
+  outline:3px solid #ffffff;
+  outline-offset:4px;
 }
 
-.action-card p {
-  margin: 0;
-  color: #d2e7f4;
-  font-size: 13px;
-  line-height: 1.5;
+.action-card h3{
+  margin:0 0 8px;
+  color:#6df0f2;
+  font-size:21px;
 }
 
-.action-card.submit-card {
-  background: linear-gradient(135deg, #075078, #087c91);
-  border: 2px solid #6df0f2;
-  min-height: 165px;
+.action-card p{
+  margin:0;
+  color:#d2e7f4;
+  font-size:13px;
+  line-height:1.5;
 }
 
-.action-card.submit-card h3 {
-  font-size: 25px;
-  color: #ffffff;
+.action-card .card-action{
+  margin-top:13px;
+  font-size:12px;
+  font-weight:900;
+  color:#6df0f2;
+  text-transform:uppercase;
 }
 
-.action-card .card-action {
-  margin-top: 13px;
-  font-size: 12px;
-  font-weight: 900;
-  color: #6df0f2;
-  text-transform: uppercase;
+/* GOLD ROSTER SUBMISSION BUTTON */
+
+.action-card.submit-card{
+  align-items:center;
+  gap:10px;
+  min-height:225px;
+  padding:25px 24px;
+  border:2px solid #ffc857;
+  background:radial-gradient(ellipse at top,#17608c,#0a3154 72%);
+  text-align:center;
+  box-shadow:0 0 18px #ffc85740,0 7px 20px #00152c55;
+  animation:roster-glow 2.5s ease-in-out 3;
 }
 
-@media(max-width:700px) {
-  .action-cards {
-    grid-template-columns: 1fr;
+@keyframes roster-glow{
+  0%,100%{
+    box-shadow:0 0 18px #ffc85740,0 7px 20px #00152c55;
+  }
+  50%{
+    box-shadow:0 0 28px #ffc85770,0 7px 20px #00152c55;
+  }
+}
+
+.action-card.submit-card:hover,
+.action-card.submit-card[aria-expanded="true"]{
+  border-color:#ffe18b;
+  box-shadow:0 0 25px #ffc85760,0 7px 20px #00152c55;
+}
+
+.submit-card .submission-status{
+  color:#ffd982;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.action-card.submit-card h3{
+  margin:0;
+  font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
+  font-size:clamp(30px,4.5vw,43px);
+  font-weight:900;
+  line-height:1.1;
+  text-transform:uppercase;
+  color:#ffffff;
+}
+
+.action-card.submit-card p{
+  font-size:14px;
+}
+
+.action-card.submit-card .card-action{
+  width:min(100%,430px);
+  margin-top:5px;
+  padding:15px 18px;
+  border:1px solid #ffdf80;
+  border-radius:10px;
+  background:linear-gradient(135deg,#ffe18b,#ffc857);
+  color:#09213c;
+  font-size:clamp(17px,2.4vw,20px);
+  font-weight:900;
+  box-shadow:0 4px 12px #00152c55;
+}
+
+.submit-card .submission-details{
+  color:#d2e7f4;
+  font-size:12px;
+  line-height:1.5;
+}
+
+@media(max-width:700px){
+  .action-cards{
+    gap:10px;
   }
 
-  .action-card,
-  .action-card.submit-card {
-    min-height: 125px;
+  .action-card{
+    min-height:105px;
+    padding:16px;
+  }
+
+  .action-card.submit-card{
+    min-height:215px;
+    padding:22px 15px;
+  }
+
+  .submit-card .submission-status{
+    font-size:11px;
+    letter-spacing:.8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .action-card{
+    transition:none;
+  }
+
+  .action-card:hover{
+    transform:none;
+  }
+
+  .action-card.submit-card{
+    animation:none;
   }
 }
 
 /* LEADERBOARD + PLAYOFF CENTER EMPHASIS */
 
 #leaderboard,
-#playoffs {
-  padding-top: 26px;
-  padding-bottom: 26px;
+#playoffs{
+  padding-top:26px;
+  padding-bottom:26px;
 }
 
-/* Larger section headings */
 #leaderboard .section-heading h2,
-#playoffs .section-heading h2 {
-  font-size: 25px;
-  letter-spacing: .3px;
+#playoffs .section-heading h2{
+  font-size:25px;
+  letter-spacing:.3px;
 }
 
-/* Give leaderboard rows more room */
-#leaderboard .standing {
-  min-height: 88px;
-  padding: 13px 17px;
+#leaderboard .standing{
+  min-height:88px;
+  padding:13px 17px;
 }
 
-/* More breathing room around playoff brackets */
-#playoffs .bracket-section {
-  padding: 17px;
-  margin: 18px 0 24px;
+#playoffs .bracket-section{
+  padding:17px;
+  margin:18px 0 24px;
 }
 
-/* Stronger conference headings */
-#playoffs .bracket-title h3 {
-  font-size: 21px;
+#playoffs .bracket-title h3{
+  font-size:21px;
 }
 
-/* More prominent playoff round labels */
-#playoffs .bracket-round h4 {
-  font-size: 19px;
+#playoffs .bracket-round h4{
+  font-size:19px;
 }
 
-/* Make Super Bowl area stand out */
-#playoffs .super-bowl-section {
-  padding: 22px;
+#playoffs .super-bowl-section{
+  padding:22px;
 }
 
-/* Mobile adjustments */
-@media(max-width:700px) {
+@media(max-width:700px){
   #leaderboard .section-heading h2,
-  #playoffs .section-heading h2 {
-    font-size: 22px;
+  #playoffs .section-heading h2{
+    font-size:22px;
   }
 
-  #leaderboard .standing {
-    min-height: 78px;
-    padding: 9px;
+  #leaderboard .standing{
+    min-height:78px;
+    padding:9px;
   }
 
-  #playoffs .bracket-section {
-    padding: 9px;
+  #playoffs .bracket-section{
+    padding:9px;
   }
 
-  #playoffs .bracket-title h3 {
-    font-size: 15px;
+  #playoffs .bracket-title h3{
+    font-size:15px;
   }
 
-  #playoffs .bracket-round h4 {
-    font-size: 12px;
+  #playoffs .bracket-round h4{
+    font-size:12px;
   }
 }
 
+/* UPPER ACTION CARDS AND LOWER LEAGUE NAVIGATION */
 
-/* Keep the upper action cards and lower league navigation distinct.
-   The hidden legacy tabs remain in the DOM for the existing tab handlers. */
 .tabs .tab[data-tab="scoring"],
-.tabs .tab[data-tab="submit"] {
-  display: none;
+.tabs .tab[data-tab="submit"]{
+  display:none;
 }
 
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 
 .tabs .tab[data-tab="leaderboard"],
-.tabs .tab[data-tab="playoffs"] {
-  min-height: 52px;
-  padding: 14px 12px;
-  font-size: 17px;
-  border: 1px solid #69b5d6;
-  background: #0a3154aa;
+.tabs .tab[data-tab="playoffs"]{
+  min-height:52px;
+  padding:14px 12px;
+  font-size:17px;
+  border:1px solid #69b5d6;
+  background:#0a3154aa;
 }
 
 .tabs .tab[data-tab="leaderboard"].active,
-.tabs .tab[data-tab="playoffs"].active {
-  border-color: #8bdcf3;
-  background: linear-gradient(#38c8ff,#149ce3);
+.tabs .tab[data-tab="playoffs"].active{
+  border-color:#8bdcf3;
+  background:linear-gradient(#38c8ff,#149ce3);
 }
 
-.action-card[aria-expanded="true"] {
-  border-color: #6df0f2;
-  box-shadow: 0 0 0 2px #6df0f255;
+.action-card:not(.submit-card)[aria-expanded="true"]{
+  border-color:#6df0f2;
+  box-shadow:0 0 0 2px #6df0f255;
 }
 
 #scoring,
-#submit {
-  scroll-margin-top: 12px;
+#submit{
+  scroll-margin-top:12px;
 }
 
-@media(max-width:700px) {
-  .tabs {
-    gap: 7px;
+@media(max-width:700px){
+  .tabs{
+    gap:7px;
   }
 
   .tabs .tab[data-tab="leaderboard"],
-  .tabs .tab[data-tab="playoffs"] {
-    min-height: 46px;
-    font-size: 14px;
-    padding: 10px 6px;
+  .tabs .tab[data-tab="playoffs"]{
+    min-height:46px;
+    font-size:14px;
+    padding:10px 6px;
   }
 }
 
@@ -560,30 +642,36 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 </head>
 
 <body>
+
 <header class="topbar">
 <a class="brand" href="#">🏈 2027 <b>FANTASY</b> NFL PLAYOFFS</a>
 </header>
 
 <main>
+
 <section class="intro">
 <div class="eyebrow">DIDN'T GET ENOUGH FANTASY FOOTBALL FROM THE REGULAR SEASON? <br><br>EMBARRASSED THAT YOU DRAFTED A TERRIBLE TEAM? <br><br>UPSET YOU DONATED YOUR ENTRY FEE TO YOUR BUDDY'S WIFE WHO CHOSE THE GOOD LOOKING PLAYERS AS HER ROSTER?</div>
 <br>
 <h1>There's still <span>hope.</span></h1>
 <p>Welcome to AG's Playoff Fantasy Football League! Track the standings, explore every roster and see who's still in the hunt.</p>
 </section>
+
 <!-- HOMEPAGE ACTION CARDS -->
+
 <div class="action-cards">
 
-  <button class="action-card" id="openScoring" type="button" aria-controls="scoring" aria-expanded="false">
-    <h3>Scoring & Rules</h3>
-    <p>Need a refresher on roster requirements, scoring, or league rules?</p>
-    <span class="card-action">View Scoring & Rules →</span>
+  <button class="action-card submit-card" id="openSubmit" type="button" aria-controls="submit" aria-expanded="false">
+    <span class="submission-status">🏈 Roster Submissions Are Open</span>
+    <h3>Build Your Playoff Roster</h3>
+    <p>30 Players. 14 NFL Teams. One Champion.</p>
+    <span class="card-action">Submit a Roster →</span>
+    <span class="submission-details">$25 Entry Fee · Multiple Entries Welcome</span>
   </button>
 
-  <button class="action-card submit-card" id="openSubmit" type="button" aria-controls="submit" aria-expanded="false">
-    <h3>Submit Your Roster</h3>
-    <p>Build your playoff roster, make your selections, and officially enter the competition.</p>
-    <span class="card-action">Build Your Roster →</span>
+  <button class="action-card" id="openScoring" type="button" aria-controls="scoring" aria-expanded="false">
+    <h3>Scoring &amp; Rules</h3>
+    <p>Need a refresher on roster requirements, scoring, or league rules?</p>
+    <span class="card-action">View Scoring &amp; Rules →</span>
   </button>
 
 </div>
@@ -595,6 +683,7 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <div class="rules-panel">
 <h3>1. Roster Requirements</h3>
 <p class="rules-intro">Every roster must meet the following position requirements.</p>
+
 <div class="position-grid">
 <div class="position-card"><div class="position-name">Quarterback (QB)</div><div class="position-count">5 <small>players</small></div></div>
 <div class="position-card"><div class="position-name">Running Back (RB)</div><div class="position-count">5 <small>players</small></div></div>
@@ -604,7 +693,9 @@ footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:f
 <div class="position-card"><div class="position-name">Defense (DEF)</div><div class="position-count">4 <small>players</small></div></div>
 <div class="position-card"><div class="position-name">Mega Super Flex</div><div class="position-count">4 <small>players</small></div></div>
 </div>
+
 <div class="roster-total"><span>Total Roster Size</span><strong>30</strong></div>
+
 <p class="rules-note">
 <strong>14-Team Requirement:</strong>
 Every roster must include at least one player from each of the 14 NFL playoff teams.
@@ -617,7 +708,9 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <div class="rules-panel">
 <h3>2. League Scoring System</h3>
 <p class="rules-intro">Players earn fantasy points based on their performance in completed NFL playoff games. Fractional points are awarded for passing, rushing, and receiving yards.</p>
+
 <div class="scoring-columns">
+
 <div class="scoring-group">
 <h4>Passing</h4>
 <table class="scoring-table">
@@ -627,6 +720,7 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>2-Point Conversion</td><td>2 points</td></tr>
 </table>
 </div>
+
 <div class="scoring-group">
 <h4>Rushing</h4>
 <table class="scoring-table">
@@ -635,6 +729,7 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>2-Point Conversion</td><td>2 points</td></tr>
 </table>
 </div>
+
 <div class="scoring-group">
 <h4>Receiving</h4>
 <table class="scoring-table">
@@ -644,6 +739,7 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>2-Point Conversion</td><td>2 points</td></tr>
 </table>
 </div>
+
 <div class="scoring-group">
 <h4>Defense / Special Teams</h4>
 <table class="scoring-table">
@@ -656,6 +752,7 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>Kick/Punt Return TD</td><td>6 points</td></tr>
 </table>
 </div>
+
 <div class="scoring-group">
 <h4>Defense – Points Allowed</h4>
 <table class="scoring-table">
@@ -668,6 +765,7 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>35+ Points Allowed</td><td>-4 points</td></tr>
 </table>
 </div>
+
 <div class="scoring-group">
 <h4>Kicking</h4>
 <table class="scoring-table">
@@ -679,22 +777,26 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <tr><td>Missed Extra Point</td><td>-1 point</td></tr>
 </table>
 </div>
+
 </div>
 </div>
 </div>
 </section>
 
 <section class="summary">
+
 <article class="summary-card">
 <label>ROSTERS SUBMITTED</label>
 <strong id="entries">0</strong>
 <small>OFFICIAL LEAGUE ENTRIES</small>
 </article>
+
 <article class="summary-card">
 <label>ENTRY FEE</label>
 <strong id="fee">$25.00</strong>
 <small>Per submitted roster</small>
 </article>
+
 <article class="summary-card pot">
 <label>TOTAL PRIZE POOL</label>
 <strong id="pot">$0.00</strong>
@@ -704,6 +806,7 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 <span class="bronze-payout">🥉 3rd · Refund <b id="third">$0.00</b></span>
 </div>
 </article>
+
 </section>
 
 <nav class="tabs" aria-label="League navigation">
@@ -713,84 +816,106 @@ All four Mega Super Flex positions can be filled by any position, including Quar
 </nav>
 
 <section class="tab-content active" id="leaderboard">
+
 <div class="section-heading">
 <h2>League Standings</h2>
 <input id="search" type="search" placeholder="Search manager..." aria-label="Search manager">
 </div>
+
 <div class="standings" id="standings">
 <div class="empty">League standings will appear here once submitted rosters and scores are imported.</div>
 </div>
+
 </section>
 
 <section class="tab-content" id="playoffs">
+
 <div class="section-heading">
 <h2>2027 NFL Playoff Bracket</h2>
 </div>
 
 <div class="bracket-section afc-section">
+
 <div class="bracket-title">
 <h3>🏈 AFC PLAYOFFS</h3>
 <img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/afc.png" alt="American Football Conference logo">
 </div>
+
 <div class="bracket-flow">
+
 <div class="bracket-round">
 <h4>WILD CARD</h4>
 <div class="bracket-bye" id="afcBye"></div>
 <div class="bracket-games" id="afcWildCard"></div>
 </div>
+
 <div class="bracket-round divisional">
 <h4>DIVISIONAL</h4>
 <div class="bracket-games" id="afcDivisional"></div>
 </div>
+
 <div class="bracket-round championship">
 <h4>AFC CHAMPIONSHIP</h4>
 <div class="bracket-games" id="afcChampionship"></div>
 </div>
+
 </div>
 </div>
 
 <div class="bracket-section nfc-section">
+
 <div class="bracket-title">
 <h3>🏈 NFC PLAYOFFS</h3>
 <img class="conference-logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/nfc.png" alt="National Football Conference logo">
 </div>
+
 <div class="bracket-flow">
+
 <div class="bracket-round">
 <h4>WILD CARD</h4>
 <div class="bracket-bye" id="nfcBye"></div>
 <div class="bracket-games" id="nfcWildCard"></div>
 </div>
+
 <div class="bracket-round divisional">
 <h4>DIVISIONAL</h4>
 <div class="bracket-games" id="nfcDivisional"></div>
 </div>
+
 <div class="bracket-round championship">
 <h4>NFC CHAMPIONSHIP</h4>
 <div class="bracket-games" id="nfcChampionship"></div>
 </div>
+
 </div>
 </div>
 
 <div class="super-bowl-section">
+
 <h3>🏆 SUPER BOWL</h3>
 <p>THE AFC CHAMPION TAKES ON THE NFC CHAMPION</p>
+
 <div class="super-bowl-matchup">
 <div class="super-bowl-team" id="afcChampion">AFC CHAMPION<br>TO BE DETERMINED</div>
 <div class="super-bowl-vs">VS.</div>
 <div class="super-bowl-team" id="nfcChampion">NFC CHAMPION<br>TO BE DETERMINED</div>
 </div>
+
 </div>
 
 <p class="bracket-note" id="playoffStatus">CONNECTING TO CURRENT NFL STANDINGS...</p>
+
 </section>
 
 <footer>
 <span>🏈 PLAYOFF FANTASY · 2027</span>
 <span>EVERY POINT COUNTS.</span>
 </footer>
+
 </main>
 
 <script>
+
 const ENTRY_FEE = 25;
 
 function getNFLSeasonYear() {
@@ -829,16 +954,19 @@ function parseCSVRows(text) {
     const c = text[i], next = text[i + 1];
 
     if (c === '"' && quoted && next === '"') {
-      value += '"'; i++;
+      value += '"';
+      i++;
     } else if (c === '"') {
       quoted = !quoted;
     } else if (c === ',' && !quoted) {
-      row.push(value); value = "";
+      row.push(value);
+      value = "";
     } else if ((c === '\n' || c === '\r') && !quoted) {
       if (c === '\r' && next === '\n') i++;
       row.push(value);
       rows.push(row);
-      row = []; value = "";
+      row = [];
+      value = "";
     } else {
       value += c;
     }
@@ -861,14 +989,15 @@ function parseCSV(text) {
 
   return rows.map(r => {
     const obj = {};
-    headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
+    headers.forEach((h,i) => obj[h] = (r[i] || "").trim());
     return obj;
   });
 }
 
 function money(n) {
   return Number(n).toLocaleString("en-US", {
-    style:"currency", currency:"USD"
+    style:"currency",
+    currency:"USD"
   });
 }
 
@@ -882,11 +1011,12 @@ let playerDatabase = [];
 let teamDatabase = [];
 let espnPlayerDatabase = new Map();
 
-function getField(record, names) {
+function getField(record,names) {
   if (!record) return "";
 
   for (const name of names) {
     const value = record[name.toLowerCase()];
+
     if (value !== undefined && value !== null && String(value).trim() !== "") {
       return String(value).trim();
     }
@@ -915,6 +1045,7 @@ function findPlayerRecord(playerName) {
     const name = getField(player, [
       "player", "player name", "name", "full name"
     ]);
+
     return normalizeName(name) === target;
   });
 
@@ -929,6 +1060,7 @@ function findPlayerRecord(playerName) {
 
 function findTeamRecord(teamName) {
   if (!teamName) return null;
+
   const target = normalizeName(teamName);
   if (!target) return null;
 
@@ -953,8 +1085,10 @@ function findTeamRecord(teamName) {
 
       return possibleNames.some(name => {
         const normalized = normalizeName(name);
+
         return normalized && (
-          normalized.endsWith(target) || target.endsWith(normalized)
+          normalized.endsWith(target) ||
+          target.endsWith(normalized)
         );
       });
     });
@@ -963,7 +1097,7 @@ function findTeamRecord(teamName) {
   return match || null;
 }
 
-function getPlayerTeam(playerName, playerRecord, position) {
+function getPlayerTeam(playerName,playerRecord,position) {
   const rosterName = String(playerName || "").trim();
   const rosterPosition = String(position || "").trim().toUpperCase();
 
@@ -972,9 +1106,11 @@ function getPlayerTeam(playerName, playerRecord, position) {
 
     if (kickerTeamName) {
       const kickerTeam = findTeamRecord(kickerTeamName);
+
       if (kickerTeam) {
         return getField(kickerTeam, ["team", "team name", "name"]) || kickerTeamName;
       }
+
       return kickerTeamName;
     }
   }
@@ -1003,6 +1139,7 @@ function getTeamLogo(teamName) {
 }
 
 /* CITY-ONLY TEAM DISPLAY */
+
 const TEAM_CITIES = {
   ARI:"Arizona",
   ATL:"Atlanta",
@@ -1038,7 +1175,7 @@ const TEAM_CITIES = {
   WAS:"Washington"
 };
 
-function getTeamCity(team, teamAbbreviation = "") {
+function getTeamCity(team,teamAbbreviation = "") {
   const abbreviation = normalizeAbbreviation(
     teamAbbreviation ||
     getField(team, [
@@ -1079,7 +1216,7 @@ function getPlayerHeadshot(playerRecord) {
   return "";
 }
 
-function createPlayerImage(playerName, playerRecord, teamLogo) {
+function createPlayerImage(playerName,playerRecord,teamLogo) {
   const headshotUrl = getPlayerHeadshot(playerRecord);
   const wrapper = document.createElement("div");
 
@@ -1089,6 +1226,7 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
 
   if (headshotUrl) {
     const headshot = document.createElement("img");
+
     headshot.className = "player-headshot";
     headshot.src = headshotUrl;
     headshot.alt = playerName + " headshot";
@@ -1096,6 +1234,7 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
 
     headshot.onerror = () => {
       headshot.remove();
+
       if (teamLogo) wrapper.classList.add("logo-only");
       else wrapper.remove();
     };
@@ -1107,14 +1246,17 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
 
   if (teamLogo) {
     const logo = document.createElement("img");
+
     logo.className = "player-team-logo";
     logo.src = teamLogo;
     logo.alt = "Team logo";
     logo.loading = "lazy";
+
     logo.onerror = () => {
       logo.remove();
       if (!headshotUrl) wrapper.remove();
     };
+
     wrapper.appendChild(logo);
   }
 
@@ -1123,16 +1265,18 @@ function createPlayerImage(playerName, playerRecord, teamLogo) {
 
 async function loadEspnPlayers() {
   espnPlayerDatabase.clear();
+
   let successfulTeams = 0;
   let failedTeams = [];
 
   const requests = Object.entries(ESPN_TEAM_IDS).map(
-    async ([abbreviation, teamId]) => {
+    async ([abbreviation,teamId]) => {
       try {
         const url =
           `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster`;
 
         const response = await fetch(url);
+
         if (!response.ok) throw new Error("HTTP " + response.status);
 
         const data = await response.json();
@@ -1145,7 +1289,9 @@ async function loadEspnPlayers() {
 
         if (!team) throw new Error("Team missing from teams.csv");
 
-        const teamName = getField(team, ["team", "team name", "name"]);
+        const teamName = getField(team, [
+          "team", "team name", "name"
+        ]);
 
         function scanForPlayers(node) {
           if (!node) return;
@@ -1162,15 +1308,18 @@ async function loadEspnPlayers() {
 
           if (playerName && playerId && /^\d+$/.test(String(playerId))) {
             const player = {
-              player: String(playerName).trim(),
-              team: teamName,
-              position: node.position?.abbreviation || node.position?.name || "",
-              espn_id: String(playerId),
+              player:String(playerName).trim(),
+              team:teamName,
+              position:node.position?.abbreviation || node.position?.name || "",
+              espn_id:String(playerId),
               abbreviation
             };
 
             const playerKey = normalizeName(player.player);
-            if (playerKey) espnPlayerDatabase.set(playerKey, player);
+
+            if (playerKey) {
+              espnPlayerDatabase.set(playerKey,player);
+            }
           }
 
           Object.values(node).forEach(scanForPlayers);
@@ -1181,7 +1330,7 @@ async function loadEspnPlayers() {
 
       } catch (error) {
         failedTeams.push(abbreviation);
-        console.warn("Could not load " + abbreviation + ":", error.message);
+        console.warn("Could not load " + abbreviation + ":",error.message);
       }
     }
   );
@@ -1190,22 +1339,26 @@ async function loadEspnPlayers() {
 
   const totalPlayers = espnPlayerDatabase.size;
 
-  console.log("ESPN players loaded:", totalPlayers);
-  console.log("Teams loaded:", successfulTeams, "of 32");
-  console.log("Teams with errors:", failedTeams);
+  console.log("ESPN players loaded:",totalPlayers);
+  console.log("Teams loaded:",successfulTeams,"of 32");
+  console.log("Teams with errors:",failedTeams);
 
   return totalPlayers;
 }
 
 async function loadCSV(file) {
   const response = await fetch("data/" + file + "?v=" + Date.now());
+
   if (!response.ok) throw new Error(file + " not found");
+
   return parseCSV(await response.text());
 }
 
 async function loadRosterRows(file) {
   const response = await fetch("data/" + file + "?v=" + Date.now());
+
   if (!response.ok) throw new Error(file + " not found");
+
   return parseCSVRows(await response.text());
 }
 
@@ -1238,6 +1391,7 @@ function renderLeaderboard(query="") {
   filtered.forEach(m => {
     const row = document.createElement("article");
     const overallRank = leaderboard.indexOf(m) + 1;
+
     row.className = "standing";
 
     row.innerHTML = `
@@ -1251,7 +1405,8 @@ function renderLeaderboard(query="") {
     row.querySelector(".manager").textContent = m.name;
 
     const button = row.querySelector(".view");
-    button.addEventListener("click", () => {
+
+    button.addEventListener("click",() => {
       const existing = row.querySelector(".roster-details");
 
       if (existing) {
@@ -1260,7 +1415,7 @@ function renderLeaderboard(query="") {
         return;
       }
 
-      showRoster(m.name, row);
+      showRoster(m.name,row);
       button.textContent = "Hide roster ↑";
     });
 
@@ -1268,7 +1423,7 @@ function renderLeaderboard(query="") {
   });
 }
 
-function showRoster(manager, row) {
+function showRoster(manager,row) {
   const details = document.createElement("div");
   details.className = "roster-details";
 
@@ -1282,8 +1437,10 @@ function showRoster(manager, row) {
 
   if (!players.length) {
     const empty = document.createElement("div");
+
     empty.className = "roster-empty";
     empty.textContent = "Roster details are not available yet.";
+
     details.appendChild(empty);
   } else {
     const header = document.createElement("div");
@@ -1302,7 +1459,7 @@ function showRoster(manager, row) {
       line.className = "roster-line";
 
       const playerRecord = findPlayerRecord(p.player);
-      const playerTeam = getPlayerTeam(p.player, playerRecord, p.position);
+      const playerTeam = getPlayerTeam(p.player,playerRecord,p.position);
       const teamLogo = getTeamLogo(playerTeam);
 
       const position = document.createElement("span");
@@ -1312,12 +1469,14 @@ function showRoster(manager, row) {
       const playerCell = document.createElement("span");
       playerCell.className = "roster-player-cell";
 
-      const imageWrap = createPlayerImage(p.player, playerRecord, teamLogo);
+      const imageWrap = createPlayerImage(p.player,playerRecord,teamLogo);
+
       if (imageWrap) playerCell.appendChild(imageWrap);
 
       const playerName = document.createElement("span");
       playerName.className = "player-name-text";
       playerName.textContent = p.player || "";
+
       playerCell.appendChild(playerName);
       line.appendChild(playerCell);
 
@@ -1334,8 +1493,8 @@ function showRoster(manager, row) {
 
       const points = document.createElement("span");
       points.textContent = (p.points || "0") + " pts";
-      line.appendChild(points);
 
+      line.appendChild(points);
       details.appendChild(line);
     });
   }
@@ -1343,7 +1502,7 @@ function showRoster(manager, row) {
   row.appendChild(details);
 }
 
-function getEspnStat(entry, possibleNames) {
+function getEspnStat(entry,possibleNames) {
   if (!entry) return null;
 
   const wantedNames = possibleNames.map(name =>
@@ -1375,6 +1534,7 @@ function getEspnStat(entry, possibleNames) {
   } else if (typeof stats === "object") {
     for (const key of Object.keys(stats)) {
       const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, "");
+
       if (wantedNames.includes(normalizedKey)) {
         const value = Number(stats[key]);
         return Number.isFinite(value) ? value : null;
@@ -1385,11 +1545,11 @@ function getEspnStat(entry, possibleNames) {
   return null;
 }
 
-function collectStandingsEntries(node, results = []) {
+function collectStandingsEntries(node,results = []) {
   if (!node) return results;
 
   if (Array.isArray(node)) {
-    node.forEach(item => collectStandingsEntries(item, results));
+    node.forEach(item => collectStandingsEntries(item,results));
     return results;
   }
 
@@ -1400,7 +1560,7 @@ function collectStandingsEntries(node, results = []) {
   }
 
   Object.values(node).forEach(value =>
-    collectStandingsEntries(value, results)
+    collectStandingsEntries(value,results)
   );
 
   return results;
@@ -1438,14 +1598,17 @@ function findTeamByEspnEntry(entry) {
 
   if (!match) {
     const displayName = espnTeam.displayName || espnTeam.name || "";
-    if (displayName) match = findTeamRecord(displayName);
+
+    if (displayName) {
+      match = findTeamRecord(displayName);
+    }
   }
 
   return match || null;
 }
 
 function getTeamConference(team) {
-  return getField(team, ["conference"]).toUpperCase();
+  return getField(team,["conference"]).toUpperCase();
 }
 
 async function loadEspnStandings() {
@@ -1453,7 +1616,10 @@ async function loadEspnStandings() {
     `https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=${NFL_SEASON}&seasontype=2&sort=playoffseed:asc`;
 
   const response = await fetch(url);
-  if (!response.ok) throw new Error("ESPN standings request failed: " + response.status);
+
+  if (!response.ok) {
+    throw new Error("ESPN standings request failed: " + response.status);
+  }
 
   const data = await response.json();
   const entries = collectStandingsEntries(data);
@@ -1464,25 +1630,28 @@ async function loadEspnStandings() {
 
   const mapped = entries.map(entry => {
     const team = findTeamByEspnEntry(entry);
+
     if (!team) return null;
 
-    const wins = getEspnStat(entry, ["wins", "win"]);
-    const losses = getEspnStat(entry, ["losses", "loss"]);
-    const winPercent = getEspnStat(entry, [
-      "winpercent", "winpercentage", "winpct", "win_pct"
+    const wins = getEspnStat(entry,["wins","win"]);
+    const losses = getEspnStat(entry,["losses","loss"]);
+
+    const winPercent = getEspnStat(entry,[
+      "winpercent","winpercentage","winpct","win_pct"
     ]);
-    const seed = getEspnStat(entry, [
-      "playoffseed", "playoff_seed", "seed"
+
+    const seed = getEspnStat(entry,[
+      "playoffseed","playoff_seed","seed"
     ]);
 
     const abbreviation = normalizeAbbreviation(
-      getField(team, ["abbreviation", "abbr", "team abbreviation"])
+      getField(team,["abbreviation","abbr","team abbreviation"])
     );
 
     return {
       team,
       abbreviation,
-      seed: seed !== null && seed > 0 ? seed : null,
+      seed:seed !== null && seed > 0 ? seed : null,
       wins,
       losses,
       winPercent
@@ -1490,12 +1659,20 @@ async function loadEspnStandings() {
   }).filter(Boolean);
 
   const uniqueTeams = new Map();
-  mapped.forEach(item => uniqueTeams.set(item.abbreviation, item));
+
+  mapped.forEach(item =>
+    uniqueTeams.set(item.abbreviation,item)
+  );
 
   const teams = [...uniqueTeams.values()];
 
-  const afc = teams.filter(item => getTeamConference(item.team) === "AFC");
-  const nfc = teams.filter(item => getTeamConference(item.team) === "NFC");
+  const afc = teams.filter(item =>
+    getTeamConference(item.team) === "AFC"
+  );
+
+  const nfc = teams.filter(item =>
+    getTeamConference(item.team) === "NFC"
+  );
 
   if (afc.length < 7 || nfc.length < 7) {
     throw new Error(
@@ -1555,14 +1732,15 @@ async function loadEspnStandings() {
     throw new Error("ESPN returned an incorrect playoff field size.");
   }
 
-  console.log("AFC playoff teams:", afc.slice(0,7));
-  console.log("NFC playoff teams:", nfc.slice(0,7));
+  console.log("AFC playoff teams:",afc.slice(0,7));
+  console.log("NFC playoff teams:",nfc.slice(0,7));
 
   return playoffTeams;
 }
 
-function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
+function createBracketTeam(item,eliminatedTeams,advancedTeams = new Set()) {
   const row = document.createElement("div");
+
   row.className = "bracket-team";
 
   if (!item) {
@@ -1577,12 +1755,12 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   if (eliminated) row.classList.add("eliminated");
   else if (advanced) row.classList.add("advanced");
 
-  const fullName = getField(item.team, ["team", "team name", "name"]);
-  const displayName = getTeamCity(item.team, item.abbreviation);
+  const fullName = getField(item.team,["team","team name","name"]);
+  const displayName = getTeamCity(item.team,item.abbreviation);
   const logoUrl = getTeamLogo(fullName);
 
   if (logoUrl) {
-    row.style.setProperty("--team-logo", `url("${logoUrl}")`);
+    row.style.setProperty("--team-logo",`url("${logoUrl}")`);
   }
 
   const seed = document.createElement("span");
@@ -1599,7 +1777,7 @@ function createBracketTeam(item, eliminatedTeams, advancedTeams = new Set()) {
   return row;
 }
 
-function makeBracketGame(label, team1, team2, eliminated, advanced) {
+function makeBracketGame(label,team1,team2,eliminated,advanced) {
   const game = document.createElement("div");
   game.className = "bracket-game";
 
@@ -1608,13 +1786,13 @@ function makeBracketGame(label, team1, team2, eliminated, advanced) {
   heading.textContent = label;
   game.appendChild(heading);
 
-  game.appendChild(createBracketTeam(team1, eliminated, advanced));
-  game.appendChild(createBracketTeam(team2, eliminated, advanced));
+  game.appendChild(createBracketTeam(team1,eliminated,advanced));
+  game.appendChild(createBracketTeam(team2,eliminated,advanced));
 
   return game;
 }
 
-function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
+function renderConferenceBracket(teams,conference,eliminatedTeams,results) {
   const prefix = conference.toLowerCase();
 
   const bye = document.getElementById(prefix + "Bye");
@@ -1638,7 +1816,7 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
   bye.appendChild(byeHeading);
 
   bye.appendChild(
-    createBracketTeam(topSeed, eliminatedTeams, results.advanced)
+    createBracketTeam(topSeed,eliminatedTeams,results.advanced)
   );
 
   const wildPairs = [[2,7],[3,6],[4,5]];
@@ -1658,7 +1836,10 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
     );
   });
 
-  const remaining = [topSeed, ...(results.wildCardWinners || [])]
+  const remaining = [
+    topSeed,
+    ...(results.wildCardWinners || [])
+  ]
     .filter(Boolean)
     .sort((a,b) => a.displaySeed - b.displaySeed);
 
@@ -1666,8 +1847,8 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
 
   if (remaining.length === 4) {
     divisionalPairs = [
-      [remaining[0], remaining[3]],
-      [remaining[1], remaining[2]]
+      [remaining[0],remaining[3]],
+      [remaining[1],remaining[2]]
     ];
   } else {
     divisionalPairs = [[null,null],[null,null]];
@@ -1701,6 +1882,7 @@ function renderConferenceBracket(teams, conference, eliminatedTeams, results) {
 function drawBracketConnectors() {
   document.querySelectorAll(".bracket-flow").forEach(flow => {
     const oldSvg = flow.querySelector(".bracket-connectors");
+
     if (oldSvg) oldSvg.remove();
 
     const flowRect = flow.getBoundingClientRect();
@@ -1708,36 +1890,38 @@ function drawBracketConnectors() {
     if (!flowRect.width || !flowRect.height) return;
 
     const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
+    const svg = document.createElementNS(svgNS,"svg");
 
     svg.classList.add("bracket-connectors");
-    svg.setAttribute("viewBox", `0 0 ${flowRect.width} ${flowRect.height}`);
-    svg.setAttribute("preserveAspectRatio", "none");
-    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("viewBox",`0 0 ${flowRect.width} ${flowRect.height}`);
+    svg.setAttribute("preserveAspectRatio","none");
+    svg.setAttribute("aria-hidden","true");
 
-    flow.insertBefore(svg, flow.firstChild);
+    flow.insertBefore(svg,flow.firstChild);
 
     function centerRight(element) {
       if (!element) return null;
+
       const rect = element.getBoundingClientRect();
 
       return {
-        x: rect.right - flowRect.left,
-        y: rect.top + rect.height / 2 - flowRect.top
+        x:rect.right - flowRect.left,
+        y:rect.top + rect.height / 2 - flowRect.top
       };
     }
 
     function centerLeft(element) {
       if (!element) return null;
+
       const rect = element.getBoundingClientRect();
 
       return {
-        x: rect.left - flowRect.left,
-        y: rect.top + rect.height / 2 - flowRect.top
+        x:rect.left - flowRect.left,
+        y:rect.top + rect.height / 2 - flowRect.top
       };
     }
 
-    function addPath(startElement, endElement) {
+    function addPath(startElement,endElement) {
       const start = centerRight(startElement);
       const end = centerLeft(endElement);
 
@@ -1745,7 +1929,7 @@ function drawBracketConnectors() {
 
       const middleX = start.x + (end.x - start.x) * 0.5;
 
-      const path = document.createElementNS(svgNS, "path");
+      const path = document.createElementNS(svgNS,"path");
 
       path.setAttribute(
         "d",
@@ -1779,22 +1963,22 @@ function drawBracketConnectors() {
     ];
 
     if (bye && divisionalGames[0]) {
-      addPath(bye, divisionalGames[0]);
+      addPath(bye,divisionalGames[0]);
     }
 
     if (wildCardGames.length && divisionalGames.length) {
-      wildCardGames.forEach((game, index) => {
+      wildCardGames.forEach((game,index) => {
         const target = index === 0
           ? divisionalGames[0]
           : divisionalGames[1];
 
-        if (target) addPath(game, target);
+        if (target) addPath(game,target);
       });
     }
 
     if (championshipGames[0]) {
       divisionalGames.forEach(game => {
-        addPath(game, championshipGames[0]);
+        addPath(game,championshipGames[0]);
       });
     }
   });
@@ -1802,15 +1986,15 @@ function drawBracketConnectors() {
 
 let bracketResizeTimer;
 
-window.addEventListener("resize", () => {
+window.addEventListener("resize",() => {
   clearTimeout(bracketResizeTimer);
 
   bracketResizeTimer = setTimeout(() => {
     drawBracketConnectors();
-  }, 150);
+  },150);
 });
 
-function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) {
+function renderBracket(playoffTeams,eliminatedTeams = new Set(),results = {}) {
   const afc = playoffTeams.filter(item =>
     item.conference === "AFC"
   );
@@ -1839,12 +2023,12 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
   const afcWinner = results.AFC?.champion;
   const nfcWinner = results.NFC?.champion;
 
-  function showChampion(element, team, conference) {
-    element.classList.toggle("advanced", !!team);
+  function showChampion(element,team,conference) {
+    element.classList.toggle("advanced",!!team);
 
     if (team) {
       element.textContent =
-        getTeamCity(team.team, team.abbreviation) +
+        getTeamCity(team.team,team.abbreviation) +
         " · " + conference + " CHAMPION";
     } else {
       element.innerHTML =
@@ -1852,8 +2036,8 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
     }
   }
 
-  showChampion(afcChampion, afcWinner, "AFC");
-  showChampion(nfcChampion, nfcWinner, "NFC");
+  showChampion(afcChampion,afcWinner,"AFC");
+  showChampion(nfcChampion,nfcWinner,"NFC");
 
   requestAnimationFrame(() => {
     drawBracketConnectors();
@@ -1862,14 +2046,16 @@ function renderBracket(playoffTeams, eliminatedTeams = new Set(), results = {}) 
 
 function getGameWinner(event) {
   const competition = event.competitions?.[0];
+
   if (!competition) return null;
 
   const competitors = competition.competitors || [];
+
   if (competitors.length !== 2) return null;
 
   const completed =
     competition.status?.type?.completed === true ||
-      event.status?.type?.completed === true;
+    event.status?.type?.completed === true;
 
   if (!completed) return null;
 
@@ -1881,7 +2067,9 @@ function getGameWinner(event) {
 
     if (!Number.isFinite(firstScore) ||
         !Number.isFinite(secondScore) ||
-        firstScore === secondScore) return null;
+        firstScore === secondScore) {
+      return null;
+    }
 
     winner = firstScore > secondScore
       ? competitors[0]
@@ -1895,7 +2083,7 @@ function getGameWinner(event) {
   return abbreviation || null;
 }
 
-function getEventConference(event, teamLookup) {
+function getEventConference(event,teamLookup) {
   const competitors = event.competitions?.[0]?.competitors || [];
 
   if (competitors.length !== 2) return "";
@@ -1932,7 +2120,7 @@ async function loadPlayoffResults(playoffTeams) {
   const teamLookup = new Map();
 
   playoffTeams.forEach(team => {
-    teamLookup.set(team.abbreviation, team);
+    teamLookup.set(team.abbreviation,team);
   });
 
   const events = (data.events || []).slice().sort((a,b) =>
@@ -1940,39 +2128,39 @@ async function loadPlayoffResults(playoffTeams) {
   );
 
   const conferenceGames = {
-    AFC: [],
-    NFC: []
+    AFC:[],
+    NFC:[]
   };
 
   events.forEach(event => {
-    const conference = getEventConference(event, teamLookup);
+    const conference = getEventConference(event,teamLookup);
 
     if (!conference) return;
 
     conferenceGames[conference].push({
       event,
-      winner: getGameWinner(event)
+      winner:getGameWinner(event)
     });
   });
 
   const results = {
-    AFC: {
-      wildCardWinners: [],
-      divisionalWinners: [],
-      champion: null,
-      advanced: new Set()
+    AFC:{
+      wildCardWinners:[],
+      divisionalWinners:[],
+      champion:null,
+      advanced:new Set()
     },
-    NFC: {
-      wildCardWinners: [],
-      divisionalWinners: [],
-      champion: null,
-      advanced: new Set()
+    NFC:{
+      wildCardWinners:[],
+      divisionalWinners:[],
+      champion:null,
+      advanced:new Set()
     }
   };
 
   const eliminated = new Set();
 
-  for (const conference of ["AFC", "NFC"]) {
+  for (const conference of ["AFC","NFC"]) {
     const games = conferenceGames[conference];
 
     games.forEach((game,index) => {
@@ -1980,6 +2168,7 @@ async function loadPlayoffResults(playoffTeams) {
         game.event.competitions?.[0]?.competitors || [];
 
       const winner = game.winner;
+
       if (!winner) return;
 
       const round = index < 3
@@ -1992,16 +2181,23 @@ async function loadPlayoffResults(playoffTeams) {
 
       if (round === "wildCard") {
         const team = teamLookup.get(winner);
-        if (team) results[conference].wildCardWinners.push(team);
+
+        if (team) {
+          results[conference].wildCardWinners.push(team);
+        }
       }
 
       if (round === "divisional") {
         const team = teamLookup.get(winner);
-        if (team) results[conference].divisionalWinners.push(team);
+
+        if (team) {
+          results[conference].divisionalWinners.push(team);
+        }
       }
 
       if (round === "championship") {
-        results[conference].champion = teamLookup.get(winner) || null;
+        results[conference].champion =
+          teamLookup.get(winner) || null;
       }
 
       competitors.forEach(competitor => {
@@ -2016,7 +2212,7 @@ async function loadPlayoffResults(playoffTeams) {
     });
   }
 
-  return { eliminated, results };
+  return {eliminated,results};
 }
 
 async function refreshPlayoffTracker() {
@@ -2039,13 +2235,15 @@ async function refreshPlayoffTracker() {
 
     try {
       const playoffData = await loadPlayoffResults(playoffTeams);
+
       eliminatedTeams = playoffData.eliminated;
       results = playoffData.results;
+
     } catch (gameError) {
-      console.warn("Could not retrieve playoff results:", gameError);
+      console.warn("Could not retrieve playoff results:",gameError);
     }
 
-    renderBracket(playoffTeams, eliminatedTeams, results);
+    renderBracket(playoffTeams,eliminatedTeams,results);
 
     const eliminatedCount = playoffTeams.filter(item =>
       eliminatedTeams.has(item.abbreviation)
@@ -2055,13 +2253,13 @@ async function refreshPlayoffTracker() {
       "CURRENT NFL STANDINGS · 14 TEAMS · " +
       eliminatedCount +
       " ELIMINATED · LAST UPDATED " +
-      new Date().toLocaleTimeString([], {
+      new Date().toLocaleTimeString([],{
         hour:"numeric",
         minute:"2-digit"
       });
 
   } catch (error) {
-    console.error("Playoff tracker error:", error);
+    console.error("Playoff tracker error:",error);
 
     status.textContent =
       "NFL STANDINGS COULD NOT BE LOADED. PLEASE REFRESH THE PAGE.";
@@ -2080,40 +2278,53 @@ async function loadLeagueData() {
         playersremaining:r["players remaining"]
       }));
 
-    leaderboard.sort((a,b) => Number(b.score||0) - Number(a.score||0));
+    leaderboard.sort((a,b) =>
+      Number(b.score||0) - Number(a.score||0)
+    );
 
     renderSummary(leaderboard.length);
     renderLeaderboard();
 
     try {
       teamDatabase = await loadCSV("teams.csv");
-      console.log("Team database loaded:", teamDatabase.length);
+
+      console.log("Team database loaded:",teamDatabase.length);
+
       await refreshPlayoffTracker();
+
     } catch(e) {
       teamDatabase = [];
+
       document.getElementById("playoffStatus").textContent =
         "TEAM DATABASE COULD NOT BE LOADED: " + e.message;
-      console.log("Team database error:", e);
+
+      console.log("Team database error:",e);
     }
 
     try {
       playerDatabase = await loadCSV("players.csv");
-      console.log("Manual player database loaded:", playerDatabase.length);
+
+      console.log(
+        "Manual player database loaded:",
+        playerDatabase.length
+      );
+
     } catch(e) {
       playerDatabase = [];
-      console.log("Player database not uploaded yet:", e);
+      console.log("Player database not uploaded yet:",e);
     }
 
     if (teamDatabase.length) {
       try {
         await loadEspnPlayers();
       } catch(e) {
-        console.log("ESPN player lookup issue:", e);
+        console.log("ESPN player lookup issue:",e);
       }
     }
 
     try {
       const rosterRows = await loadRosterRows("rosters.csv");
+
       rosters = [];
 
       const rosterColumns = [1,6,11];
@@ -2121,11 +2332,14 @@ async function loadLeagueData() {
       for (let start = 0; start < rosterRows.length; start += 33) {
         rosterColumns.forEach(col => {
           const manager = (rosterRows[start]?.[col+1] || "").trim();
+
           if (!manager) return;
 
           for (let r = start+1; r <= start+30; r++) {
             const row = rosterRows[r] || [];
+
             const player = (row[col+1] || "").trim();
+
             if (!player) continue;
 
             rosters.push({
@@ -2139,31 +2353,40 @@ async function loadLeagueData() {
         });
       }
 
-      console.log("Roster entries loaded:", rosters.length);
+      console.log("Roster entries loaded:",rosters.length);
 
     } catch(e) {
       rosters = [];
-      console.log("Roster data could not be loaded:", e);
+      console.log("Roster data could not be loaded:",e);
     }
 
   } catch(error) {
     renderSummary(0);
+
     leaderboard = [];
+
     renderLeaderboard();
 
     console.log(error);
   }
 }
 
-document.getElementById("search").addEventListener("input", e => {
+document.getElementById("search").addEventListener("input",e => {
   renderLeaderboard(e.target.value);
 });
 
 document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".tab").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    document.querySelectorAll(".tab-content").forEach(s =>
+      s.classList.remove("active")
+    );
+
     button.classList.add("active");
+
     document.getElementById(button.dataset.tab).classList.add("active");
 
     if (button.dataset.tab === "playoffs") {
@@ -2178,16 +2401,16 @@ loadLeagueData();
 
 setInterval(() => {
   if (teamDatabase.length) refreshPlayoffTracker();
-}, 30 * 60 * 1000);
+},30 * 60 * 1000);
+
 </script>
 
 <script src="js/roster-builder.js"></script>
 
 <script>
-// HOMEPAGE ACTION CARD NAVIGATION
-// The roster-builder script owns the Submit tab, form and all submission logic.
-// Move the existing section instead of rebuilding it, so its event listeners,
-// selected players and form state stay intact.
+
+/* HOMEPAGE ACTION CARD NAVIGATION */
+
 (() => {
   const main = document.querySelector("main");
   const summary = document.querySelector(".summary");
@@ -2196,62 +2419,90 @@ setInterval(() => {
 
   function placeRosterBuilder() {
     const section = document.getElementById("submit");
+
     if (!section || !main || !summary) return false;
 
-    if (section.parentElement !== main || section.nextElementSibling !== summary) {
-      main.insertBefore(section, summary);
+    if (section.parentElement !== main ||
+        section.nextElementSibling !== summary) {
+      main.insertBefore(section,summary);
     }
 
     return true;
   }
 
-  // Support the builder whether it creates its section immediately or later.
   if (!placeRosterBuilder() && main) {
     const observer = new MutationObserver(() => {
       if (placeRosterBuilder()) observer.disconnect();
     });
-    observer.observe(main, {childList: true, subtree: true});
+
+    observer.observe(main,{
+      childList:true,
+      subtree:true
+    });
   }
 
   function syncActionCards() {
-    scoringCard.setAttribute("aria-expanded",
-      String(document.getElementById("scoring")?.classList.contains("active") || false));
-    submitCard.setAttribute("aria-expanded",
-      String(document.getElementById("submit")?.classList.contains("active") || false));
+    scoringCard.setAttribute(
+      "aria-expanded",
+      String(
+        document.getElementById("scoring")?.classList.contains("active") || false
+      )
+    );
+
+    submitCard.setAttribute(
+      "aria-expanded",
+      String(
+        document.getElementById("submit")?.classList.contains("active") || false
+      )
+    );
   }
 
   function openUpperPanel(tabName) {
-    if (tabName === "submit") placeRosterBuilder();
+    if (tabName === "submit") {
+      placeRosterBuilder();
+    }
 
-    const button = document.querySelector('.tab[data-tab="' + tabName + '"]');
+    const button = document.querySelector(
+      '.tab[data-tab="' + tabName + '"]'
+    );
+
     const panel = document.getElementById(tabName);
+
     if (!button || !panel) return;
 
-    // Use the existing tab click handler, including roster initialization.
     button.click();
+
     syncActionCards();
 
     if (panel.classList.contains("active")) {
       requestAnimationFrame(() => {
         panel.scrollIntoView({
-          block: "start",
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto" : "smooth"
+          block:"start",
+          behavior:window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches ? "auto" : "smooth"
         });
       });
     }
   }
 
-  scoringCard.addEventListener("click", () => openUpperPanel("scoring"));
-  submitCard.addEventListener("click", () => openUpperPanel("submit"));
+  scoringCard.addEventListener("click",() =>
+    openUpperPanel("scoring")
+  );
 
-  // Keep the action card state in sync when returning to the lower tabs.
-  document.addEventListener("click", event => {
-    if (event.target.closest(".tab")) syncActionCards();
+  submitCard.addEventListener("click",() =>
+    openUpperPanel("submit")
+  );
+
+  document.addEventListener("click",event => {
+    if (event.target.closest(".tab")) {
+      syncActionCards();
+    }
   });
 
   syncActionCards();
 })();
+
 </script>
 
 </body>
