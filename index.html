@@ -2058,7 +2058,9 @@ setInterval(() => {
   if (teamDatabase.length) refreshPlayoffTracker();
 }, 30 * 60 * 1000);
 </script>
-  // HOMEPAGE ACTION CARD NAVIGATION
+
+<script>
+// HOMEPAGE ACTION CARD NAVIGATION
 document.getElementById("openScoring")?.addEventListener("click", () => {
   document.querySelector('.tab[data-tab="scoring"]')?.click();
 });
@@ -2066,9 +2068,9 @@ document.getElementById("openScoring")?.addEventListener("click", () => {
 document.getElementById("openSubmit")?.addEventListener("click", () => {
   document.querySelector('.tab[data-tab="submit"]')?.click();
 });
+</script>
 
 <script src="js/roster-builder.js"></script>
 
 </body>
 </html>
-      
