@@ -4,9 +4,367 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 Fantasy NFL Playoffs | League Hub</title>
-<link rel="stylesheet" href="css/styles.css">
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap');
 
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f5fbff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 78% 24%,#0878b9,#07588e 30%,#0a315b 60%,#07152b);background-attachment:fixed}
+.topbar{height:62px;border-bottom:1px solid #4e9dc7;background:#09213cbb;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1160px)/2),5vw)}
+.brand{color:white;text-decoration:none;font-size:18px;font-weight:900;letter-spacing:.7px}
+.brand b{color:#65e7f1}
+main{max-width:1120px;margin:auto;padding:39px 22px 20px}
+.intro{padding-bottom:24px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:#66f1f0;margin-bottom:9px}
+.intro h1{font-size:clamp(36px,5vw,58px);letter-spacing:-1.7px;line-height:1;margin:0 0 12px}
+.intro h1 span{color:#63f2f3}
+.intro p{font-size:14px;line-height:1.5;color:#e3f2fc}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:5px 0 21px}
+.summary-card{min-height:116px;border:1px solid #69b9df;border-radius:15px;padding:17px 19px;background:linear-gradient(130deg,#2c7facaa,#15517daa);box-shadow:0 7px 20px #00152c30}
+.summary-card label{display:block;font-size:10px;font-weight:900;color:#e5f6ff}
+.summary-card strong{display:block;font-size:29px;margin:8px 0 3px}
+.summary-card small{font-size:10px;color:#d3eafa}
+.summary-card.pot strong{color:#65f1f2}
+.payouts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.payouts span{background:#59b5df99;border:1px solid #8ad9f1;border-radius:7px;padding:5px 7px;font-size:9px}
+.payouts b{margin-left:7px}
+.payouts span:first-child{background:#80651b;border-color:#f5c542;color:#fff1b5}
+.payouts span:first-child b{color:#ffd95a}
+.payouts span:nth-child(2){background:#53616e;border-color:#c7d0d9;color:#f0f3f6}
+.payouts span:nth-child(2) b{color:#ffffff}
+.payouts .bronze-payout{background:#754626;border-color:#cd7f32;color:#ffe0c2}
+.payouts .bronze-payout b{color:#ffc08a}
+.tabs{display:flex;gap:8px;border-bottom:1px solid #5da7cb;padding:0 2px 12px;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:white;padding:11px 15px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer}
+.tab.active{background:linear-gradient(#38c8ff,#149ce3);color:white}
+.tab-content{display:none;padding:20px 2px}
+.tab-content.active{display:block}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-heading h2{font-size:19px;margin:0}
+.section-heading input{width:220px;background:#0a3a60aa;border:1px solid #70b5d5;border-radius:9px;color:white;padding:10px 12px}
+.section-heading input::placeholder{color:#c5e1f1}
+.standings{display:grid;gap:9px}
+.standing{min-height:78px;display:grid;grid-template-columns:76px minmax(130px,1.2fr) minmax(90px,.65fr) minmax(100px,.65fr) 116px;align-items:center;gap:8px;padding:10px 15px;border:1.5px solid #d5b36c;border-radius:15px;background:linear-gradient(110deg,#17608cdd,#0b426dcc);box-shadow:0 5px 15px #00182c55}
+.place{font-size:21px;font-weight:900;color:#ffd56b}
+.manager{display:inline-block;background:linear-gradient(110deg,#67e5ef,#b5fbf7);color:#07324c;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:850}
+.stat{border-left:1px solid #8bc6df66;padding-left:14px}
+.stat label{display:block;font-size:8px;font-weight:800;color:#d3ecf8;margin-bottom:3px}
+.stat b{font-size:15px}
+.stat.active b{color:#b5ffb6}
+.view{justify-self:end;border:1px solid #8dd8f0;background:linear-gradient(#51bce8,#2387bd);border-radius:9px;color:white;font-size:12px;font-weight:850;padding:11px 13px;cursor:pointer}
+.empty{padding:30px 18px;text-align:center;border:1px dashed #75b9d7;border-radius:13px;background:#0a315477;color:#d8effb;font-size:13px;line-height:1.6}
+.preview-note{font-size:9px;letter-spacing:1px;color:#b8d9ed;margin:14px 2px}
+.roster-details{grid-column:1/-1;width:100%;margin-top:12px;padding:15px;background:#082b49;border:1px solid #70b9d9;border-radius:11px}
+.roster-details h3{margin:0 0 12px;font-size:15px;color:#6df0f2}
+.roster-header,.roster-line{display:grid;grid-template-columns:75px minmax(120px,1fr) minmax(100px,.8fr) 75px;gap:8px;align-items:center}
+.roster-header{font-size:9px;font-weight:900;color:#a9d8ed;padding-bottom:8px;border-bottom:1px solid #ffffff44}
+.roster-line{padding:9px 0;border-bottom:1px solid #ffffff22;font-size:12px}
+.roster-line span:last-child{text-align:right}
+.roster-line .eliminated{color:#ff9da8}
+.roster-line .active-player{color:#b5ffb6}
+.roster-player-cell{display:flex;align-items:center;gap:9px;min-width:0;text-align:left!important}
+.player-image-wrap{position:relative;flex:0 0 42px;width:42px;height:42px}
+.player-headshot{display:block;width:42px;height:42px;object-fit:cover;object-position:center top;border-radius:50%;border:2px solid #8bdcf3;background:#174d70}
+.player-team-logo{position:absolute;right:-5px;bottom:-3px;width:19px;height:19px;object-fit:contain;border-radius:50%;padding:2px;background:#fff;border:1px solid #b5e9fa}
+.player-image-wrap.logo-only .player-team-logo{position:absolute;inset:2px;width:36px;height:36px;padding:3px;border:1px solid #b5e9fa}
+.player-name-text{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.roster-empty{font-size:12px;color:#d8effb;padding:10px 0}
+.rules-section{display:grid;gap:17px}
+.rules-panel{background:#0a3154aa;border:1px solid #69b5d6;border-radius:14px;padding:19px;box-shadow:0 7px 20px #00152c30}
+.rules-panel h3{font-size:19px;margin:0 0 17px;color:#6df0f2}
+.rules-intro{font-size:12px;line-height:1.6;color:#d2e7f4;margin:-7px 0 17px}
+.position-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.position-card{background:#17608c99;border:1px solid #69b5d6;border-radius:11px;padding:14px}
+.position-name{font-size:11px;font-weight:800;color:#c6e5f5;line-height:1.4}
+.position-count{font-size:29px;font-weight:900;color:#fff;margin-top:5px}
+.position-count small{font-size:11px;font-weight:600;color:#b9d9eb}
+.roster-total{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff33;margin-top:15px;padding-top:14px;font-size:14px;font-weight:850}
+.roster-total strong{font-size:27px;color:#65f1f2}
+.rules-note{font-size:12px;line-height:1.7;color:#d2e7f4;margin:15px 0 0}
+.rules-note strong{color:#6df0f2}
+.scoring-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 24px}
+.scoring-group h4{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6df0f2;margin:0 0 9px}
+.scoring-table{width:100%;border-collapse:collapse;font-size:12px}
+.scoring-table td{padding:10px 8px;border-bottom:1px solid #ffffff20;color:#eaf4fc}
+.scoring-table tr:last-child td{border-bottom:none}
+.scoring-table td:last-child{text-align:right;white-space:nowrap;color:#75d6ff;font-weight:850}
+.scoring-table td small{display:block;font-size:10px;font-weight:500;color:#a9cce0;margin-top:3px;white-space:normal}
+
+/* UPDATED AFC AND NFC BRACKET LAYOUT */
+.bracket-section{
+  margin:14px 0 20px;
+  padding:13px;
+  border:1px solid #69b5d6;
+  border-radius:13px;
+  background:linear-gradient(120deg,#0a3154dd,#124b70dd);
+  box-shadow:0 7px 20px #00152c44;
+  overflow:hidden;
+}
+.bracket-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
+  padding-bottom:9px;
+  border-bottom:1px solid #ffffff33;
+}
+.bracket-title h3{margin:0;font-size:18px;letter-spacing:.7px}
+.afc-section .bracket-title h3{color:#78d0ff}
+.nfc-section .bracket-title h3{color:#ffc477}
+.conference-logo{
+  display:block;
+  width:76px;
+  height:42px;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 3px #00182c);
+}
+.bracket-flow{
+  display:grid;
+  grid-template-columns:1.15fr 1fr .9fr;
+  gap:13px;
+  align-items:center;
+  width:100%;
+  position:relative;
+  isolation:isolate;
+}
+.bracket-round{min-width:0;position:relative;z-index:1}
+.bracket-round h4{
+  margin:0 0 12px;
+  min-height:25px;
+  color:#d7efff;
+  text-align:center;
+  font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:1px;
+  line-height:1.2;
+  text-transform:uppercase;
+  text-shadow:0 2px 4px #00182c;
+}
+.bracket-bye{
+  margin-bottom:12px;
+  border:1px solid #e2bd6c;
+  border-radius:7px;
+  background:linear-gradient(110deg,#70551b,#3d4260);
+  padding:7px;
+  text-align:center;
+}
+.bracket-bye strong{display:block;color:#ffe18b;font-size:8px;margin-bottom:5px}
+.bracket-games{display:flex;flex-direction:column;gap:10px;position:relative}
+.bracket-game{
+  position:relative;
+  overflow:visible;
+  border:1px solid #5a9fc1;
+  border-radius:7px;
+  background:#10466b;
+  box-shadow:0 3px 9px #00182c55;
+}
+.bracket-team{
+  --team-logo:none;
+  display:flex;
+  align-items:stretch;
+  gap:5px;
+  min-height:43px;
+  padding:4px;
+  border-bottom:1px solid #ffffff25;
+  background:transparent;
+}
+.bracket-team:last-child{border-bottom:0}
+.bracket-seed{
+  flex:0 0 30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  color:#10283d;
+  border-radius:3px;
+  font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
+  font-size:16px;
+  font-weight:900;
+}
+.bracket-name{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  padding:0 9px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  border-radius:3px;
+  color:#fff;
+  font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  text-shadow:0 1px 3px #000;
+  background-color:#10466b;
+  background-image:
+    linear-gradient(90deg,rgba(5,28,49,.78),rgba(5,28,49,.35)),
+    var(--team-logo);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.bracket-team.eliminated .bracket-name{
+  background-image:
+    linear-gradient(90deg,rgba(75,12,25,.88),rgba(75,12,25,.50)),
+    var(--team-logo);
+  color:#ffd0d5;
+  opacity:.75;
+}
+.bracket-team.advanced .bracket-name{
+  background-image:
+    linear-gradient(90deg,rgba(5,65,48,.78),rgba(5,65,48,.35)),
+    var(--team-logo);
+  color:#baffd7;
+  border-left:3px solid #63e6ae;
+}
+.bracket-team.tbd{
+  color:#91b8ce;
+  font-style:italic;
+  font-weight:600;
+}
+.bracket-connectors{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+  z-index:0;
+}
+.bracket-connectors path{
+  fill:none;
+  stroke:#72c9eb;
+  stroke-width:1.35;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.8;
+}
+.bracket-round.divisional .bracket-games{
+  gap:0;
+  justify-content:space-around;
+  min-height:260px;
+}
+.bracket-round.divisional .bracket-game{margin:15px 0}
+.bracket-round.championship .bracket-games{
+  min-height:260px;
+  justify-content:center;
+}
+.bracket-round.championship .bracket-game{margin:0}
+.bracket-placeholder{
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:7px;
+  border:1px dashed #6798b3;
+  border-radius:7px;
+  background:#0b3554;
+  color:#a9cce0;
+  font-size:8px;
+  line-height:1.5;
+}
+.bracket-game-label{
+  padding:4px 5px;
+  background:#0a3553;
+  border-bottom:1px solid #ffffff22;
+  color:#83d9f7;
+  font-size:7px;
+  font-weight:900;
+  letter-spacing:.5px;
+  text-align:center;
+}
+.super-bowl-section{
+  margin:20px 0 10px;
+  padding:17px;
+  border:2px solid #d9b75f;
+  border-radius:13px;
+  background:linear-gradient(120deg,#594719,#103b5b);
+  text-align:center;
+  box-shadow:0 8px 25px #00152c55;
+}
+.super-bowl-section h3{color:#ffdf80;font-size:21px;margin:0 0 7px;letter-spacing:1.5px}
+.super-bowl-section p{font-size:9px;color:#d7eaf6;margin:0 0 12px}
+.super-bowl-matchup{
+  max-width:440px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 30px 1fr;
+  align-items:center;
+  gap:7px;
+}
+.super-bowl-team{
+  padding:12px 5px;
+  border:1px dashed #d9b75f;
+  border-radius:8px;
+  background:#0c3552;
+  color:#c4e0ef;
+  font-size:9px;
+  font-weight:900;
+  line-height:1.5;
+}
+.super-bowl-team.advanced{border:1px solid #63e6ae;color:#baffd7;background:#145b50}
+.super-bowl-vs{font-size:12px;font-weight:900;color:#ffdf80}
+.bracket-note{margin:12px 2px;color:#b8d9ed;font-size:9px;line-height:1.6}
+
+@media(max-width:700px){
+.topbar{padding:0 14px}
+.brand{font-size:18px}
+main{padding:27px 13px}
+.summary{gap:7px;grid-template-columns:1fr 1fr}
+.summary-card{padding:13px;min-height:100px}
+.summary-card:last-child{grid-column:1/-1}
+.summary-card strong{font-size:25px}
+.tabs{gap:3px}
+.tab{font-size:10px;padding:10px 8px}
+.section-heading{gap:9px;align-items:flex-start;flex-direction:column}
+.section-heading input{width:100%}
+.standing{grid-template-columns:43px minmax(100px,1fr) 65px 75px;gap:6px;padding:9px}
+.place{font-size:17px}
+.manager{font-size:10px;padding:8px}
+.stat{padding-left:7px}
+.stat label{font-size:7px}
+.stat b{font-size:12px}
+.view{grid-column:2/-1;justify-self:stretch;padding:8px}
+footer{gap:8px;flex-direction:column}
+.roster-header,.roster-line{grid-template-columns:48px minmax(85px,1fr) 75px 55px;gap:5px;font-size:10px}
+.roster-details{padding:10px}
+.player-image-wrap{flex-basis:36px;width:36px;height:36px}
+.player-headshot{width:36px;height:36px}
+.player-team-logo{width:17px;height:17px;right:-4px;bottom:-3px}
+.player-image-wrap.logo-only .player-team-logo{inset:2px;width:30px;height:30px}
+.roster-player-cell{gap:7px}
+.position-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scoring-columns{grid-template-columns:1fr}
+.rules-panel{padding:14px}
+.bracket-section{padding:9px}
+.bracket-title h3{font-size:15px}
+.conference-logo{width:54px;height:32px}
+.bracket-flow{grid-template-columns:1.1fr 1fr .9fr;gap:7px}
+.bracket-round h4{
+  font-size:12px;
+  letter-spacing:.4px;
+  min-height:20px;
+  margin-bottom:9px;
+}
+.bracket-team{min-height:35px;gap:4px;padding:3px}
+.bracket-seed{flex-basis:24px;font-size:13px}
+.bracket-name{font-size:12px;padding:0 5px}
+.bracket-games{gap:7px}
+.bracket-round.divisional .bracket-games,
+.bracket-round.championship .bracket-games{min-height:225px}
+.bracket-placeholder{min-height:48px;padding:4px;font-size:7px}
+.bracket-bye{padding:5px}
+.bracket-bye strong{font-size:7px}
+.super-bowl-section{padding:13px 7px}
+}
+footer{border-top:1px solid #6aa9c766;margin-top:28px;padding:17px 2px;display:flex;justify-content:space-between;color:#c4e0ef;font-size:9px;font-weight:800;letter-spacing:1px}
+</style>
 </head>
 
 <body>
@@ -419,6 +777,8 @@ function getPlayerTeam(playerName, playerRecord, position) {
     "team", "team name", "nfl team",
     "team abbreviation", "abbreviation", "abbr"
   ]);
+
+  if (!teamName && /defense$/i.test(rosterName)) {
     teamName = rosterName.replace(/defense$/i, "").trim();
   }
 
@@ -699,8 +1059,7 @@ function renderLeaderboard(query="") {
     container.appendChild(row);
   });
 }
-
-function showRoster(manager, row) {
+  function showRoster(manager, row) {
   const details = document.createElement("div");
   details.className = "roster-details";
 
@@ -903,7 +1262,7 @@ async function loadEspnStandings() {
     const winPercent = getEspnStat(entry, [
       "winpercent", "winpercentage", "winpct", "win_pct"
     ]);
-        const seed = getEspnStat(entry, [
+    const seed = getEspnStat(entry, [
       "playoffseed", "playoff_seed", "seed"
     ]);
 
@@ -1301,7 +1660,7 @@ function getGameWinner(event) {
 
   const completed =
     competition.status?.type?.completed === true ||
-    event.status?.type?.completed === true;
+      event.status?.type?.completed === true;
 
   if (!completed) return null;
 
@@ -1438,9 +1797,7 @@ async function loadPlayoffResults(playoffTeams) {
 
       competitors.forEach(competitor => {
         const abbreviation = normalizeAbbreviation(
-  
-  if (!teamName && /defense$/i.test(rosterName)) {
-                competitor.team?.abbreviation || ""
+          competitor.team?.abbreviation || ""
         );
 
         if (abbreviation && abbreviation !== winner) {
@@ -1615,7 +1972,44 @@ setInterval(() => {
 }, 30 * 60 * 1000);
 </script>
 
-
+<style>
+/* ROSTER BUILDER */
+.builder-panel{background:#0a3154cc;border:1px solid #69b5d6;border-radius:14px;padding:17px;margin-bottom:15px}
+.builder-panel h3{margin:0 0 12px;color:#6df0f2;font-size:17px}
+.builder-intro{font-size:12px;line-height:1.6;color:#d2e7f4}
+.builder-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.builder-fields input,.builder-search,.roster-slot select{
+ width:100%;min-width:0;padding:12px;border:1px solid #70b5d5;
+ border-radius:8px;background:#082b49;color:white;font-size:13px
+}
+.builder-fields input::placeholder,.builder-search::placeholder{color:#b9d9eb}
+.builder-search{margin:10px 0}
+.builder-progress{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:800;margin:12px 0;color:#d9effa}
+.builder-progress strong{color:#6df0f2}
+.builder-progress-bar{height:9px;background:#08243e;border-radius:10px;overflow:hidden;margin:8px 0 14px}
+.builder-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#31c7e9,#6df0c1);transition:width .2s}
+.builder-team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.builder-team{font-size:10px;text-align:center;padding:7px 4px;border:1px solid #6798b3;border-radius:7px;background:#103d5d;color:#c6e5f5}
+.builder-team.filled{background:#145b50;border-color:#63e6ae;color:#baffd7}
+.builder-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roster-slot{background:#10466b;border:1px solid #5a9fc1;border-radius:9px;padding:10px;min-width:0}
+.roster-slot label{display:block;font-size:11px;font-weight:900;color:#9fe9f2;margin-bottom:7px}
+.roster-slot select{font-size:11px;padding:9px}
+.builder-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.builder-button{border:1px solid #8dd8f0;background:linear-gradient(#51bce8,#2387bd);border-radius:9px;color:white;font-size:12px;font-weight:900;padding:12px 15px;cursor:pointer}
+.builder-button.secondary{background:#164363}
+.builder-button:disabled{opacity:.4;cursor:not-allowed}
+.builder-message{font-size:12px;line-height:1.6;padding:12px;border-radius:9px;margin-top:12px;background:#082b49;border:1px solid #70b9d9;color:#d8effb}
+.builder-message.error{border-color:#ff8794;color:#ffd0d5}
+.builder-message.success{border-color:#63e6ae;color:#baffd7}
+.builder-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.builder-review-item{padding:9px;background:#10466b;border-radius:7px;font-size:11px}
+.builder-review-item strong{display:block;color:#6df0f2;margin-bottom:4px}
+@media(max-width:700px){
+ .builder-fields,.builder-slots,.builder-review{grid-template-columns:1fr}
+ .builder-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
 
 <script>
 (() => {
@@ -1844,8 +2238,7 @@ async function loadTeamDepthChart(team) {
       name:kickerName,
       position:"K",
       abbreviation:team.abbreviation,
-      team:getTeamName(team.abbreviation),
-      label:kickerName + " — " + team.abbreviation + " (K)"
+      team:getTeamName(team.abbreviation),      label:kickerName + " — " + team.abbreviation + " (K)"
     });
 
     return players;
@@ -1916,8 +2309,8 @@ async function loadTeamDepthChart(team) {
       </div>
 
       <div class="builder-panel">
-        <h3>Player Selection</h3>    
-                <p class="builder-intro">
+        <h3>Player Selection</h3>
+        <p class="builder-intro">
           Eligible players are selected from ESPN's team depth charts:
           starting QB, top 2 RBs, top 4 WRs, top 2 TEs and team kicker.
           Each team's defense is also available. Kickers are listed by team
@@ -1950,8 +2343,8 @@ async function loadTeamDepthChart(team) {
           </button>
         </div>
         <p class="builder-intro">
-          Email delivery is not connected yet. Your roster will not be emailed
-          until the secure submission service is configured.
+          Your completed roster will be emailed securely to the league administrator
+          when you submit it.
         </p>
       </div>
     `;
@@ -1977,7 +2370,7 @@ async function loadTeamDepthChart(team) {
     document.getElementById("builderReviewButton").addEventListener("click", reviewRoster);
     document.getElementById("builderResetButton").addEventListener("click", resetRoster);
 
-    document.getElementById("builderSubmitButton").addEventListener("click", () => {
+    document.getElementById("builderSubmitButton").addEventListener("click", async () => {
       const error = validateRoster();
 
       if (error) {
@@ -1985,10 +2378,49 @@ async function loadTeamDepthChart(team) {
         return;
       }
 
-      showMessage(
-        "Your roster is valid, but email submission has not been connected yet. Your roster has not been sent.",
-        "error"
-      );
+      const submitButton = document.getElementById("builderSubmitButton");
+      const managerName = document.getElementById("builderManager").value.trim();
+      const managerEmail = document.getElementById("builderEmail").value.trim();
+      const chosen = getChosenPlayers();
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      showMessage("Submitting your roster. Please wait...","success");
+
+      try {
+        const response = await fetch("/api/send-rosters", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            managerName,
+            managerEmail,
+            players: chosen.map(({slot,player}) => ({
+              slot: slot.position,
+              number: slot.number,
+              player
+            }))
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || result.details || "Unable to submit your roster. Please try again.");
+        }
+
+        showMessage(
+          "Your roster was submitted successfully and emailed to the league administrator.",
+          "success"
+        );
+      } catch (submitError) {
+        showMessage(
+          submitError.message || "An error occurred while submitting your roster. Please try again.",
+          "error"
+        );
+      } finally {
+        submitButton.textContent = "Submit Roster";
+        updateProgress();
+      }
     });
   }
 
@@ -2244,7 +2676,7 @@ async function loadTeamDepthChart(team) {
     }
 
     showMessage(
-      "Your roster passes all checks! Email submission will be enabled when the secure email service is connected.",
+      "Your roster passes all checks and is ready to submit.",
       "success"
     );
   }
@@ -2373,3 +2805,4 @@ async function loadTeamDepthChart(team) {
 </script>
 </body>
 </html>
+      
